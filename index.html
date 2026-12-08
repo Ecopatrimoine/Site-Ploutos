@@ -24,303 +24,11 @@
 <meta name="twitter:title" content="Ploutos — Logiciel patrimonial pour CGP, CIF et courtiers">
 <meta name="twitter:description" content="Logiciel de gestion de patrimoine pour CGP, CIF, courtiers et agents d'assurance : bilan, succession, prévoyance, documents. Essai gratuit 30 jours.">
 <meta name="twitter:image" content="https://ploutos-cgp.fr/og-image.png">
+<meta name="theme-color" content="#0B1120">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/lato-latin-400-normal.woff2" crossorigin>
-<style>
-@font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/lato-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/lato-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Lato'; font-style: normal; font-weight: 900; font-display: swap; src: url('/fonts/lato-latin-900-normal.woff2') format('woff2'); }
-:root {
-  --navy: #101B3B;
-  --sky: #26428B;
-  --blue: #516AC7;
-  --gold: #E3AF64;
-  --gold-dark: #C8943A;
-  --cream2: #F5F0E8;
-  --white: #ffffff;
-  --pl-white-warm: #F8F7F4;
-  --muted: #6B7280;
-  --border: rgba(16,27,59,0.1);
-  --shadow-card: 0 2px 8px rgba(16,27,59,0.06);
-  --shadow-card-hover: 0 16px 40px rgba(16,27,59,0.12);
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Lato', sans-serif; color: var(--navy); background: var(--white); overflow-x: hidden; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-
-/* ── NAVBAR ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  padding: 0 4rem; height: 72px;
-  display: flex; align-items: center; justify-content: space-between;
-  background: rgba(255,255,255,0.92); backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(227,175,100,0.2); transition: box-shadow 0.3s;
-}
-nav.scrolled { box-shadow: 0 4px 24px rgba(16,27,59,0.1); }
-.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.nav-logo { height: 38px; width: 38px; object-fit: contain; }
-.nav-name { font-family: 'Lato', sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--navy); letter-spacing: -0.02em; }
-.nav-links { display: flex; align-items: center; gap: 2.5rem; }
-.nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 700; transition: color 0.2s; }
-.nav-links a:hover { color: var(--navy); }
-.nav-cta { display: flex; align-items: center; gap: 1rem; }
-.btn-nav-outline { padding: 0.5rem 1.2rem; border: 2px solid var(--navy); border-radius: 8px; color: var(--navy); font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
-.btn-nav-outline:hover { background: var(--navy); color: white; }
-.btn-nav-primary { padding: 0.5rem 1.4rem; background: linear-gradient(135deg, var(--navy), var(--sky)); border-radius: 8px; color: white; font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: all 0.2s; box-shadow: 0 4px 16px rgba(16,27,59,0.2); }
-.btn-nav-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(16,27,59,0.3); }
-
-/* ── HERO ── */
-.hero { position: relative; overflow: hidden; }
-.hero-left {
-  padding: 9rem 2rem 5rem;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  position: relative; z-index: 2;
-  background: linear-gradient(135deg, #f8f5ef 0%, #fdf9f4 60%, #f5f0e8 100%);
-}
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(227,175,100,0.15); border: 1px solid rgba(227,175,100,0.4);
-  color: #8B6914; padding: 0.4rem 1rem; border-radius: 100px;
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; margin-bottom: 1.8rem;
-  opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
-}
-.hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-h1 {
-  font-family: 'Lato', sans-serif; font-size: 3.4rem; line-height: 1.1;
-  font-weight: 900; color: var(--navy); letter-spacing: -0.03em; margin-bottom: 1.6rem;
-  opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
-}
-h1 em { font-style: normal; color: var(--gold); }
-.hero-sub {
-  font-size: 1.05rem; line-height: 1.8; color: var(--muted);
-  max-width: 620px; margin: 0 auto 2.5rem; font-weight: 400;
-  opacity: 0; animation: fadeUp 0.7s 0.3s forwards;
-}
-.hero-actions { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.4s forwards; }
-.btn-hero { padding: 0.95rem 2.2rem; background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%); color: white; border-radius: 14px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: all 0.25s; box-shadow: 0 8px 32px rgba(16,27,59,0.25); }
-.btn-hero:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(16,27,59,0.35); }
-.btn-hero-ghost { padding: 0.95rem 1.8rem; color: var(--navy); font-weight: 700; font-size: 0.95rem; text-decoration: none; display: flex; align-items: center; gap: 0.4rem; border: 2px solid rgba(16,27,59,0.2); border-radius: 14px; transition: all 0.2s; }
-.btn-hero-ghost:hover { border-color: var(--navy); background: rgba(16,27,59,0.04); }
-.hero-trust { margin-top: 2.8rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.6rem 2rem; font-size: 0.8rem; color: var(--muted); font-weight: 700; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
-.hero-trust-item { display: flex; align-items: center; gap: 0.4rem; }
-.hero-trust-item::before { content: '✓'; color: var(--gold); font-size: 0.9rem; }
-
-/* ── SECTIONS ── */
-.section { padding: 7rem 5rem; }
-.section-label { font-size: 0.72rem; font-weight: 700; color: var(--gold-dark); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.8rem; }
-.section-title { font-family: 'Lato', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1rem; }
-.section-title em { font-style: normal; color: var(--gold); }
-.section-sub { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 520px; margin-bottom: 4rem; }
-.text-center { text-align: center; }
-.section-sub.text-center { margin-left: auto; margin-right: auto; }
-
-/* ── STATS ── */
-.stats { background: var(--navy); border-top: 3px solid var(--gold); padding: 5rem; }
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto; }
-.stat-item { text-align: center; padding: 2rem; border-right: 1px solid rgba(255,255,255,0.1); }
-.stat-item:last-child { border-right: none; }
-.stat-number { font-size: 3rem; font-weight: 900; color: var(--gold); letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.5rem; }
-.stat-label { color: rgba(255,255,255,0.6); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-
-/* ── FEATURES ── */
-.features-bg { background: var(--cream2); }
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
-.feature-card { background: white; border-radius: 20px; padding: 2rem; border: 1px solid var(--border); box-shadow: var(--shadow-card); transition: transform 0.25s, box-shadow 0.25s; position: relative; overflow: hidden; }
-.feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--sky)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
-.feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
-.feature-card:hover::before { transform: scaleX(1); }
-.feature-icon { font-size: 2rem; margin-bottom: 1.2rem; }
-.feature-title { font-weight: 900; font-size: 1rem; color: var(--navy); margin-bottom: 0.6rem; }
-.feature-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
-.feature-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.pill { padding: 0.25rem 0.65rem; background: rgba(38,66,139,0.06); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--sky); }
-
-/* ── TÉLÉCHARGEMENTS ── */
-.downloads { background: white; }
-.downloads-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; max-width: 1200px; margin: 0 auto; }
-.dl-card { border: 2px solid var(--border); border-radius: 20px; padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow-card); transition: all 0.25s; cursor: pointer; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-.dl-card:hover { border-color: var(--navy); transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
-.dl-icon { font-size: 2.4rem; }
-.dl-platform { font-weight: 900; font-size: 1rem; color: var(--navy); }
-.dl-detail { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
-.dl-badge { font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 100px; }
-.dl-badge.available { background: rgba(34,197,94,0.12); color: #16a34a; }
-.dl-badge.pwa { background: rgba(38,66,139,0.08); color: var(--sky); }
-
-/* ── PRICING ── */
-.pricing { background: var(--cream2); }
-.pricing-header { text-align: center; max-width: 600px; margin: 0 auto; }
-.pricing-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 800px; margin: 0 auto; }
-.pricing-card { background: white; border-radius: 24px; padding: 2.5rem; border: 2px solid var(--border); box-shadow: var(--shadow-card); position: relative; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
-.pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
-.pricing-card.featured { border-color: transparent; background: linear-gradient(150deg, var(--navy) 0%, var(--sky) 100%); }
-.featured-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--navy); font-size: 0.72rem; font-weight: 900; padding: 0.3rem 1rem; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
-.pricing-plan { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.6rem; }
-.featured .pricing-plan { color: rgba(255,255,255,0.6); }
-.pricing-amount { display: flex; align-items: baseline; gap: 0.3rem; margin-bottom: 0.3rem; }
-.price-big { font-size: 3rem; font-weight: 900; color: var(--navy); letter-spacing: -0.03em; }
-.featured .price-big { color: white; }
-.price-period { font-size: 0.9rem; color: var(--muted); }
-.featured .price-period { color: rgba(255,255,255,0.6); }
-.price-note { font-size: 0.78rem; color: var(--gold-dark); font-weight: 700; margin-bottom: 2rem; min-height: 1.2em; }
-.featured .price-note { color: var(--gold); }
-.price-tax-note { text-align: center; margin-top: 1.5rem; font-size: 0.92rem; color: #4D5D74; }
-.pricing-list { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
-.pricing-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.88rem; color: var(--muted); }
-.featured .pricing-list li { color: rgba(255,255,255,0.8); }
-.pricing-list li::before { content: '✓'; color: var(--gold); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
-.btn-pricing { display: block; width: 100%; margin-top: auto; text-align: center; padding: 0.95rem; border-radius: 12px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; font-family: 'Lato', sans-serif; }
-.btn-pricing.outline { border: 2px solid var(--navy); color: var(--navy); background: transparent; }
-.btn-pricing.outline:hover { background: var(--navy); color: white; }
-.btn-pricing.white { background: white; color: var(--navy); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
-.btn-pricing.white:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
-.btn-pricing.solid { background: linear-gradient(135deg, var(--navy), var(--sky)); color: white; box-shadow: 0 4px 16px rgba(16,27,59,0.2); }
-.btn-pricing.solid:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(16,27,59,0.3); }
-
-/* ── FAQ ── */
-.faq { background: white; }
-.faq-grid { max-width: 720px; margin: 0 auto; }
-.faq-item { border-bottom: 1px solid var(--border); }
-.faq-q { width: 100%; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 0; font-size: 0.95rem; font-weight: 700; color: var(--navy); text-align: left; font-family: 'Lato', sans-serif; transition: color 0.2s; }
-.faq-q:hover { color: var(--sky); }
-.faq-icon { font-size: 1.2rem; transition: transform 0.3s; flex-shrink: 0; color: var(--gold); }
-.faq-item.open .faq-icon { transform: rotate(45deg); }
-.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-.faq-item.open .faq-a { max-height: 600px; }
-.faq-a p { padding: 0 0 1.2rem; color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
-
-/* ── À PROPOS ── */
-.about { background: var(--cream2); }
-.about-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-.about-text .section-sub { margin-bottom: 1.5rem; }
-.about-text .about-cibles { color: #4D5D74; font-size: 0.88rem; line-height: 1.75; margin-bottom: 1rem; }
-.about-signature { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
-.about-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--sky)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1.1rem; flex-shrink: 0; }
-.about-avatar img { width: 26px; height: 26px; object-fit: contain; }
-.about-name { font-weight: 900; color: var(--navy); font-size: 0.95rem; }
-.about-role { font-size: 0.78rem; color: var(--muted); }
-.about-card { background: var(--navy); border-top: 3px solid var(--gold); border-radius: 24px; padding: 2.5rem; }
-.about-card-title { font-weight: 900; font-size: 1rem; color: white; margin-bottom: 1.5rem; opacity: 0.9; }
-.about-points { display: flex; flex-direction: column; gap: 1rem; }
-.about-point { display: flex; align-items: flex-start; gap: 0.8rem; }
-.about-point-icon { font-size: 1.1rem; flex-shrink: 0; }
-.about-point-text { font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
-.about-point-text strong { color: white; }
-
-/* ── CTA FINAL ── */
-.cta-final { background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 60%, #1a3060 100%); padding: 7rem 5rem; text-align: center; position: relative; overflow: hidden; }
-.cta-final::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(227,175,100,0.15) 0%, transparent 70%); }
-.cta-final-content { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
-.cta-final h2 { font-size: 2.8rem; font-weight: 900; color: white; margin-bottom: 1rem; letter-spacing: -0.02em; line-height: 1.15; }
-.cta-final h2 em { font-style: normal; color: var(--gold); }
-.cta-final p { color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.7; margin-bottom: 2.5rem; }
-.cta-final-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.btn-cta-white { padding: 1rem 2.5rem; background: white; color: var(--navy); border-radius: 14px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: all 0.2s; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
-.btn-cta-white:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,0.3); }
-.btn-cta-gold { padding: 1rem 2rem; background: var(--gold); color: var(--navy); border-radius: 14px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; }
-.btn-cta-gold:hover { background: var(--gold-dark); transform: translateY(-1px); }
-.cta-geom { position: absolute; border-radius: 50%; }
-.cta-geom-1 { width: 400px; height: 400px; background: white; opacity: 0.03; top: -150px; right: -100px; }
-.cta-geom-2 { width: 300px; height: 300px; background: var(--gold); opacity: 0.05; bottom: -100px; left: -80px; }
-
-/* ── FOOTER ── */
-footer { background: var(--navy); color: rgba(255,255,255,0.5); padding: 3rem 5rem; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
-.footer-brand { display: flex; align-items: center; gap: 10px; }
-.footer-logo { height: 28px; width: 28px; object-fit: contain; opacity: 0.9; }
-.footer-lettrage { display: block; width: 106px; height: 22px; color: var(--pl-white-warm); opacity: 0.9; }
-.footer-name { color: white; font-weight: 900; font-size: 0.95rem; }
-.footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
-.footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
-footer a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
-footer a:hover { color: var(--gold); }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.reveal { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.hidden { opacity: 0; transform: translateY(28px); }
-.reveal.hidden.visible { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-
-/* ── CONTACT ── */
-.contact-section { background: white; }
-.contact-inner { max-width: 620px; margin: 0 auto; }
-.contact-form { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem; text-align: left; }
-.hp-field { display: none; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-.field { display: flex; flex-direction: column; gap: 0.4rem; }
-.field span { font-size: 0.8rem; font-weight: 700; color: var(--navy); }
-.contact-form input, .contact-form textarea { width: 100%; padding: 0.8rem 1rem; border-radius: 10px; border: 1.5px solid var(--border); background: white; font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--navy); transition: border-color 0.2s, box-shadow 0.2s; }
-.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(38,66,139,0.08); }
-.contact-form textarea { resize: vertical; min-height: 120px; }
-.btn-contact { align-self: flex-start; padding: 0.85rem 2.2rem; background: linear-gradient(135deg, var(--navy), var(--sky)); color: white; border: none; border-radius: 12px; font-family: 'Lato', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 16px rgba(16,27,59,0.2); transition: transform 0.1s, box-shadow 0.2s; }
-.btn-contact:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(16,27,59,0.3); }
-.contact-rgpd { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
-.contact-rgpd a { color: var(--sky); font-weight: 700; }
-
-/* ── LE FILM ── */
-.film { background: radial-gradient(1100px 620px at 50% 38%, #1B2850 0%, var(--navy) 55%, #0A1128 100%); text-align: center; }
-.film .section-label { color: var(--gold); }
-.film .section-title { color: white; }
-.film .section-sub { color: rgba(255,255,255,0.72); margin-bottom: 3rem; }
-.film-cadre { position: relative; max-width: 1100px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0C1324; border: 1px solid rgba(227,175,100,0.35); box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
-.film-cadre video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
-.film-bouton { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: none; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: rgba(10,17,40,0.72); color: white; font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px); transition: background 0.2s, border-color 0.2s; }
-.film-bouton:hover { background: rgba(10,17,40,0.9); border-color: var(--gold); }
-.film.js-film .film-bouton { display: inline-flex; }
-.film-ico { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
-.film-bouton.est-en-pause .film-ico { width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid currentColor; border-right: 0; }
-@media (max-width: 700px) {
-  .film-bouton { right: 8px; bottom: 8px; width: 44px; padding: 0; justify-content: center; }
-  .film-txt { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-}
-.film-note { margin-top: 1.4rem; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-
-/* ── RESPONSIVE ── */
-/* Les liens de section disparaissent avant que la nav complete (6 liens + 3 CTA)
-   ne devienne trop serree : en dessous d'environ 1140px de contenu elle
-   deborderait et le CTA primaire serait rogne par overflow-x:hidden. */
-@media (max-width: 1200px) {
-  .nav-links { display: none; }
-}
-@media (max-width: 1024px) {
-  .hero-left { padding: 8rem 2rem 4rem; }
-  .features-grid { grid-template-columns: 1fr 1fr; }
-  .downloads-grid { grid-template-columns: 1fr 1fr; }
-  .section { padding: 5rem 2rem; }
-  nav { padding: 0 2rem; }
-  .stats { padding: 4rem 2rem; }
-  .stats-grid { grid-template-columns: 1fr 1fr; }
-  .stat-item:nth-child(2) { border-right: none; }
-  .stat-item:nth-child(3) { border-right: 1px solid rgba(255,255,255,0.1); border-top: 1px solid rgba(255,255,255,0.1); }
-  .stat-item:nth-child(4) { border-right: none; border-top: 1px solid rgba(255,255,255,0.1); }
-  .pricing-cards { grid-template-columns: 1fr; max-width: 420px; }
-  .about-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .cta-final { padding: 5rem 2rem; }
-  footer { padding: 2rem; flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 640px) {
-  h1 { font-size: 2.4rem; }
-  .features-grid { grid-template-columns: 1fr; }
-  .downloads-grid { grid-template-columns: 1fr 1fr; }
-  .hero-actions { flex-direction: column; align-items: center; }
-  .cta-final h2 { font-size: 2rem; }
-  .section-title { font-size: 2rem; }
-  /* Nav mobile : marque + CTA primaire seul. Se connecter et demo restent
-     accessibles ailleurs (footer / sections), la barre ne deborde plus. */
-  nav { padding: 0 1.25rem; }
-  .nav-cta .btn-nav-outline { display: none; }
-  /* Stats : le grand chiffre en 3rem forcait des colonnes trop larges a 360px. */
-  .stats { padding: 3.5rem 1.5rem; }
-  .stat-item { padding: 1.5rem 0.5rem; }
-  .stat-number { font-size: 2.2rem; }
-  .form-row { grid-template-columns: 1fr; }
-  .btn-contact { align-self: stretch; }
-}
-</style>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin-600-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/ploutos-site.css">
+<script src="/ploutos-site.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -367,6 +75,7 @@ footer a:hover { color: var(--gold); }
       "url": "https://ploutos-cgp.fr/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web, Windows, iPadOS, Android",
+      "softwareVersion": "3.0.0",
       "description": "Logiciel de gestion de patrimoine pour CGP, CIF, courtiers et agents d'assurance : bilan, succession, prévoyance, documents réglementaires.",
       "audience": {
         "@type": "Audience",
@@ -374,15 +83,13 @@ footer a:hover { color: var(--gold); }
       },
       "image": "https://ploutos-cgp.fr/og-image.png",
       "featureList": [
-        "Calculs IR, IFI, Succession — barèmes 2026",
-        "Comparateur d'hypothèses",
+        "Collecte, bilan, hypothèses, souscription",
+        "Calculs IR, IFI, succession — barèmes 2026",
         "Documents PDF aux couleurs du cabinet",
         "Lettre de mission réglementaire",
-        "Gestion multi-clients illimitée",
-        "Synchronisation cloud sécurisée",
-        "Mode hors-ligne 72h",
-        "Identité visuelle complète",
-        "Windows + Web + iPad + Android",
+        "Dossiers illimités",
+        "Synchronisation chiffrée, hors-ligne 72 h",
+        "Windows, web, iPad et tablette Android",
         "Mises à jour incluses"
       ],
       "inLanguage": "fr",
@@ -425,6 +132,30 @@ footer a:hover { color: var(--gold); }
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Et mes dossiers actuels ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La reprise se fait par la collecte guidée : dix chapitres, un geste à la fois. L'import de vos dossiers depuis d'autres outils est en préparation, visé pour le début de 2027."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que deviennent mes données si j'arrête ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vos dossiers vivent d'abord sur votre appareil. Vous pouvez les exporter à tout moment : « Exporter mes données » produit une archive complète, vos données au format JSON et vos documents. Un autre format est possible sur simple demande. À la clôture du compte, les données sont supprimées dans un délai de 90 jours (article 10 des CGU)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qui met à jour la fiscalité, et quand ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le barème 2026 de l'impôt sur le revenu (revenus 2025) est intégré, comme l'IFI, la succession et le PFU. Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul. Quand une nouvelle version du logiciel est prête, un message le dit."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Mes données clients sont-elles en sécurité ?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -441,14 +172,6 @@ footer a:hover { color: var(--gold); }
         },
         {
           "@type": "Question",
-          "name": "Les barèmes fiscaux sont-ils à jour ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Le barème 2026 de l'impôt sur le revenu (revenus 2025) est intégré, comme l'IFI, la succession et le PFU. Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul. Quand une nouvelle version du logiciel est prête, un message le dit."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Quels textes les documents réglementaires citent-ils ?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -457,10 +180,10 @@ footer a:hover { color: var(--gold); }
         },
         {
           "@type": "Question",
-          "name": "Puis-je utiliser Ploutos sur iPad et Windows ?",
+          "name": "Nous sommes plusieurs conseillers : comment compter ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. Ploutos est disponible en version web (tout navigateur), en application installable sur iPad et Android (PWA), et en application bureau Windows. La synchronisation est automatique entre tous vos appareils."
+            "text": "Le prix se compte par licence, une licence par conseiller. À partir de quatre licences, la remise est de 20 % : écrivez-nous à contact@ecopatrimoine-conseil.com pour en bénéficier."
           }
         },
         {
@@ -478,414 +201,286 @@ footer a:hover { color: var(--gold); }
 </script>
 </head>
 <body>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="pi" viewBox="0 0 251 276"><path fill="currentColor" d="M156.49 101.35C147.25 99.59 138.95 100.52 129.64 100.85C127.62 126.59 125.91 168.55 117.35 190.91C115.21 196.5 110.97 200.45 106.31 201.24C100 202.31 93.71 200.96 90.46 195.25C83.15 182.41 104.56 171.58 112.13 142.31C115.65 128.7 117.22 115.39 118.12 101.28C86.03 95.32 88.57 121.45 79.03 117.72C84.03 100.33 91.91 82.57 112.46 82.52L202.9 82.3L202.7 100.42L173.57 100.86L170.3 150.67C169.78 158.52 169.86 166.5 172.13 174.02C174.03 180.32 180.46 182.34 186.3 181.87C197.54 180.96 198.67 166.72 198.89 167.63C198.28 165.12 209.5 163.02 197.17 188.31C192.74 197.39 184.21 201.84 174.3 201.7C159.99 201.51 150.37 191 150.64 176.4C151.09 151.65 154.51 127.87 156.51 101.36L156.49 101.35Z"/><path fill="currentColor" d="M114.99 262.98C84.04 257.1 56.76 240.19 37.68 214.86C17.34 187.87 8.73 154.57 13.43 121.1C18.13 87.63 35.59 58 62.58 37.65C88.31 18.26 119.77 9.54 151.65 12.84C153.21 13 154.78 13.18 156.34 13.4C189.81 18.1 219.44 35.56 239.79 62.55L247.72 56.58C225.04 26.49 192.31 8.43 157.73 3.57C156.17 3.35 154.61 3.17 153.04 3C119.86 -0.5 85.34 8.07 56.6 29.72C-3.59 75.08 -15.61 160.64 29.74 220.83C51.07 249.14 81.31 266.78 113.61 272.82L114.98 262.98H114.99Z"/><circle fill="#E3AF64" cx="206.7" cy="26.8" r="20"/></symbol></svg>
 
-<!-- NAVBAR -->
-<nav id="navbar">
-  <a href="/" class="nav-brand" aria-label="Ploutos — accueil">
-    <img src="logo.ploutos.svg" alt="Logo Ploutos — symbole pi" class="nav-logo">
-    <img src="lettrage.ploutos.svg" alt="Lettrage Ploutos" style="height:28px;width:auto;object-fit:contain;"/>
-  </a>
-  <div class="nav-links">
-    <a href="#fonctionnalites">Fonctionnalités</a>
-    <a href="#telechargements">Téléchargements</a>
-    <a href="#tarifs">Tarifs</a>
-    <a href="#faq">FAQ</a>
-    <a href="#about">À propos</a>
-    <a href="#contact">Contact</a>
+<header class="nav">
+  <div class="in">
+    <a class="tuile" href="/" aria-label="Ploutos — accueil"><svg aria-hidden="true" focusable="false"><use href="#pi"/></svg><span><b>PLOUTOS</b><span>by EcoPatrimoine Conseil</span></span></a>
+    <nav class="liens" aria-label="Navigation principale"><a href="#parcours">Le logiciel</a><a href="#prevoyance">Prévoyance</a><a href="#reglementaire">Réglementaire</a><a href="#nouveautes">Nouveautés</a><a href="/telechargement">Téléchargement</a><a href="#tarifs">Tarifs</a></nav>
+    <div class="cta"><a class="btn g" href="https://app.ploutos-cgp.fr">Se connecter</a><a class="btn o" href="/inscription.html">Essai gratuit 30 j</a></div>
+    <details class="menu"><summary><span>Menu</span></summary><nav aria-label="Navigation principale, menu"><a href="#parcours">Le logiciel</a><a href="#prevoyance">Prévoyance</a><a href="#reglementaire">Réglementaire</a><a href="#nouveautes">Nouveautés</a><a href="/telechargement">Téléchargement</a><a href="#tarifs">Tarifs</a><a href="#questions">Questions</a><a href="#contact">Contact</a><span class="sep"></span><a href="https://app.ploutos-cgp.fr">Se connecter</a></nav></details>
   </div>
-  <div class="nav-cta">
-    <a href="https://app.ploutos-cgp.fr" class="btn-nav-outline">Se connecter</a>
-    <a href="https://cal.com/david-perry-ecopatrimoine-conseil-ftutid/demo-ploutos" target="_blank" rel="noopener" class="btn-nav-outline">Réserver une démo</a>
-    <a href="/inscription.html" class="btn-nav-primary">Essai gratuit 30j</a>
-  </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero" id="accueil">
-  <div class="hero-left">
-    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Logiciel CGP indépendants</div>
-    <h1>La gestion patrimoniale<br><em>enfin</em> à votre image</h1>
-    <p class="hero-sub">Ploutos automatise vos calculs fiscaux sur les barèmes 2026, génère vos documents PDF aux couleurs de votre cabinet et centralise tous vos dossiers clients — en quelques minutes.</p>
-    <div class="hero-actions">
-      <a href="/inscription.html" class="btn-hero">Commencer l'essai gratuit →</a>
-      <a href="#fonctionnalites" class="btn-hero-ghost">Voir les fonctionnalités</a>
+<main id="contenu">
+
+<!-- HAUT DE PAGE -->
+<section class="hero" id="haut">
+  <div class="wrap texte">
+    <svg class="pi trace" viewBox="0 0 251 276" aria-hidden="true" focusable="false"><path class="tr" pathLength="1" d="M156.49 101.35C147.25 99.59 138.95 100.52 129.64 100.85C127.62 126.59 125.91 168.55 117.35 190.91C115.21 196.5 110.97 200.45 106.31 201.24C100 202.31 93.71 200.96 90.46 195.25C83.15 182.41 104.56 171.58 112.13 142.31C115.65 128.7 117.22 115.39 118.12 101.28C86.03 95.32 88.57 121.45 79.03 117.72C84.03 100.33 91.91 82.57 112.46 82.52L202.9 82.3L202.7 100.42L173.57 100.86L170.3 150.67C169.78 158.52 169.86 166.5 172.13 174.02C174.03 180.32 180.46 182.34 186.3 181.87C197.54 180.96 198.67 166.72 198.89 167.63C198.28 165.12 209.5 163.02 197.17 188.31C192.74 197.39 184.21 201.84 174.3 201.7C159.99 201.51 150.37 191 150.64 176.4C151.09 151.65 154.51 127.87 156.51 101.36L156.49 101.35Z"/><path class="ring" d="M114.99 262.98C84.04 257.1 56.76 240.19 37.68 214.86C17.34 187.87 8.73 154.57 13.43 121.1C18.13 87.63 35.59 58 62.58 37.65C88.31 18.26 119.77 9.54 151.65 12.84C153.21 13 154.78 13.18 156.34 13.4C189.81 18.1 219.44 35.56 239.79 62.55L247.72 56.58C225.04 26.49 192.31 8.43 157.73 3.57C156.17 3.35 154.61 3.17 153.04 3C119.86 -0.5 85.34 8.07 56.6 29.72C-3.59 75.08 -15.61 160.64 29.74 220.83C51.07 249.14 81.31 266.78 113.61 272.82L114.98 262.98H114.99Z"/><circle class="dot" cx="206.7" cy="26.8" r="20"/></svg>
+    <span class="eb up">Le logiciel patrimonial des CGP, CIF et courtiers</span>
+    <h1 class="up d1">Un bilan patrimonial complet, en <em>quelques minutes</em></h1>
+    <p class="lead up d2">De la collecte aux documents réglementaires : Ploutos chiffre la fiscalité, la succession et la prévoyance de vos clients, compare deux scénarios côte à côte et édite vos documents aux couleurs de votre cabinet.</p>
+    <div class="acts up d3"><a class="btn o" href="/inscription.html">Commencer l'essai gratuit <i aria-hidden="true">→</i></a><a class="btn l" href="#film" data-film><span class="play" aria-hidden="true"></span>Voir le film · 1 min</a></div>
+    <p class="trust up d4"><strong class="prix">50&nbsp;€ HT par mois, tout compris</strong><span><b aria-hidden="true">✓</b> 30 jours d'essai &nbsp;·&nbsp; <b aria-hidden="true">✓</b> sans carte bancaire</span></p>
+  </div>
+  <div class="stage up d4" id="film">
+    <div class="tilt" id="heroTilt">
+      <div class="fit film">
+        <video id="film-video" controls muted loop playsinline preload="none" width="1920" height="1080" poster="/video/ploutos-v3-bilan-1280.webp" aria-describedby="film-description">
+          <source src="/video/ploutos-v3-720.mp4" type="video/mp4">
+        </video>
+        <div class="cmd"><button type="button" id="film-bouton" aria-controls="film-video"><span class="ico" aria-hidden="true"></span><span id="film-txt">Mettre en pause</span></button><button type="button" class="grand" id="film-grand" aria-controls="film-video">Plein écran</button></div>
+      </div>
     </div>
-    <div class="hero-trust">
-      <div class="hero-trust-item">Essai 30 jours</div>
-      <div class="hero-trust-item">Sans carte bancaire</div>
-      <div class="hero-trust-item">Données chez vous</div>
-    </div>
+    <p class="film-note">Film sans paroles, d'une minute, qui tourne en boucle.</p>
+    <p class="sr" id="film-description">Le film montre un patrimoine épars qui devient un bilan, puis les fonctions du logiciel : la collecte guidée, la succession, la fiscalité, la prévoyance, les scénarios, les calculs rapides, le mode présentation, les sources et l'aide. Il se termine sur les documents réglementaires aux couleurs du cabinet, le prix de 50 euros hors taxes par mois et l'essai de 30 jours sans carte bancaire.</p>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats reveal">
-  <div class="stats-grid">
-    <div class="stat-item"><div class="stat-number">4</div><div class="stat-label">Phases : collecte, bilan, hypothèses, souscription</div></div>
-    <div class="stat-item"><div class="stat-number">2026</div><div class="stat-label">Barèmes fiscaux</div></div>
-    <div class="stat-item"><div class="stat-number">∞</div><div class="stat-label">Dossiers illimités</div></div>
-    <div class="stat-item"><div class="stat-number">30j</div><div class="stat-label">Essai gratuit — sans CB</div></div>
+<!-- TROIS PREUVES -->
+<section class="preuves" aria-label="En bref"><div class="wrap"><div class="g">
+  <a class="pv rv" href="#film" data-film id="exemple"><span class="vis docu" aria-hidden="true"><i></i><i></i><i class="c"></i><b><s style="--k:#B8672A;--h:100%"></s><s style="--k:#2B6CB0;--h:55%"></s><s style="--k:#7A5C9C;--h:30%"></s></b></span><span><span class="eb">L'exemple</span><h3>Voyez le document que recevra votre client</h3><p>Les documents aux couleurs du cabinet ferment le film, sur un dossier de démonstration. <u>Voir le film</u></p></span></a>
+  <a class="pv rv" href="#film" data-film><span class="vis vid" aria-hidden="true"><span class="play"></span></span><span><span class="eb">Le visuel</span><h3>Le parcours entier en une minute</h3><p>De la collecte aux documents réglementaires, dans un film sans paroles. <u>Regarder le film</u></p></span></a>
+  <a class="pv rv" href="https://cal.com/david-perry-ecopatrimoine-conseil-ftutid/demo-ploutos" target="_blank" rel="noopener"><span class="vis exp" aria-hidden="true"><svg focusable="false"><use href="#pi"/></svg></span><span><span class="eb">L'expérience</span><h3>Conçu par un CGP en exercice</h3><p>Ploutos est né du terrain : son concepteur l'utilise avec ses propres clients. <u>Réserver 30 minutes de démo</u></p></span></a>
+</div></div></section>
+
+<!-- LE LOGICIEL : QUATRE PHASES -->
+<section class="parc" id="parcours">
+  <div class="wrap rv" id="fonctionnalites"><span class="eb">Le logiciel, en vrai</span><h2 class="t">Quatre phases, le fil du rendez-vous</h2><p class="lead">Ce que vous voyez ici n'est pas une capture : c'est l'interface de la version 3, redessinée sur un dossier de démonstration.</p></div>
+  <div class="pin"><div class="sticky">
+    <div class="decor" aria-hidden="true"><span class="halo"></span><span class="plateau"></span><span class="fant">01</span></div>
+    <div class="textes wrap">
+
+      <article class="pas" data-pas="1" style="--k:var(--ph1)">
+        <div class="pas-t"><span class="no">01 · COLLECTE</span><h3>Un geste à la fois, rien ne se perd</h3><p>Famille, travail, revenus, immobilier, placements, prévoyance : dix chapitres qui disent où vous en êtes et ce qui manque.</p><ul><li>La saisie se fait dans une fiche à droite, sans quitter l'écran</li><li>Le risque et l'horizon d'un placement se déduisent de sa nature</li><li>Banques et assureurs dans une liste tenue à jour, avec leur logo</li></ul></div>
+        <figure class="ecr"><div class="fit"><div class="ecran anime" data-phase="1" role="img" aria-label="Écran de la collecte, chapitre Travail : la situation professionnelle de Robert et d'Erika Dupont, dossier de démonstration.">
+          <div class="bande"><div class="cab"><span class="sig">VC</span></div><div class="r1"><span class="ret">← Retour aux dossiers</span><span class="phs"><span class="ph on" style="--k:var(--ph1)"><i class="pt"></i>Collecte</span><span class="ph" style="--k:var(--ph2)"><i class="pt"></i>Bilan</span><span class="ph" style="--k:var(--ph3)"><i class="pt"></i>Hypothèses</span><span class="ph" style="--k:var(--ph4)"><i class="pt"></i>Souscription</span></span><span class="out"><i></i><i></i><i>?</i><i></i></span></div><div class="r2"><span class="past">RD</span><b class="dos">Dupont</b><span class="lib">Collecte</span><span class="fam">Robert Dupont (52 ans) et Erika Dupont (49 ans), mariés · 2 enfants</span><span class="cpt"><b>2/2</b> personnes complètes</span></div></div>
+          <div class="corps"><div class="vue on" data-v="1">
+            <div class="side"><div class="tete"><span class="eb">Collecte · Travail</span><h3>Collecte patrimoniale</h3></div><div class="en"><i>0</i>Premier contact et information<em>3/3</em></div><div class="en"><i>1</i>Données familiales<em>6/6</em></div><div class="en on"><i>2</i>Travail<em>2/2</em></div><div class="en"><i>3</i>Revenus<em>3/3</em></div><div class="en"><i>4</i>Immobilier<em>3/3</em></div><div class="en"><i>5</i>Placements<em>5/5</em></div><div class="en"><i>6</i>Crédits<em>3/3</em></div><div class="en"><i>7</i>Prévoyance et contrats<em class="ac">6/7</em></div><div class="en"><i>8</i>Professionnel<em>1/1</em></div><div class="en"><i>9</i>Volontés et transmissions<em>2/2</em></div></div>
+            <div class="pg"><div class="c"><div class="pers"><span class="ini">RD</span><div><b>Robert Dupont</b><span>Formateur</span></div><span class="mod">Modifier</span></div><div class="ch2"><div class="bl"><div class="lg">Statut professionnel<b>Profession libérale</b></div><div class="lg">Caisse d'affiliation<b>CIPAV</b></div></div><div class="bl"><div class="lg">Début d'activité<b>21 décembre 2021</b></div><div class="lg">Revenu de référence (prévoyance)<b>120 000&nbsp;€ par an</b></div></div></div></div>
+            <div class="c"><div class="pers"><span class="ini">ED</span><div><b>Erika Dupont</b><span>Responsable de structure sociale</span></div><span class="mod">Modifier</span></div><div class="ch2"><div class="bl"><div class="lg">Statut professionnel<b>Salariée cadre</b></div><div class="lg">Employeur et convention<b>convention collective reconnue</b></div></div><div class="bl"><div class="lg">Temps et embauche<b>temps plein, 3 septembre 2012</b></div><div class="lg">Revenu de référence (prévoyance)<b>54 000&nbsp;€ par an</b></div></div></div></div></div>
+          </div></div>
+        </div></div></figure>
+      </article>
+
+      <article class="pas" data-pas="2" style="--k:var(--ph2)">
+        <div class="pas-t"><span class="no">02 · BILAN</span><h3>Le patrimoine se lit d'un coup d'œil</h3><p>Une vue d'ensemble, puis un chapitre par écran : patrimoine, revenus et fiscalité, prévoyance, succession, projection.</p><ul><li>IR, IFI, succession et assurance-vie réunis</li><li>Prévoyance : régimes obligatoires, conventions collectives, indépendants</li><li>«&nbsp;Présenter au client&nbsp;» : plein écran, chiffres en grand</li></ul></div>
+        <figure class="ecr"><div class="fit"><div class="ecran anime" data-phase="2" role="img" aria-label="Écran du bilan, vue d'ensemble : patrimoine, succession et impôt du foyer Dupont, dossier de démonstration.">
+          <div class="bande"><div class="cab"><span class="sig">VC</span></div><div class="r1"><span class="ret">← Retour aux dossiers</span><span class="phs"><span class="ph fait" style="--k:var(--ph1)"><i class="pt"></i>Collecte</span><span class="ph on" style="--k:var(--ph2)"><i class="pt"></i>Bilan</span><span class="ph" style="--k:var(--ph3)"><i class="pt"></i>Hypothèses</span><span class="ph" style="--k:var(--ph4)"><i class="pt"></i>Souscription</span></span><span class="out"><i></i><i></i><i>?</i><i></i></span></div><div class="r2"><span class="past">RD</span><b class="dos">Dupont</b><span class="lib">Bilan</span><span class="fam">Robert Dupont (52 ans) et Erika Dupont (49 ans), mariés · 2 enfants</span><span class="pres">Présenter au client</span></div></div>
+          <div class="corps"><div class="vue on" data-v="2">
+            <div class="side"><div class="tete"><span class="eb">Bilan</span><h3>Vue d'ensemble</h3></div><div class="en on"><i></i>Vue d'ensemble<em></em></div><div class="en"><i>1</i>Patrimoine<em></em></div><div class="en"><i>2</i>Revenus et fiscalité<em></em></div><div class="en"><i>3</i>Prévoyance personnelle<em></em></div><div class="en"><i></i>Prévoyance collective<em></em></div><div class="en"><i>4</i>Succession<em></em></div><div class="en"><i>5</i>Projection<em></em></div></div>
+            <div class="pg"><div class="g2"><div class="c"><span class="eb">Chapitre 1 · Patrimoine</span><h4>Ce que possède le foyer</h4><div class="hn"><span data-count="1284000">1 284 000</span> <small>€</small></div><div class="sub">actif · passif 186 000&nbsp;€ · net 1 098 000&nbsp;€</div>
+              <div class="histo"><div style="--h:100;--i:0;--k:#B8672A" data-v="742 000&nbsp;€"></div><div style="--h:43;--i:1;--k:#2B6CB0" data-v="318 000&nbsp;€"></div><div style="--h:22;--i:2;--k:#7A5C9C" data-v="164 000&nbsp;€"></div><div style="--h:8;--i:3;--k:#2C8654" data-v="60 000&nbsp;€"></div></div><div class="leg"><span>Immobilier</span><span>Placements</span><span>Professionnel</span><span>Liquidités</span></div><div style="margin-top:12px"><div class="li"><span>Résidence principale, Perpignan</span><b>460 000&nbsp;€</b></div><div class="li"><span>Appartement locatif, Narbonne</span><b>282 000&nbsp;€</b></div><div class="li"><span>Assurance-vie, deux contrats</span><b>214 000&nbsp;€</b></div><div class="li"><span>Parts de la société d'exercice</span><b>164 000&nbsp;€</b></div></div></div>
+              <div class="col"><div class="c"><span class="eb">Chapitre 4 · Succession</span><h4>Si Robert décédait aujourd'hui</h4><div class="rep"><i style="--w:58;--k:#0F172A"></i><i style="--w:30;--k:#26428B"></i><i style="--w:12;--k:#C4973D"></i></div><div class="li"><span>Net reçu par Erika</span><b>612 400&nbsp;€</b></div><div class="li"><span>Net reçu par les enfants</span><b>399 200&nbsp;€</b></div><div class="li"><span>Droits</span><b>86 400&nbsp;€</b></div></div>
+              <div class="c" style="flex:1"><span class="eb">Chapitre 2 · Revenus et fiscalité</span><h4>Impôt sur le revenu</h4><div class="rep"><i style="--w:12;--k:#CBD5E1"></i><i style="--w:28;--k:#94A3B8"></i><i style="--w:44;--k:#26428B"></i><i style="--w:16;--k:#0F172A"></i></div><div class="li"><span>Impôt du foyer</span><b>31 870&nbsp;€</b></div><div class="li"><span>Tranche marginale</span><b>30&nbsp;%</b></div></div></div></div></div>
+          </div></div>
+        </div></div></figure>
+      </article>
+
+      <article class="pas" data-pas="3" style="--k:var(--ph3)">
+        <div class="pas-t"><span class="no">03 · HYPOTHÈSES</span><h3>Simulez librement, sans toucher au dossier</h3><p>Donation, démembrement, vente, versement : un scénario est une copie du dossier où l'on agit librement. Il se compare au dossier d'aujourd'hui, ou à un autre scénario.</p><ul><li>Le verdict : aujourd'hui, avec le scénario, l'écart</li><li>Le dossier d'origine ne bouge pas</li><li>Deux scénarios se comparent côte à côte</li></ul></div>
+        <figure class="ecr"><div class="fit"><div class="ecran anime" data-phase="3" role="img" aria-label="Écran des hypothèses : le verdict d'un scénario de donation, comparé au dossier d'aujourd'hui, dossier de démonstration.">
+          <div class="bande"><div class="cab"><span class="sig">VC</span></div><div class="r1"><span class="ret">← Retour aux dossiers</span><span class="phs"><span class="ph fait" style="--k:var(--ph1)"><i class="pt"></i>Collecte</span><span class="ph fait" style="--k:var(--ph2)"><i class="pt"></i>Bilan</span><span class="ph on" style="--k:var(--ph3)"><i class="pt"></i>Hypothèses</span><span class="ph" style="--k:var(--ph4)"><i class="pt"></i>Souscription</span></span><span class="out"><i></i><i></i><i>?</i><i></i></span></div><div class="r2"><span class="past">RD</span><b class="dos">Dupont</b><span class="lib">Hypothèses</span><span class="fam">Robert Dupont (52 ans) et Erika Dupont (49 ans), mariés · 2 enfants</span><span class="pres">Présenter au client</span></div></div>
+          <div class="corps"><div class="vue on" data-v="3">
+            <div class="side"><div class="tete"><span class="eb">Hypothèses</span><h3>Scénarios</h3></div><div class="en on"><i>A</i>Donation de la nue-propriété<em></em></div><div class="en"><i>B</i>Versement sur le PER<em></em></div><div class="en"><i>C</i>Vente du local<em></em></div><div class="aj" style="margin-top:12px">Comparer deux scénarios</div></div>
+            <div class="pg"><div class="c"><span class="eb">Scénario A · Transmission</span><h4>Donner la nue-propriété de l'appartement de Narbonne</h4>
+              <div class="verd2"><span class="hd">Le verdict</span><span class="hd">Aujourd'hui</span><span class="hd">Avec le scénario</span><span class="hd">Écart</span><span class="lb">Droits de succession</span><b>86 400&nbsp;€</b><b class="nv"><u><span data-count="31200">31 200</span> €</u></b><b class="ec">− 55 200&nbsp;€</b><span class="lb">Net transmis aux enfants</span><b>399 200&nbsp;€</b><b class="nv">454 400&nbsp;€</b><b class="ec">+ 55 200&nbsp;€</b></div>
+              <p class="syn">Avec cette donation, les enfants reçoivent <b>55 200&nbsp;€ de plus</b> et les droits sont divisés par près de trois.</p></div>
+              <div class="c" style="flex:1"><span class="eb">Aujourd'hui · avec le scénario</span><div class="duo"><div class="grp"><i style="--h:100"></i><i style="--h:36"></i></div><div class="grp"><i style="--h:70"></i><i style="--h:80"></i></div><div class="grp"><i style="--h:88"></i><i style="--h:88"></i></div></div><div class="leg" style="gap:10px"><span>Droits</span><span>Net enfants</span><span>Net conjoint</span></div></div></div>
+          </div></div>
+        </div></div></figure>
+      </article>
+
+      <article class="pas" data-pas="4" style="--k:var(--ph4)">
+        <div class="pas-t"><span class="no">04 · SOUSCRIPTION</span><h3>La pile réglementaire, dans l'ordre</h3><p>Information, recueil, conseil, proposition : les documents s'enchaînent et leur état se voit à la couleur.</p><ul><li>Un entretien de recueil en cinq chapitres</li><li>Profil investisseur, durabilité, capacité à subir des pertes</li><li>Un seul PDF contient tout ce qui est coché</li></ul></div>
+        <figure class="ecr"><div class="fit"><div class="ecran anime" data-phase="4" role="img" aria-label="Écran de la souscription : la pile des documents réglementaires et leur état, dossier de démonstration.">
+          <div class="bande"><div class="cab"><span class="sig">VC</span></div><div class="r1"><span class="ret">← Retour aux dossiers</span><span class="phs"><span class="ph fait" style="--k:var(--ph1)"><i class="pt"></i>Collecte</span><span class="ph fait" style="--k:var(--ph2)"><i class="pt"></i>Bilan</span><span class="ph fait" style="--k:var(--ph3)"><i class="pt"></i>Hypothèses</span><span class="ph on" style="--k:var(--ph4)"><i class="pt"></i>Souscription</span></span><span class="out"><i></i><i></i><i>?</i><i></i></span></div><div class="r2"><span class="past">RD</span><b class="dos">Dupont</b><span class="lib">Souscription</span><span class="fam">Robert Dupont (52 ans) et Erika Dupont (49 ans), mariés · 2 enfants</span><span class="cpt"><b>4/10</b> documents prêts</span></div></div>
+          <div class="corps"><div class="vue on" data-v="4">
+            <div class="side"><div class="tete"><span class="eb">Souscription</span><h3>Documents</h3></div><div class="en"><i>1</i>Information<em>2/2</em></div><div class="en on"><i>2</i>Recueil des besoins<em class="ac">0/3</em></div><div class="en"><i>3</i>Conseil<em class="ac">2/3</em></div><div class="en"><i>4</i>Proposition<em class="ac">0/2</em></div></div>
+            <div class="pg"><div class="pile">
+              <div class="doc" style="--k:#2C8654;--i:0"><span class="num">1</span><div><b>Document d'entrée en relation (DER)</b><span>Information</span></div><span class="et">Prêt</span></div>
+              <div class="doc" style="--k:#2C8654;--i:1"><span class="num">2</span><div><b>Lettre de mission</b><span>Information</span></div><span class="et">Prêt</span></div>
+              <div class="doc" style="--k:#B45309;--i:2"><span class="num">3</span><div><b>Questionnaire de profil investisseur</b><span>Recueil des besoins · entretien, chapitre 2 sur 5</span></div><span class="et">À compléter</span></div>
+              <div class="doc" style="--k:#2C8654;--i:3"><span class="num">4</span><div><b>Rapport de conseil patrimonial</b><span>Conseil · bilan, notes, scénario A, textes appliqués</span></div><span class="et">Prêt</span></div>
+              <div class="doc" style="--k:#B45309;--i:4"><span class="num">5</span><div><b>Déclaration d'adéquation</b><span>Conseil · après le recueil</span></div><span class="et">À compléter</span></div>
+            </div><div class="c" style="flex:1"><span class="eb">Entretien de recueil</span><h4>Reprendre au chapitre 2 : tolérance au risque</h4><div class="sub">Connaissances et expérience, tolérance au risque, horizon et objectifs, préférences de durabilité, capacité à subir des pertes.</div></div></div>
+          </div></div>
+        </div></div></figure>
+      </article>
+
+      <div class="jal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="colle" aria-hidden="true">
+      <div class="tilt" id="parcTilt"><div class="ombre"></div></div>
+      <div class="sat h" data-s="1"><span class="eb">Nouveau placement</span><b>Assurance-vie</b><p>risque et horizon déduits de la nature</p></div>
+      <div class="sat b" data-s="1"><span class="pc">2/2</span><p>personnes complètes</p></div>
+      <div class="sat h" data-s="2"><span class="eb">Transmis, net de droits</span><b>1 011 600&nbsp;€</b><p>au conjoint et aux enfants</p></div>
+      <div class="sat b" data-s="2"><span class="pc">⛶</span><p>Présenter au client, plein écran</p></div>
+      <div class="sat h" data-s="3"><span class="eb">Écart</span><b>− 55 200&nbsp;€</b><p>de droits de succession</p></div>
+      <div class="sat b" data-s="3"><span class="pc">✓</span><p>le dossier d'origine ne bouge pas</p></div>
+      <div class="sat h" data-s="4"><span class="eb">Rapport de conseil</span><b>Prêt</b><p>un seul PDF, tout ce qui est coché</p></div>
+      <div class="sat b" data-s="4"><span class="pc">4/10</span><p>documents prêts</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PRÉVOYANCE -->
+<section class="prev" id="prevoyance"><div class="cols">
+  <div class="scn"><span class="halo" aria-hidden="true"></span>
+    <div class="tilt" id="prevTilt"><div class="fit"><div class="ecran anime" data-phase="2" role="img" aria-label="Écran du bilan, chapitre Prévoyance personnelle : en cas d'arrêt de travail, ce que versent la Sécurité sociale, la prévoyance collective et le contrat individuel, et ce qui manque, dossier de démonstration.">
+      <div class="bande"><div class="cab"><span class="sig">VC</span></div><div class="r1"><span class="ret">← Retour aux dossiers</span><span class="phs"><span class="ph fait" style="--k:var(--ph1)"><i class="pt"></i>Collecte</span><span class="ph on" style="--k:var(--ph2)"><i class="pt"></i>Bilan</span><span class="ph" style="--k:var(--ph3)"><i class="pt"></i>Hypothèses</span><span class="ph" style="--k:var(--ph4)"><i class="pt"></i>Souscription</span></span><span class="out"><i></i><i></i><i>?</i><i></i></span></div><div class="r2"><span class="past">RD</span><b class="dos">Dupont</b><span class="lib">Bilan</span><span class="fam">Robert Dupont (52 ans) et Erika Dupont (49 ans), mariés · 2 enfants</span><span class="pres">Présenter au client</span></div></div>
+      <div class="corps"><div class="vue on" data-v="5">
+        <div class="side"><div class="tete"><span class="eb">Bilan</span><h3>Prévoyance</h3></div><div class="en"><i></i>Vue d'ensemble<em></em></div><div class="en"><i>1</i>Patrimoine<em></em></div><div class="en"><i>2</i>Revenus et fiscalité<em></em></div><div class="en on"><i>3</i>Prévoyance personnelle<em></em></div><div class="en"><i></i>Prévoyance collective<em></em></div><div class="en"><i>4</i>Succession<em></em></div><div class="en"><i>5</i>Projection<em></em></div></div>
+        <div class="pg"><div class="g2"><div class="c graf"><span class="eb">Chapitre 3 · Prévoyance personnelle</span><h4>Erika en arrêt de travail : ce que perçoit le foyer</h4>
+          <div class="pilev"><div class="ref"><span>besoin</span></div>
+            <div class="colv" style="--i:0"><i style="--h:40;--k:#0F172A"></i><i style="--h:60;--k:#5B7BB5"></i><i class="m" style="--h:0"></i><em>carence</em></div>
+            <div class="colv" style="--i:1"><i style="--h:40;--k:#0F172A"></i><i style="--h:30;--k:#5B7BB5"></i><i style="--h:0;--k:#26428B"></i><i class="m" style="--h:30"></i><em>3 mois</em></div>
+            <div class="colv" style="--i:2"><i style="--h:40;--k:#0F172A"></i><i style="--h:22;--k:#5B7BB5"></i><i style="--h:14;--k:#26428B"></i><i class="m" style="--h:24"></i><em>1 an</em></div>
+            <div class="colv" style="--i:3"><i style="--h:32;--k:#0F172A"></i><i style="--h:22;--k:#5B7BB5"></i><i style="--h:14;--k:#26428B"></i><i class="m" style="--h:32"></i><em>3 ans</em></div></div>
+          <div class="legv"><span style="--k:#0F172A">Sécurité sociale</span><span style="--k:#5B7BB5">Prévoyance collective</span><span style="--k:#26428B">Contrat individuel</span><span class="m">ce qui manque</span></div></div>
+          <div class="col"><div class="c"><span class="eb">Qui verse quoi</span><h4>Erika, salariée cadre</h4><div class="li"><span>Sécurité sociale</span><b>calculée</b></div><div class="li"><span>Prévoyance collective</span><b>minima de la convention collective</b></div><div class="li"><span>Contrat individuel</span><b>saisi en collecte</b></div><div class="li"><span>ce qui manque</span><b>chiffré</b></div></div>
+          <div class="c"><span class="eb">Décès</span><h4>Capitaux versés aux proches</h4><div class="li"><span>Régime obligatoire</span><b>repris</b></div><div class="li"><span>Prévoyance collective</span><b>reprise</b></div><div class="li"><span>Contrats individuels</span><b>repris</b></div><div class="sub" style="margin-top:8px">Dossier de démonstration, proportions d'illustration.</div></div></div></div></div>
+      </div></div>
+    </div></div><div class="ombre" aria-hidden="true"></div>
+      <div class="sat b on" style="right:-30px;bottom:-34px;left:auto" aria-hidden="true"><span class="pc" style="--phc:#26428B">CCN</span><p>minima de la convention collective, à défaut de contrat saisi</p></div>
+      <div class="sat h on" style="left:auto;right:-46px;top:-48px" aria-hidden="true"><span class="eb">Ce qui manque</span><b>visible</b><p>période par période</p></div>
+    </div></div>
+  <div class="rv txt"><span class="eb">Prévoyance</span><h2 class="t">La prévoyance de vos clients, enfin chiffrée</h2><p class="lead">Arrêt de travail, invalidité, décès : Ploutos montre qui verse quoi, et jusqu'à quand. Ce qui manque se voit, il ne se devine plus.</p>
+    <ul class="puces"><li><b>Régimes obligatoires</b> des salariés, des fonctionnaires, des indépendants, des professions libérales et des exploitants agricoles</li><li><b>Conventions collectives</b> : à défaut de contrat saisi, les minima de la convention sont retenus</li><li><b>Contrats individuels</b> saisis une fois, en collecte</li><li><b>Prévoyance collective d'entreprise</b> : un chapitre à part compare ce que la branche impose à ce qui est souscrit, et nomme l'écart</li></ul></div>
+</div></section>
+
+<!-- RÉGLEMENTAIRE -->
+<section class="regl" id="reglementaire"><div class="wrap">
+  <div class="rv centre"><span class="eb">Réglementaire</span><h2 class="t">Le réglementaire, sans le poids</h2><p class="lead">Information, recueil, conseil, proposition : les documents se préparent pendant que vous travaillez, dans l'ordre attendu. Une pièce incomplète s'imprime en projet, sans signature. Vous n'y pensez plus : vous les relisez et vous les remettez.</p></div>
+  <ol class="etapes"><li class="fil" aria-hidden="true"></li>
+    <li class="et1" style="--k:#2C8654;--i:0"><span class="n" aria-hidden="true">1</span><h3>Information</h3><p>Le document d'entrée en relation et la lettre de mission.</p></li>
+    <li class="et1" style="--k:#B45309;--i:1"><span class="n" aria-hidden="true">2</span><h3>Recueil</h3><p>Profil investisseur, durabilité, capacité à subir des pertes : un seul entretien, en cinq chapitres.</p></li>
+    <li class="et1" style="--k:#26428B;--i:2"><span class="n" aria-hidden="true">3</span><h3>Conseil</h3><p>Le document de conseil suit l'écran : le bilan, vos notes, vos scénarios et les textes appliqués.</p></li>
+    <li class="et1" style="--k:#8A4B2A;--i:3"><span class="n" aria-hidden="true">4</span><h3>Proposition</h3><p>Les préconisations et les documents précontractuels.</p></li>
+  </ol>
+  <p class="avert rv">Ploutos vous aide à produire ces documents ; il ne certifie pas leur conformité, qui reste de votre responsabilité de conseiller.</p>
+</div></section>
+
+<!-- VOS COULEURS -->
+<section class="ident" id="cabinet"><div class="wrap"><div class="cols">
+  <div class="rv"><span class="eb">Votre image, pas la nôtre</span><h2 class="t">Vos couleurs, pas les nôtres</h2><p class="lead">La bande du cabinet et chaque document prennent vos couleurs, votre logo et votre signature. Votre client voit votre cabinet, pas l'éditeur.</p>
+    <p class="exm"><b>Quatre exemples, ou la vôtre.</b> Les couleurs sont 100&nbsp;% personnalisables : cinq rôles, réglés dans les paramètres du cabinet avec votre logo et votre signature. Une couleur principale trop claire pour rester lisible est refusée, avec un mot.</p>
+    <fieldset class="nuan"><legend>Essayer une couleur de cabinet</legend>
+      <button type="button" aria-pressed="true" style="--a:#101B3B;--b:#26428B" data-c="#101B3B,#26428B"><i></i>Encre</button>
+      <button type="button" aria-pressed="false" style="--a:#5B1F2E;--b:#9A4A5C" data-c="#5B1F2E,#9A4A5C"><i></i>Bordeaux</button>
+      <button type="button" aria-pressed="false" style="--a:#1F4D3A;--b:#3F7D62" data-c="#1F4D3A,#3F7D62"><i></i>Forêt</button>
+      <button type="button" aria-pressed="false" style="--a:#3B3A52;--b:#6B6A8C" data-c="#3B3A52,#6B6A8C"><i></i>Ardoise</button>
+      <label class="lavotre"><input type="color" value="#7A3E9D"><span>La vôtre</span></label>
+    </fieldset>
+    <p class="trop" id="trop" role="status"></p>
+  </div>
+  <div class="eventail rv" aria-hidden="true">
+    <div class="feuille" style="--z:-13deg;--x:-70px"><div class="bandeau"></div><span class="cabn">Votre cabinet</span><div class="tr" style="margin-top:40px"></div><div class="tr"></div><div class="tr c"></div><div class="mini"><i style="--h:40"></i><i style="--h:65"></i><i style="--h:52"></i><i style="--h:88"></i><i style="--h:70"></i></div><div class="tr"></div><div class="tr c"></div><div class="pied"><span>Lettre de mission</span><span>3</span></div></div>
+    <div class="feuille" style="--z:-3deg;--x:-8px"><div class="bandeau"></div><span class="cabn">Votre cabinet</span><div class="tr" style="margin-top:40px"></div><div class="tr c"></div><div class="mini"><i style="--h:80"></i><i style="--h:34"></i><i style="--h:60"></i><i style="--h:26"></i></div><div class="tr"></div><div class="tr"></div><div class="tr c"></div><div class="pied"><span>Revenus et fiscalité</span><span>2</span></div></div>
+    <div class="feuille" style="--z:8deg;--x:60px"><div class="bandeau"></div><span class="cabn">Votre cabinet</span><span class="h5">Document de conseil</span><p>M. et Mme Dupont · dossier de démonstration</p><div class="mini" style="margin-top:44px"><i style="--h:92"></i><i style="--h:48"></i><i style="--h:30"></i><i style="--h:16"></i></div><p>Patrimoine, revenus et fiscalité, prévoyance, succession, scénarios.</p><div class="pied"><span>Votre conseiller · ORIAS</span><span>1</span></div></div>
   </div>
 </div>
+<div class="fit bande-demo rv" aria-hidden="true"><div class="ecran">
+  <div class="bande"><div class="cab"><span class="sig">VC</span></div><div class="r1"><span class="ret">← Retour aux dossiers</span><span class="phs"><span class="ph on" style="--k:var(--ph1)"><i class="pt"></i>Collecte</span><span class="ph" style="--k:var(--ph2)"><i class="pt"></i>Bilan</span><span class="ph" style="--k:var(--ph3)"><i class="pt"></i>Hypothèses</span><span class="ph" style="--k:var(--ph4)"><i class="pt"></i>Souscription</span></span><span class="out"><i></i><i></i><i>?</i><i></i></span></div><div class="r2"><span class="past">RD</span><b class="dos">Dupont</b><span class="lib">Collecte</span><span class="fam">Robert Dupont (52 ans) et Erika Dupont (49 ans), mariés · 2 enfants</span><span class="cpt"><b>2/2</b> personnes complètes</span></div></div>
+</div></div>
+</div></section>
 
-<!-- LE FILM -->
-<section class="section film" id="film" aria-labelledby="film-titre">
-  <div class="section-label text-center reveal">Le film</div>
-  <h2 class="section-title text-center reveal reveal-delay-1" id="film-titre">Ploutos en <em>une minute</em></h2>
-  <p class="section-sub text-center reveal reveal-delay-2">De la collecte aux documents réglementaires : le parcours entier, tel qu'il se déroule dans le logiciel.</p>
-  <div class="film-cadre reveal">
-    <video id="film-video" controls muted loop playsinline preload="none" width="1920" height="1080" poster="/video/ploutos-v3-bilan-1280.webp" aria-describedby="film-description">
-      <source src="/video/ploutos-v3-720.mp4" type="video/mp4">
-      <img src="/video/ploutos-v3-bilan-1280.jpg" width="1280" height="720" alt="Le bilan patrimonial dans Ploutos : patrimoine, succession, revenus et fiscalité.">
-    </video>
-    <button type="button" class="film-bouton" id="film-bouton" aria-controls="film-video"><span class="film-ico" aria-hidden="true"></span><span class="film-txt" id="film-txt">Mettre en pause</span></button>
+<!-- CE QUI FAIT LA DIFFÉRENCE -->
+<section class="atouts" id="atouts"><div class="wrap">
+  <div class="rv"><span class="eb">Ce qui fait la différence</span><h2 class="t">Conçu par un CGP en exercice, pour les indépendants</h2></div>
+  <div class="g">
+    <div class="at gr rv"><span class="eb">Calculs</span><h3>Des barèmes sourcés, des calculs relus texte par texte</h3><p>Sous les fiches fiscales, le texte de loi et son état de veille. Le barème 2026 de l'impôt sur le revenu (revenus 2025), lu dans le référentiel du logiciel :</p>
+      <ul class="bar"><li><span>0&nbsp;%</span><i style="--w:12;--i:0"></i><b>jusqu'à 11 600&nbsp;€</b></li><li><span>11&nbsp;%</span><i style="--w:30;--i:1"></i><b>jusqu'à 29 579&nbsp;€</b></li><li><span>30&nbsp;%</span><i style="--w:58;--i:2"></i><b>jusqu'à 84 577&nbsp;€</b></li><li><span>41&nbsp;%</span><i style="--w:84;--i:3"></i><b>jusqu'à 181 917&nbsp;€</b></li><li><span>45&nbsp;%</span><i style="--w:100;--i:4"></i><b>au-delà</b></li></ul>
+      <p class="bar-note">Tranches par part de quotient familial.</p>
+      <p class="rapide"><b>Calculs rapides</b> : onze calculateurs sur une page, lisibles en rendez-vous, qui reprennent le dossier ouvert.</p></div>
+    <div class="at rv"><span class="eb">Savoir</span><h3>Un wiki et un «&nbsp;?&nbsp;» sur chaque champ difficile</h3><p>L'aide est là où vous travaillez : la règle et sa source, là où la question se pose. Un tuto guidé par écran, sur un dossier de démonstration.</p></div>
+    <div class="at rv"><span class="eb">Données</span><h3>Données d'abord chez vous</h3><p>Vos dossiers vivent d'abord sur votre appareil et restent utilisables 72&nbsp;h hors-ligne. Ils sont aussi synchronisés sur un cloud chiffré, hébergé en Union européenne (Irlande).</p></div>
+    <div class="at rv"><span class="eb">Veille</span><h3>Les textes suivis, relus chaque nuit</h3><p>Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul.</p><p>Sur le bureau, trois actualités de sources publiques et les textes suivis qui ont changé.</p></div>
+    <div class="at rv"><span class="eb">Appareils</span><h3>Au bureau et en rendez-vous</h3><p>Windows, navigateur, iPad et tablette Android : le même dossier, posé devant le client. <a href="/telechargement">Installer Ploutos</a></p></div>
   </div>
-  <p class="film-note">Film sans paroles, d'une minute, qui tourne en boucle.</p>
-  <p class="sr-only" id="film-description">Le film montre un patrimoine épars qui devient un bilan, puis les fonctions du logiciel : la collecte guidée, la succession, la fiscalité, la prévoyance, les scénarios, les calculs rapides, le mode présentation, les sources et l'aide. Il se termine sur les documents réglementaires aux couleurs du cabinet, le prix de 50 euros hors taxes par mois et l'essai de 30 jours sans carte bancaire.</p>
-</section>
+</div></section>
 
-<!-- FEATURES -->
-<section class="section features-bg" id="fonctionnalites">
-  <div class="section-label text-center reveal">Ce que Ploutos fait pour vous</div>
-  <h2 class="section-title text-center reveal reveal-delay-1">Tout le cycle du conseil patrimonial</h2>
-  <p class="section-sub text-center reveal reveal-delay-2">De la collecte au bilan patrimonial et à l'édition des documents réglementaires, en passant par les calculs fiscaux sur les barèmes 2026. La prévoyance est projetée caisse par caisse : arrêt de travail, invalidité et décès, avec ce que verse le régime obligatoire, ce que versent les contrats, et ce qui manque.</p>
-  <div class="features-grid">
-    <div class="feature-card reveal">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg></div>
-      <div class="feature-title">Calculs fiscaux automatisés</div>
-      <div class="feature-desc">Barème 2026 — imposition des revenus 2025. IR, IFI, Succession, PFU — résultats dès la saisie, avec une aide sur chaque champ difficile. Calculs rapides : onze calculateurs sur une page, lisibles en rendez-vous, qui reprennent le dossier ouvert.</div>
-      <div class="feature-pills"><span class="pill">IR 2026</span><span class="pill">IFI</span><span class="pill">Succession</span><span class="pill">PFU</span></div>
-    </div>
-    <div class="feature-card reveal reveal-delay-1">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></div>
-      <div class="feature-title">Documents PDF professionnels</div>
-      <div class="feature-desc">Le document de conseil et la lettre de mission réglementaire, aux couleurs de votre cabinet. Un panier multi-documents, un seul PDF final.</div>
-      <div class="feature-pills"><span class="pill">Logo cabinet</span><span class="pill">Signature</span><span class="pill">L521-2</span><span class="pill">DDA</span></div>
-    </div>
-    <div class="feature-card reveal reveal-delay-2">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg></div>
-      <div class="feature-title">Gestion multi-clients</div>
-      <div class="feature-desc">Dossiers clients illimités, organisés, synchronisés et accessibles depuis n'importe quel appareil.</div>
-      <div class="feature-pills"><span class="pill">Sync cloud</span><span class="pill">Mode offline</span><span class="pill">Multi-appareils</span></div>
-    </div>
-    <div class="feature-card reveal">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <path d="M11 18H8a2 2 0 0 1-2-2V9" /></svg></div>
-      <div class="feature-title">Comparateur d'hypothèses</div>
-      <div class="feature-desc">Un scénario est une copie du dossier où l'on agit librement ; deux scénarios se comparent côte à côte. Donation, vente, démembrement.</div>
-      <div class="feature-pills"><span class="pill">Scénarios</span><span class="pill">Deltas</span><span class="pill">Donations</span></div>
-    </div>
-    <div class="feature-card reveal reveal-delay-1">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg></div>
-      <div class="feature-title">Identité visuelle complète</div>
-      <div class="feature-desc">5 couleurs personnalisables, logo, signature du conseiller. Chaque PDF reflète votre cabinet, pas l'éditeur.</div>
-      <div class="feature-pills"><span class="pill">Couleurs</span><span class="pill">Logo</span><span class="pill">ORIAS / RCP</span></div>
-    </div>
-    <div class="feature-card reveal reveal-delay-2">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></div>
-      <div class="feature-title">Données chez vous — RGPD</div>
-      <div class="feature-desc">Local-first : vos dossiers vivent sur votre appareil et restent utilisables 72 h hors-ligne. La synchronisation passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande).</div>
-      <div class="feature-pills"><span class="pill">Local-first</span><span class="pill">Chiffré</span><span class="pill">RGPD</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- TÉLÉCHARGEMENTS -->
-<section class="section downloads" id="telechargements">
-  <div class="section-label text-center reveal">Multi-plateforme</div>
-  <h2 class="section-title text-center reveal reveal-delay-1">Disponible sur <em>tous</em> vos appareils</h2>
-  <p class="section-sub text-center reveal reveal-delay-2">Accédez à Ploutos depuis votre bureau Windows, votre navigateur web, votre iPad ou votre smartphone Android.</p>
-  <div class="downloads-grid">
-    <a href="https://app.ploutos-cgp.fr" class="dl-card reveal">
-      <div class="dl-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#101B3B;display:block"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg></div>
-      <div class="dl-platform">Web</div>
-      <div class="dl-detail">Accès direct navigateur<br>Aucune installation</div>
-      <span class="dl-badge available">Disponible</span>
-    </a>
-    <a href="https://github.com/Ecopatrimoine/ploutos-releases/releases/latest" id="btn-windows" class="dl-card reveal reveal-delay-1">
-      <div class="dl-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#101B3B;display:block"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg></div>
-      <div class="dl-platform">Windows</div>
-      <div class="dl-detail">Application de bureau<br>Installation guidée</div>
-      <span class="dl-badge available">✓ Disponible</span>
-    </a>
-    <a href="/inscription.html" class="dl-card reveal reveal-delay-2">
-      <div class="dl-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#101B3B;display:block"><rect width="16" height="20" x="4" y="2" rx="2" ry="2" /> <line x1="12" x2="12.01" y1="18" y2="18" /></svg></div>
-      <div class="dl-platform">iPad / iPhone</div>
-      <div class="dl-detail">Installez depuis Safari<br>Fonctionne hors-ligne</div>
-      <span class="dl-badge pwa">PWA installable</span>
-    </a>
-    <a href="/inscription.html" class="dl-card reveal reveal-delay-3">
-      <div class="dl-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#101B3B;display:block"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></svg></div>
-      <div class="dl-platform">Android</div>
-      <div class="dl-detail">Installez depuis Chrome<br>Fonctionne hors-ligne</div>
-      <span class="dl-badge pwa">PWA installable</span>
-    </a>
-  </div>
-  <p class="text-center reveal" style="margin-top:2rem;font-size:0.82rem;color:var(--muted);">
-    La version web est accessible directement sur <a href="https://app.ploutos-cgp.fr" style="color:var(--sky);font-weight:700;">app.ploutos-cgp.fr</a> — sans installation.
-  </p>
-</section>
+<!-- NOUVEAUTÉS -->
+<section class="nouv" id="nouveautes"><div class="wrap"><div class="cols">
+  <div class="rv"><span class="eb">Nouveautés</span><h2 class="t">Un logiciel qui avance, et qui vous le dit</h2><p class="lead">Après une mise à jour, la fenêtre «&nbsp;Quoi de neuf&nbsp;» s'ouvre dans Ploutos : ce qui est nouveau, ce qui change dans les calculs et les règles fiscales, ce qui est corrigé. Voici des extraits de celle de la version 3.0.</p><p class="exm">La note compte dix nouveautés, douze lignes de calculs et de règles fiscales, et six corrections.</p></div>
+  <div class="qdn rv"><div class="tq"><span class="dern">Version 3.0 · <b>8 décembre 2026</b></span><span class="eb">Quoi de neuf dans Ploutos 3.0</span><h3>Une nouvelle interface, du premier contact à la souscription, et des calculs relus texte par texte</h3></div>
+    <div class="bq" style="--k:#2B4A78"><h4>Nouveautés</h4><ul><li>Une seule interface, par phases : collecte, bilan, hypothèses, souscription.</li><li>Sur le bureau, trois actualités de sources publiques et les textes de loi suivis qui ont changé.</li><li>Calculs rapides : onze calculateurs sur une page.</li></ul></div>
+    <div class="bq" style="--k:#8A4B2A"><h4>Calculs et règles fiscales</h4><ul><li>Location meublée : le seuil du micro et le régime s'apprécient sur tous les biens d'une même personne.</li><li>Les revenus de SCPI entrent dans l'impôt, d'après l'attestation ou la distribution reçue.</li><li>Biens en indivision : patrimoine, IFI et crédits retiennent la part du foyer.</li></ul></div>
+    <div class="bq" style="--k:#2F6F73"><h4>Corrections</h4><ul><li>Votre signature et votre logo sont gardés d'un poste à l'autre.</li></ul></div>
+    <div class="pq" aria-hidden="true"><span>Compris</span></div></div>
+</div></div></section>
 
 <!-- TARIFS -->
-<section class="section pricing" id="tarifs">
-  <div class="pricing-header">
-    <div class="section-label reveal">Tarifs</div>
-    <h2 class="section-title reveal reveal-delay-1">Simple. Transparent. <em>Équitable.</em></h2>
-    <p class="section-sub reveal reveal-delay-2">Un seul plan complet avec toutes les fonctionnalités. Essai gratuit 30 jours, sans carte bancaire.</p>
-  </div>
-  <div class="pricing-cards reveal reveal-delay-1">
-    <div class="pricing-card">
-      <div class="pricing-plan">Plan Solo — Mensuel</div>
-      <div class="pricing-amount">
-        <span class="price-big">50&nbsp;€</span>
-        <span class="price-period">HT /mois</span>
-      </div>
-      <div class="price-note">&nbsp;</div>
-      <ul class="pricing-list">
-        <li>Calculs IR, IFI, Succession — barèmes 2026</li>
-        <li>Documents PDF aux couleurs du cabinet</li>
-        <li>Lettre de mission réglementaire</li>
-        <li>Gestion multi-clients illimitée</li>
-        <li>Synchronisation cloud sécurisée</li>
-        <li>Mode hors-ligne 72h</li>
-        <li>Windows + Web + iPad + Android</li>
-        <li>Mises à jour incluses</li>
-      </ul>
-      <a href="https://buy.stripe.com/aFaeVe90DdKM5lMeQD9fW01" class="btn-pricing solid">S'abonner — 50 € HT/mois →</a>
-    </div>
-    <div class="pricing-card featured">
-      <div class="featured-badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-2px;margin-right:5px"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>Recommandé</div>
-      <div class="pricing-plan">Plan Solo — Annuel</div>
-      <div class="pricing-amount">
-        <span class="price-big" style="color:white;">500&nbsp;€</span>
-        <span class="price-period">HT /an</span>
-      </div>
-      <div class="price-note">soit 41,67&nbsp;€ HT/mois — 2 mois offerts</div>
-      <ul class="pricing-list">
-        <li>Toutes les fonctionnalités Solo</li>
-        <li>2 mois offerts par rapport au mensuel</li>
-        <li>Tarif bloqué à vie tant que vous restez abonné</li>
-      </ul>
-      <a href="https://buy.stripe.com/28E7sMdgT5eg29A8sf9fW00" class="btn-pricing white">S'abonner — 500 € HT/an →</a>
-    </div>
+<section class="tarifs" id="tarifs"><div class="wrap centre">
+  <div class="rv"><span class="eb">Tarifs</span><h2 class="t">Un seul plan, tout compris</h2><p class="lead">Prix par licence, c'est-à-dire par conseiller. Essai gratuit de 30 jours, sans carte bancaire.</p></div>
+  <div class="g">
+    <div class="pl rv"><h3>Plan Solo — Mensuel</h3><div class="px">50&nbsp;€ <small>HT / mois</small></div><p class="note">&nbsp;</p><ul><li>Collecte, bilan, hypothèses, souscription</li><li>Calculs IR, IFI, succession — barèmes 2026</li><li>Documents PDF aux couleurs du cabinet</li><li>Lettre de mission réglementaire</li><li>Dossiers illimités</li><li>Synchronisation chiffrée, hors-ligne 72 h</li><li>Windows, web, iPad et tablette Android</li><li>Mises à jour incluses</li></ul><a class="btn p" href="https://buy.stripe.com/aFaeVe90DdKM5lMeQD9fW01">S'abonner — 50&nbsp;€ HT/mois <i aria-hidden="true">→</i></a></div>
+    <div class="pl f rv"><span class="badge">Recommandé</span><h3>Plan Solo — Annuel</h3><div class="px">500&nbsp;€ <small>HT / an</small></div><p class="note">soit 41,67&nbsp;€ HT/mois — 2 mois offerts</p><ul><li>Toutes les fonctionnalités Solo</li><li>2 mois offerts par rapport au mensuel</li><li>Tarif bloqué à vie tant que vous restez abonné</li></ul><a class="btn o" href="https://buy.stripe.com/28E7sMdgT5eg29A8sf9fW00">S'abonner — 500&nbsp;€ HT/an <i aria-hidden="true">→</i></a></div>
   </div>
   <p class="price-tax-note">Prix hors taxes. TVA non applicable, art. 293 B du CGI.</p>
-  <p class="text-center" style="margin-top:2rem;font-size:0.92rem;"><a href="/inscription" style="color:var(--sky);font-weight:700;text-decoration:none;">Essai gratuit 30 jours disponible — sans carte bancaire</a></p>
-  <p class="text-center reveal" style="margin-top:2.5rem;color:var(--muted);font-size:0.95rem;">Une question avant de vous lancer ? <a href="https://cal.com/david-perry-ecopatrimoine-conseil-ftutid/demo-ploutos" target="_blank" rel="noopener" style="color:var(--sky);font-weight:700;">Réservez 30 minutes de démo →</a></p>
-</section>
+  <div class="licences rv"><p><b>Quatre conseillers ou plus ?</b> À partir de quatre licences, 20&nbsp;% de remise sur le prix par licence. Écrivez-nous pour en bénéficier.</p><a class="btn g" href="#contact">Nous écrire <i aria-hidden="true">→</i></a></div>
+  <p class="demo">Une question avant de vous lancer ? <a href="https://cal.com/david-perry-ecopatrimoine-conseil-ftutid/demo-ploutos" target="_blank" rel="noopener">Réservez 30 minutes de démo</a></p>
+</div></section>
 
-<!-- FAQ -->
-<section class="section faq" id="faq">
-  <div class="section-label text-center reveal">Questions fréquentes</div>
-  <h2 class="section-title text-center reveal reveal-delay-1">Tout ce que vous voulez savoir</h2>
-  <div class="faq-grid reveal reveal-delay-2">
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>Mes données clients sont-elles en sécurité ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>Ploutos fonctionne en local-first : vos dossiers vivent sur votre appareil et restent utilisables pendant 72 h hors-ligne. La synchronisation entre vos appareils passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande).</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>L'essai gratuit nécessite-t-il une carte bancaire ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>Non. L'essai gratuit de 30 jours s'active dès la création de votre compte, sans carte bancaire ni engagement. À la fin de la période d'essai, vous choisissez de continuer ou non. Aucun prélèvement automatique.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>Les barèmes fiscaux sont-ils à jour ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>Le barème 2026 de l'impôt sur le revenu (revenus 2025) est intégré, comme l'IFI, la succession et le PFU. Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul. Quand une nouvelle version du logiciel est prête, un message le dit.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>Quels textes les documents réglementaires citent-ils ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>La lettre de mission cite les articles L.521-2, L.521-4 et L.512-7 du Code des assurances, et l'article L.616-1 du Code de la consommation. Le document d'entrée en relation cite l'article L.521-2 et la directive sur la distribution d'assurances (DDA), la fiche de conseil renvoie à la DDA et au Code des assurances, la déclaration d'adéquation à la directive MIF II. Ploutos vous aide à produire ces documents ; il ne certifie pas leur conformité, qui reste de votre responsabilité de conseiller.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>Puis-je utiliser Ploutos sur iPad et Windows ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>Oui. Ploutos est disponible en version web (tout navigateur), en application installable sur iPad et Android (PWA), et en application bureau Windows. La synchronisation est automatique entre tous vos appareils.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>Comment fonctionne le support ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>Le support est assuré par email à <a href="mailto:contact@ecopatrimoine-conseil.com" style="color:var(--sky)">contact@ecopatrimoine-conseil.com</a>, avec une réponse sous 48&nbsp;h ouvrées. Une aide est disponible directement dans l'application, sur chaque champ difficile.</p></div>
-    </div>
-  </div>
-</section>
+<!-- QUESTIONS -->
+<section class="obj" id="questions"><div class="wrap" id="faq">
+  <div class="rv centre"><span class="eb">Avant de vous lancer</span><h2 class="t">Les vraies questions</h2></div>
+  <details class="rv" open><summary>Et mes dossiers actuels ?</summary><div class="faq-a"><p>La reprise se fait par la collecte guidée : dix chapitres, un geste à la fois. L'import de vos dossiers depuis d'autres outils est en préparation, visé pour le début de 2027.</p></div></details>
+  <details class="rv"><summary>Que deviennent mes données si j'arrête ?</summary><div class="faq-a"><p>Vos dossiers vivent d'abord sur votre appareil. Vous pouvez les exporter à tout moment : «&nbsp;Exporter mes données&nbsp;» produit une archive complète, vos données au format JSON et vos documents. Un autre format est possible sur simple demande. À la clôture du compte, les données sont supprimées dans un délai de 90 jours (article 10 des CGU).</p></div></details>
+  <details class="rv"><summary>Qui met à jour la fiscalité, et quand ?</summary><div class="faq-a"><p>Le barème 2026 de l'impôt sur le revenu (revenus 2025) est intégré, comme l'IFI, la succession et le PFU. Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul. Quand une nouvelle version du logiciel est prête, un message le dit.</p></div></details>
+  <details class="rv"><summary>Mes données clients sont-elles en sécurité ?</summary><div class="faq-a"><p>Ploutos fonctionne en local-first : vos dossiers vivent sur votre appareil et restent utilisables pendant 72&nbsp;h hors-ligne. La synchronisation entre vos appareils passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande).</p></div></details>
+  <details class="rv"><summary>L'essai gratuit nécessite-t-il une carte bancaire ?</summary><div class="faq-a"><p>Non. L'essai gratuit de 30 jours s'active dès la création de votre compte, sans carte bancaire ni engagement. À la fin de la période d'essai, vous choisissez de continuer ou non. Aucun prélèvement automatique.</p></div></details>
+  <details class="rv"><summary>Quels textes les documents réglementaires citent-ils ?</summary><div class="faq-a"><p>La lettre de mission cite les articles L.521-2, L.521-4 et L.512-7 du Code des assurances, et l'article L.616-1 du Code de la consommation. Le document d'entrée en relation cite l'article L.521-2 et la directive sur la distribution d'assurances (DDA), la fiche de conseil renvoie à la DDA et au Code des assurances, la déclaration d'adéquation à la directive MIF II. Ploutos vous aide à produire ces documents ; il ne certifie pas leur conformité, qui reste de votre responsabilité de conseiller.</p></div></details>
+  <details class="rv"><summary>Nous sommes plusieurs conseillers : comment compter ?</summary><div class="faq-a"><p>Le prix se compte par licence, une licence par conseiller. À partir de quatre licences, la remise est de 20&nbsp;% : écrivez-nous à <a href="mailto:contact@ecopatrimoine-conseil.com">contact@ecopatrimoine-conseil.com</a> pour en bénéficier.</p></div></details>
+  <details class="rv"><summary>Comment fonctionne le support ?</summary><div class="faq-a"><p>Le support est assuré par email à <a href="mailto:contact@ecopatrimoine-conseil.com">contact@ecopatrimoine-conseil.com</a>, avec une réponse sous 48&nbsp;h ouvrées. Une aide est disponible directement dans l'application, sur chaque champ difficile.</p></div></details>
+</div></section>
 
 <!-- À PROPOS -->
-<section class="section about" id="about">
-  <div class="about-inner">
-    <div class="about-text reveal">
-      <div class="section-label">À propos</div>
-      <h2 class="section-title">Un CGP a créé<br>l'outil qu'il <em>voulait</em></h2>
-      <p class="section-sub">Ploutos est né du terrain — conçu par un CGP en exercice, pour les CGP indépendants.</p>
-      <p class="about-cibles">Ploutos s'adresse aux conseillers en gestion de patrimoine (CGP), aux conseillers en investissements financiers (CIF), aux courtiers et agents d'assurance, aux sociétés d'assurance et aux agents immobiliers.</p>
-      <p style="color:var(--muted);font-size:0.88rem;line-height:1.75;margin-bottom:1rem;">Au programme : des calculs sur les barèmes 2026, des documents professionnels, et un logiciel qui prend l'identité de votre cabinet.</p>
-      <div class="about-signature">
-        <div class="about-avatar"><img src="logo.ploutos.clair.svg" alt=""></div>
-        <div>
-          <div class="about-name">EcoPatrimoine Conseil</div>
-          <div class="about-role">Conçu par un CGP en exercice, pour les CGP indépendants</div>
-        </div>
-      </div>
-      <p style="margin-top:1.5rem;font-size:0.82rem;color:var(--muted);line-height:1.7;">Ploutos est édité par <a href="https://www.ecopatrimoine-conseil.com" target="_blank" rel="noopener" style="color:var(--sky);font-weight:700;">EcoPatrimoine Conseil</a> · Chaîne pédagogique <a href="https://www.youtube.com/@ecopatrimoineconseil" target="_blank" rel="noopener" style="color:var(--sky);font-weight:700;">« T'as une minute »</a></p>
-    </div>
-    <div class="about-card reveal reveal-delay-2">
-      <div class="about-card-title">Pourquoi Ploutos ?</div>
-      <div class="about-points">
-        <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></span><div class="about-point-text"><strong>Taillé pour les indépendants</strong> — Un outil pensé dès le départ pour un cabinet indépendant.</div></div>
-        <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg></span><div class="about-point-text"><strong>Calculs relus texte par texte</strong> — Impôt, succession, IFI et prévoyance caisse par caisse, sur les barèmes 2026.</div></div>
-        <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M10.5 3 8 9l4 13 4-13-2.5-6" /> <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" /> <path d="M2 9h20" /></svg></span><div class="about-point-text"><strong>Votre image, pas la nôtre</strong> — Couleurs, logo, signature : chaque PDF reflète votre cabinet.</div></div>
-        <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span><div class="about-point-text"><strong>Local-first + cloud européen</strong> — vos dossiers vivent sur votre appareil (72 h hors-ligne) et se synchronisent chiffrés sur un cloud hébergé en UE.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="dl" id="telechargements"><div class="wrap">
+  <div class="rv dlh"><div><span class="eb">Sur vos appareils</span><h2 class="t">Au bureau, en rendez-vous, hors ligne</h2></div><a class="btn g" href="/telechargement">Installer Ploutos <i aria-hidden="true">→</i></a></div>
+  <div class="dlg rv"><a href="/telechargement#windows"><b>Windows</b><span>Application de bureau, installation guidée</span></a><a href="/telechargement#web"><b>Web</b><span>Dans le navigateur, sans installation</span></a><a href="/telechargement#ipad"><b>iPad</b><span>Installable depuis Safari</span></a><a href="/telechargement#android"><b>Tablette Android</b><span>Installable depuis Chrome</span></a></div>
+</div></section>
 
-<!-- CONTACT -->
-<section class="section contact-section" id="contact">
-  <div class="contact-inner">
-    <div class="section-label text-center reveal">Contact</div>
-    <h2 class="section-title text-center reveal reveal-delay-1">Une question ?</h2>
-    <p class="section-sub text-center reveal reveal-delay-2">Une interrogation avant de vous lancer, un besoin particulier ? Écrivez-nous, nous répondons sous 48&nbsp;h ouvrées.</p>
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci-contact" class="contact-form reveal reveal-delay-2">
+<section class="apc about" id="about"><div class="wrap"><div class="cols">
+  <div class="rv about-text"><span class="eb">À propos</span><h2 class="t">Un CGP a créé l'outil qu'il voulait</h2><p class="lead">Ploutos est né du terrain : conçu par un CGP en exercice, qui l'utilise avec ses propres clients.</p>
+    <p>Au programme : des calculs sur les barèmes 2026, des documents professionnels, et un logiciel qui prend l'identité de votre cabinet.</p>
+    <p class="about-cibles">Ploutos s'adresse aux conseillers en gestion de patrimoine (CGP), aux conseillers en investissements financiers (CIF), aux courtiers et agents d'assurance, aux sociétés d'assurance et aux agents immobiliers.</p>
+    <p class="editeur">Ploutos est édité par <a href="https://www.ecopatrimoine-conseil.com" target="_blank" rel="noopener">EcoPatrimoine Conseil</a>, à Perpignan · Chaîne pédagogique <a href="https://www.youtube.com/@ecopatrimoineconseil" target="_blank" rel="noopener">«&nbsp;T'as une minute&nbsp;»</a></p></div>
+  <div class="c ctc rv" id="contact"><span class="eb">Contact</span><h3>Une question avant de vous lancer ?</h3>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci-contact" class="contact-form">
       <input type="hidden" name="form-name" value="contact" />
       <p class="hp-field"><label>Ne rien remplir&nbsp;: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-      <div class="form-row">
-        <label class="field"><span>Nom</span><input type="text" name="name" required /></label>
-        <label class="field"><span>Email professionnel</span><input type="email" name="email" required /></label>
+      <div class="r2f">
+        <label class="field"><span>Nom</span><input type="text" name="name" autocomplete="name" required /></label>
+        <label class="field"><span>Email professionnel</span><input type="email" name="email" autocomplete="email" required /></label>
       </div>
-      <label class="field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
-      <button type="submit" class="btn-contact">Envoyer</button>
+      <label class="field"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+      <div class="pf"><span class="sub">Réponse sous 48&nbsp;h ouvrées.</span><button type="submit" class="btn p">Envoyer</button></div>
       <p class="contact-rgpd">Les informations transmises servent uniquement à répondre à votre demande — voir notre <a href="/politique-confidentialite">politique de confidentialité</a>.</p>
     </form>
   </div>
-</section>
+</div></div></section>
 
-<!-- CTA FINAL -->
-<section class="cta-final">
-  <div class="cta-geom cta-geom-1"></div>
-  <div class="cta-geom cta-geom-2"></div>
-  <div class="cta-final-content reveal">
-    <h2>Préparez vos <span style="white-space:nowrap">rendez-vous</span><br>en <em>quelques minutes</em></h2>
-    <p>Essai gratuit 30 jours, sans carte bancaire.</p>
-    <div class="cta-final-actions">
-      <a href="/inscription.html" class="btn-cta-white">Démarrer l'essai gratuit →</a>
-      <a href="https://cal.com/david-perry-ecopatrimoine-conseil-ftutid/demo-ploutos" target="_blank" rel="noopener" class="btn-cta-gold">Réserver une démo</a>
-      <a href="mailto:contact@ecopatrimoine-conseil.com" class="btn-cta-gold">Nous contacter</a>
-    </div>
-  </div>
-</section>
+<!-- APPEL FINAL -->
+<section class="fin"><div class="orb o2" aria-hidden="true"></div><div class="orb" aria-hidden="true"></div><div class="wrap rv">
+  <svg class="pi" aria-hidden="true" focusable="false"><use href="#pi"/></svg>
+  <h2>Préparez vos <span style="white-space:nowrap">rendez-vous</span> en <em>quelques minutes</em></h2><p>Essai gratuit 30 jours, sans carte bancaire.</p>
+  <div class="acts"><a class="btn o" href="/inscription.html">Démarrer l'essai gratuit <i aria-hidden="true">→</i></a><a class="btn l" href="https://cal.com/david-perry-ecopatrimoine-conseil-ftutid/demo-ploutos" target="_blank" rel="noopener">Réserver une démo</a><a class="btn l" href="mailto:contact@ecopatrimoine-conseil.com">Nous contacter</a></div>
+</div></section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <img src="logo.ploutos.svg" alt="Logo Ploutos — symbole pi" class="footer-logo">
-    <div>
-      <svg class="footer-lettrage" viewBox="0 0 644 133" role="img" aria-label="Ploutos"><path d="M45.3101 65.45C49.8101 64.03 53.5701 62.05 56.6001 59.51C59.6301 56.97 61.9101 53.94 63.4501 50.41C64.9901 46.88 65.7501 42.99 65.7501 38.75C65.7501 34.51 65.0301 30.78 63.5801 27.33C62.1301 23.89 59.9201 20.94 56.9601 18.48C54.0001 16.03 50.2401 14.12 45.7001 12.76C41.1601 11.4 35.7901 10.72 29.6001 10.72H0.110107V99.83H15.5101V67.59H29.6001C35.5701 67.59 40.8001 66.88 45.3001 65.46L45.3101 65.45ZM15.5201 22.04H29.6101C33.1201 22.04 36.1801 22.42 38.7901 23.18C41.4001 23.94 43.5601 25.05 45.2701 26.49C46.9801 27.93 48.2701 29.69 49.1201 31.75C49.9701 33.81 50.4001 36.14 50.4001 38.74C50.4001 41.34 49.9601 43.77 49.0801 45.92C48.2001 48.07 46.8901 49.89 45.1601 51.4C43.4301 52.91 41.2601 54.07 38.6401 54.9C36.0301 55.73 33.0101 56.14 29.5901 56.14H15.5001V22.04H15.5201Z" fill="currentColor"/><path d="M135.27 87.6899H95.9V10.71H80.5V99.8199H135.27V87.6899Z" fill="currentColor"/><path d="M318.94 90.59C322.28 93.83 326.33 96.37 331.1 98.21C335.87 100.05 341.24 100.97 347.21 100.97C353.18 100.97 358.55 100.05 363.32 98.21C368.09 96.37 372.14 93.83 375.48 90.59C378.82 87.35 381.38 83.4999 383.16 79.0399C384.94 74.5799 385.83 69.7299 385.83 64.4799V10.71H370.47V64.4799C370.47 68.0299 369.94 71.26 368.89 74.17C367.84 77.08 366.31 79.57 364.31 81.64C362.31 83.71 359.87 85.32 357 86.47C354.12 87.63 350.86 88.2 347.21 88.2C343.56 88.2 340.3 87.62 337.42 86.47C334.54 85.31 332.11 83.6899 330.14 81.6099C328.17 79.5299 326.65 77.0299 325.59 74.1199C324.53 71.2099 324.01 67.9799 324.01 64.4299V10.7199H308.59V64.49C308.59 69.73 309.48 74.5899 311.26 79.0499C313.04 83.5099 315.6 87.36 318.94 90.6V90.59Z" fill="currentColor"/><path d="M427.6 99.9199H442.96V22.7899H472.55V10.71H397.95V22.7899H427.6V99.9199Z" fill="currentColor"/><path d="M641.44 62.99C640.17 60.43 638.49 58.26 636.4 56.49C634.31 54.71 631.93 53.2499 629.25 52.0899C626.57 50.9299 623.84 49.9 621.05 48.99C618.26 48.08 615.53 47.22 612.85 46.42C610.17 45.61 607.79 44.6799 605.7 43.5999C603.61 42.5299 601.93 41.24 600.66 39.7299C599.38 38.2199 598.75 36.3299 598.75 34.0599C598.75 32.2799 599.09 30.64 599.77 29.14C600.45 27.63 601.47 26.32 602.83 25.21C604.19 24.1 605.87 23.23 607.87 22.61C609.87 21.99 612.19 21.6799 614.82 21.6799C617.67 21.6799 620.13 22.02 622.2 22.7C624.26 23.38 626.05 24.1299 627.57 24.9299C629.09 25.7399 630.36 26.4699 631.39 27.1299C632.42 27.7899 633.36 28.1199 634.19 28.1199C634.98 28.1199 635.64 27.9499 636.17 27.5899C636.7 27.2399 637.2 26.69 637.69 25.95L641.44 19.0099C638.15 16.0399 634.22 13.7499 629.68 12.1299C625.13 10.5199 620.13 9.70996 614.69 9.70996C609.85 9.70996 605.55 10.4099 601.77 11.8199C597.99 13.2199 594.82 15.0899 592.25 17.4299C589.68 19.7599 587.72 22.44 586.38 25.45C585.04 28.47 584.37 31.58 584.37 34.8C584.37 38.85 585.01 42.2199 586.28 44.9299C587.56 47.6399 589.24 49.91 591.32 51.74C593.41 53.58 595.79 55.07 598.47 56.2C601.15 57.34 603.88 58.33 606.64 59.17C609.41 60.02 612.13 60.8099 614.81 61.5599C617.49 62.2999 619.87 63.2099 621.96 64.2899C624.04 65.3699 625.73 66.6999 627 68.2899C628.27 69.8799 628.91 71.94 628.91 74.45C628.91 78.95 627.38 82.4799 624.33 85.0399C621.28 87.5999 616.96 88.8799 611.38 88.8799C607.95 88.8799 605.01 88.4399 602.55 87.5499C600.09 86.6599 597.99 85.69 596.26 84.64C594.52 83.59 593.04 82.6199 591.81 81.7299C590.58 80.8399 589.46 80.4 588.45 80.4C587.7 80.4 587.02 80.57 586.41 80.9C585.8 81.23 585.29 81.6799 584.89 82.2599L580.41 89.2C582.21 90.9799 584.26 92.59 586.54 94.03C588.82 95.48 591.27 96.7 593.89 97.72C596.5 98.73 599.25 99.5199 602.13 100.07C605.01 100.63 607.96 100.9 610.99 100.9C616.13 100.9 620.71 100.16 624.73 98.6699C628.75 97.1799 632.13 95.1499 634.88 92.5699C637.63 89.9899 639.72 86.9599 641.18 83.4899C642.63 80.0199 643.35 76.2999 643.35 72.3399C643.35 68.6699 642.71 65.55 641.44 62.99Z" fill="currentColor"/><path d="M266.43 118.3C266.9 117.85 267.38 117.4 267.83 116.93C273.66 110.91 278.18 103.74 281.39 95.41C284.6 87.08 286.2 77.98 286.2 68.11C286.2 58.24 284.59 49.14 281.39 40.81C278.18 32.48 273.66 25.3 267.83 19.25C262 13.2 255 8.48 246.82 5.09C238.64 1.7 229.56 0 219.56 0C209.56 0 200.57 1.7 192.4 5.09C184.23 8.48 177.21 13.2 171.34 19.25C165.48 25.3 160.94 32.48 157.74 40.81C154.53 49.14 152.93 58.24 152.93 68.11C152.93 77.98 154.54 87.08 157.74 95.41C160.95 103.74 165.48 110.91 171.34 116.93C171.8 117.4 172.28 117.85 172.75 118.3H0V132.24H199.19V118.3L197.56 118.07C192.23 115.63 187.6 112.32 183.72 108.1C179.43 103.43 176.12 97.73 173.81 90.99C171.5 84.25 170.34 76.62 170.34 68.11C170.34 59.6 171.5 52.07 173.81 45.33C176.12 38.59 179.43 32.87 183.72 28.17C188.01 23.47 193.18 19.86 199.24 17.34C205.3 14.82 212.08 13.56 219.57 13.56C227.06 13.56 233.94 14.82 240 17.34C246.06 19.86 251.22 23.47 255.48 28.17C259.74 32.87 263 38.59 265.29 45.33C267.57 52.07 268.71 59.67 268.71 68.11C268.71 76.55 267.57 84.25 265.29 90.99C263 97.73 259.74 103.44 255.48 108.1C251.53 112.43 246.78 115.81 241.27 118.27L241.05 118.3V132.24H641.46V118.3H266.45H266.43Z" fill="currentColor"/><path d="M489.41 87.99C493.58 92.02 498.58 95.17 504.4 97.44C510.22 99.71 516.67 100.85 523.74 100.85C530.81 100.85 537.33 99.71 543.15 97.44C548.97 95.17 553.96 92.02 558.11 87.99C562.26 83.96 565.48 79.16 567.76 73.59C570.04 68.01 571.19 61.92 571.19 55.32C571.19 48.72 570.05 42.62 567.76 37.05C565.48 31.48 562.26 26.67 558.11 22.62C553.96 18.57 548.97 15.41 543.15 13.14C537.33 10.87 530.86 9.72998 523.74 9.72998C516.62 9.72998 510.22 10.87 504.4 13.14C498.58 15.41 493.58 18.57 489.41 22.62C485.24 26.67 482.01 31.48 479.72 37.05C477.44 42.63 476.29 48.72 476.29 55.32C476.29 61.92 477.43 68.02 479.72 73.59C482 79.17 485.23 83.97 489.41 87.99ZM494.22 41.5C495.71 37.41 497.85 33.94 500.61 31.09C503.38 28.24 506.71 26.05 510.62 24.52C514.53 22.99 518.9 22.23 523.73 22.23C528.56 22.23 533 22.99 536.91 24.52C540.82 26.05 544.15 28.24 546.89 31.09C549.64 33.94 551.74 37.41 553.22 41.5C554.69 45.59 555.43 50.19 555.43 55.31C555.43 60.43 554.69 65.1 553.22 69.19C551.75 73.28 549.64 76.74 546.89 79.57C544.15 82.4 540.82 84.57 536.91 86.07C533 87.58 528.61 88.33 523.73 88.33C518.85 88.33 514.53 87.58 510.62 86.07C506.71 84.56 503.37 82.39 500.61 79.57C497.84 76.74 495.71 73.28 494.22 69.19C492.73 65.1 491.98 60.48 491.98 55.31C491.98 50.14 492.73 45.58 494.22 41.5Z" fill="currentColor"/></svg>
-      <div class="footer-copy">© 2026 EcoPatrimoine Conseil</div>
-      <div class="footer-copy">Contact : <a href="mailto:contact@ecopatrimoine-conseil.com">contact@ecopatrimoine-conseil.com</a></div>
-    </div>
-  </div>
-  <div class="footer-links">
-    <a href="#fonctionnalites">Fonctionnalités</a>
-    <a href="#telechargements">Téléchargements</a>
-    <a href="#tarifs">Tarifs</a>
-    <a href="#faq">FAQ</a>
-    <a href="/cgu">CGU</a>
-    <a href="/dpa">DPA</a>
-    <a href="/politique-confidentialite">Politique de confidentialité</a>
-    <a href="mailto:contact@ecopatrimoine-conseil.com">Contact</a>
-    <a href="https://app.ploutos-cgp.fr">Se connecter</a>
+</main>
+
+<footer class="pied-site">
+  <div class="wrap">
+    <p>© Ploutos 2026 — EcoPatrimoine Conseil · <a href="/cgu">CGU</a> · <a href="/dpa">DPA</a> · <a href="/politique-confidentialite">Politique de confidentialité</a> · <a href="/">Accueil</a> · <a href="/telechargement">Téléchargement</a></p>
+    <p>Contact : <a href="mailto:contact@ecopatrimoine-conseil.com">contact@ecopatrimoine-conseil.com</a></p>
   </div>
 </footer>
 
-<script>
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 20); });
-
-// Scroll reveal — éléments visibles par défaut, animation subtile au scroll
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.remove('hidden');
-      e.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => {
-  // Seulement cacher les éléments hors viewport initial
-  const rect = el.getBoundingClientRect();
-  if (rect.top > window.innerHeight) {
-    el.classList.add('hidden');
-  }
-  observer.observe(el);
-});
-
-function toggleFaq(btn) {
-  const item = btn.closest('.faq-item');
-  const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-  if (!wasOpen) item.classList.add('open');
-}
-
-// Telechargement Windows : enrichissement progressif vers le dernier .exe publie.
-// En cas d'echec (reseau, reponse invalide, aucun asset .exe), on laisse le lien
-// natif faire son travail en ouvrant la page releases (btn-windows.href).
-const btnWindows = document.getElementById('btn-windows');
-if (btnWindows) {
-  btnWindows.addEventListener('click', (e) => {
-    e.preventDefault();
-    const fallback = () => { window.location.href = btnWindows.href; };
-    fetch('https://api.github.com/repos/Ecopatrimoine/ploutos-releases/releases/latest')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(data => {
-        const exe = (data.assets || []).find(a => /\.exe$/i.test(a.name));
-        if (exe && exe.browser_download_url) {
-          window.location.href = exe.browser_download_url;
-        } else {
-          fallback();
-        }
-      })
-      .catch(fallback);
-  });
-}
-</script>
-<script>
-/* Le film : choix du fichier selon l'ecran, lecture quand il est visible, pause sinon. */
-(function () {
-  var section = document.getElementById('film');
-  var video = document.getElementById('film-video');
-  var bouton = document.getElementById('film-bouton');
-  var texte = document.getElementById('film-txt');
-  if (!section || !video || !bouton || !texte || !('IntersectionObserver' in window)) return;
-  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (calme) return; /* image du bilan et commandes natives : rien ne demarre seul */
-  var grand = window.matchMedia('(min-width: 900px)').matches;
-  var econome = navigator.connection && navigator.connection.saveData;
-  var taille = (grand && !econome) ? '1080' : '720';
-  var choisi = false, voulu = true;
-  function etiquette() { texte.textContent = video.paused ? 'Lire le film' : 'Mettre en pause'; bouton.classList.toggle('est-en-pause', video.paused); }
-  function preparer() {
-    if (choisi) return;
-    choisi = true;
-    video.poster = '/video/ploutos-v3-debut-' + (taille === '1080' ? '1920' : '1280') + '.webp';
-    video.src = '/video/ploutos-v3-' + taille + '.mp4';
-    var avaitLeFoyer = document.activeElement === video;
-    video.removeAttribute('controls');
-    section.classList.add('js-film');
-    if (avaitLeFoyer) bouton.focus({ preventScroll: true }); /* sans commandes natives, la video perd le foyer clavier */
-  }
-  function lire() { var p = video.play(); if (p && p.catch) p.catch(function () { video.setAttribute('controls', ''); }); }
-  bouton.addEventListener('click', function () {
-    if (video.paused) { voulu = true; lire(); } else { voulu = false; video.pause(); }
-  });
-  video.addEventListener('play', etiquette);
-  video.addEventListener('pause', etiquette);
-  new IntersectionObserver(function (entrees) {
-    entrees.forEach(function (e) {
-      if (e.isIntersecting) { preparer(); if (voulu) lire(); }
-      else if (choisi) { video.pause(); }
-    });
-  }, { threshold: 0.35 }).observe(video);
-})();
-</script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5574cb125dd74fd7a6ee048961837a6a"}'></script>
 <!-- End Cloudflare Web Analytics -->
 </body>
-</html> 
+</html>

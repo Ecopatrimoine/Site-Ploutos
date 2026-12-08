@@ -29,6 +29,14 @@ import { RACINE, PAGES_INDEXABLES, genererSitemap } from './sitemap.mjs';
 
 const ORIGINE = 'https://ploutos-cgp.fr';
 const BASE = '1bf967e'; // tete de S1, avant le lot S1-bis : reference du « texte visible » (differences declarees : DIFFERENCES)
+// S5 (08/12/2026) : l'accueil est reconstruit d'apres la maquette 41g. Sa base de « texte visible » (controle 6) n'est plus
+// 1bf967e + 41 differences (S1-bis a S4, lisibles dans l'historique de ce script au commit fb60c83) : c'est le corps livre par
+// le lot S5, designe par son identifiant d'objet git (blob, `git show <blob>`). Toute modification ulterieure d'une page de
+// BASES se declare dans DIFFERENCES, une a une, comme avant ; deplacer une base se fait dans un commit qui dit pourquoi.
+// Les phrases retirees en S3 et S4 restent interdites sur ces pages : controle 11 (PHRASES_RETIREES).
+const BASES = {
+  'index.html': 'aff86e24f0aebb899ee8e6f05496fbc849e297e0'
+};
 const BASE_CONFIG = '3c23f09'; // dernier commit avant le lot S1 : reference des politiques de securite de _headers
 const RELEASE = process.argv.includes('--release');
 const DATE_PROVISOIRE = '9999-12-31';
@@ -62,179 +70,8 @@ function ligneVersionDatee(corps) {
   if (d.getUTCFullYear() !== an || d.getUTCMonth() !== mm - 1 || d.getUTCDate() !== j) return null; // 31 fevrier, etc.
   return d.toISOString().slice(0, 10) >= DATE_PLANCHER ? m[0] : null;
 }
-// Le film de la v3 sur l'accueil (22/11/2026) : section du lecteur et script de lecture, declares en entier.
-const FILM_SECTION = [
-  "<!-- LE FILM -->",
-  "<section class=\"section film\" id=\"film\" aria-labelledby=\"film-titre\">",
-  "  <div class=\"section-label text-center reveal\">Le film</div>",
-  "  <h2 class=\"section-title text-center reveal reveal-delay-1\" id=\"film-titre\">Ploutos en <em>une minute</em></h2>",
-  "  <p class=\"section-sub text-center reveal reveal-delay-2\">De la collecte aux documents réglementaires : le parcours entier, tel qu'il se déroule dans le logiciel.</p>",
-  "  <div class=\"film-cadre reveal\">",
-  "    <video id=\"film-video\" controls muted loop playsinline preload=\"none\" width=\"1920\" height=\"1080\" poster=\"/video/ploutos-v3-bilan-1280.webp\" aria-describedby=\"film-description\">",
-  "      <source src=\"/video/ploutos-v3-720.mp4\" type=\"video/mp4\">",
-  "      <img src=\"/video/ploutos-v3-bilan-1280.jpg\" width=\"1280\" height=\"720\" alt=\"Le bilan patrimonial dans Ploutos : patrimoine, succession, revenus et fiscalité.\">",
-  "    </video>",
-  "    <button type=\"button\" class=\"film-bouton\" id=\"film-bouton\" aria-controls=\"film-video\"><span class=\"film-ico\" aria-hidden=\"true\"></span><span class=\"film-txt\" id=\"film-txt\">Mettre en pause</span></button>",
-  "  </div>",
-  "  <p class=\"film-note\">Film sans paroles, d'une minute, qui tourne en boucle.</p>",
-  "  <p class=\"sr-only\" id=\"film-description\">Le film montre un patrimoine épars qui devient un bilan, puis les fonctions du logiciel : la collecte guidée, la succession, la fiscalité, la prévoyance, les scénarios, les calculs rapides, le mode présentation, les sources et l'aide. Il se termine sur les documents réglementaires aux couleurs du cabinet, le prix de 50 euros hors taxes par mois et l'essai de 30 jours sans carte bancaire.</p>",
-  "</section>",
-  "",
-].join('\n') + '\n';
-const FILM_SCRIPT = [
-  "<script>",
-  "/* Le film : choix du fichier selon l'ecran, lecture quand il est visible, pause sinon. */",
-  "(function () {",
-  "  var section = document.getElementById('film');",
-  "  var video = document.getElementById('film-video');",
-  "  var bouton = document.getElementById('film-bouton');",
-  "  var texte = document.getElementById('film-txt');",
-  "  if (!section || !video || !bouton || !texte || !('IntersectionObserver' in window)) return;",
-  "  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;",
-  "  if (calme) return; /* image du bilan et commandes natives : rien ne demarre seul */",
-  "  var grand = window.matchMedia('(min-width: 900px)').matches;",
-  "  var econome = navigator.connection && navigator.connection.saveData;",
-  "  var taille = (grand && !econome) ? '1080' : '720';",
-  "  var choisi = false, voulu = true;",
-  "  function etiquette() { texte.textContent = video.paused ? 'Lire le film' : 'Mettre en pause'; bouton.classList.toggle('est-en-pause', video.paused); }",
-  "  function preparer() {",
-  "    if (choisi) return;",
-  "    choisi = true;",
-  "    video.poster = '/video/ploutos-v3-debut-' + (taille === '1080' ? '1920' : '1280') + '.webp';",
-  "    video.src = '/video/ploutos-v3-' + taille + '.mp4';",
-  "    var avaitLeFoyer = document.activeElement === video;",
-  "    video.removeAttribute('controls');",
-  "    section.classList.add('js-film');",
-  "    if (avaitLeFoyer) bouton.focus({ preventScroll: true }); /* sans commandes natives, la video perd le foyer clavier */",
-  "  }",
-  "  function lire() { var p = video.play(); if (p && p.catch) p.catch(function () { video.setAttribute('controls', ''); }); }",
-  "  bouton.addEventListener('click', function () {",
-  "    if (video.paused) { voulu = true; lire(); } else { voulu = false; video.pause(); }",
-  "  });",
-  "  video.addEventListener('play', etiquette);",
-  "  video.addEventListener('pause', etiquette);",
-  "  new IntersectionObserver(function (entrees) {",
-  "    entrees.forEach(function (e) {",
-  "      if (e.isIntersecting) { preparer(); if (voulu) lire(); }",
-  "      else if (choisi) { video.pause(); }",
-  "    });",
-  "  }, { threshold: 0.35 }).observe(video);",
-  "})();",
-  "</script>",
-].join('\n') + '\n';
-// Retraits de blocs entiers (S3) : le fragment de depart est lu dans BASE, du repere « debut » (inclus) au repere « fin »
-// (exclu, qui reste en place). L'arrivee est vide : toute reprise partielle du bloc, ou tout retrait plus large, echoue.
-function blocDeBase(f, debut, fin) {
-  const t = execFileSync('git', ['show', `${BASE}:${f}`], { cwd: RACINE, encoding: 'utf8', maxBuffer: 1 << 26 });
-  const i = t.indexOf(debut), j = i < 0 ? -1 : t.indexOf(fin, i + debut.length);
-  if (i < 0 || j < 0 || t.indexOf(debut, i + 1) >= 0) throw new Error(`${f} : repere de bloc absent ou ambigu : ${debut}`);
-  return t.slice(i, j);
-}
 const DIFFERENCES = {
-  'index.html': [
-    ['B1 prix mensuel : « 50 € HT /mois » (montant)', '<span class="price-big">50€</span>', '<span class="price-big">50&nbsp;€</span>'],
-    ['B1 prix mensuel : « 50 € HT /mois » (periode)', '<span class="price-period">/mois</span>', '<span class="price-period">HT /mois</span>'],
-    ['B2 prix annuel : « 500 € HT /an » (montant)', '<span class="price-big" style="color:white;">500€</span>', '<span class="price-big" style="color:white;">500&nbsp;€</span>'],
-    ['B2 prix annuel : « 500 € HT /an » (periode)', '<span class="price-period">/an</span>', '<span class="price-period">HT /an</span>'],
-    ['B3 note du plan annuel : « soit 41,67 € HT/mois »', '<div class="price-note">soit 41,67€/mois — 2 mois offerts</div>', '<div class="price-note">soit 41,67&nbsp;€ HT/mois — 2 mois offerts</div>'],
-    ['B4 ligne sous les cartes : insertion',
-      '  </div>\n  <p class="text-center" style="margin-top:2rem;font-size:0.92rem;"><a href="/inscription"',
-      '  </div>\n  <p class="price-tax-note">Prix hors taxes. TVA non applicable, art. 293 B du CGI.</p>\n  <p class="text-center" style="margin-top:2rem;font-size:0.92rem;"><a href="/inscription"'],
-    ['B5 bouton mensuel : « S\'abonner — 50 € HT/mois → »', 'class="btn-pricing solid">S\'abonner — 50 €/mois →</a>', 'class="btn-pricing solid">S\'abonner — 50 € HT/mois →</a>'],
-    ['B6 bouton annuel : « S\'abonner — 500 € HT/an → »', 'class="btn-pricing white">S\'abonner — 500€/an →</a>', 'class="btn-pricing white">S\'abonner — 500 € HT/an →</a>'],
-    ['C1 paragraphe des cibles : insertion apres le premier paragraphe de « A propos »',
-      '      <p style="color:var(--muted);font-size:0.88rem;line-height:1.75;margin-bottom:1rem;">Né du constat',
-      '      <p class="about-cibles">' + CIBLES + '</p>\n      <p style="color:var(--muted);font-size:0.88rem;line-height:1.75;margin-bottom:1rem;">Né du constat'],
-    ['C2 introduction de la section Fonctionnalites : « au bilan patrimonial et »',
-      "De la collecte à l'édition des documents réglementaires, en passant par tous les calculs fiscaux sur les barèmes 2026.",
-      "De la collecte au bilan patrimonial et à l'édition des documents réglementaires, en passant par les calculs fiscaux sur les barèmes 2026. La prévoyance est projetée caisse par caisse : arrêt de travail, invalidité et décès, avec ce que verse le régime obligatoire, ce que versent les contrats, et ce qui manque."],
-    ["S3 accroche : « documents PDF » au lieu de « rapports PDF »",
-      "génère vos rapports PDF aux couleurs de votre cabinet",
-      "génère vos documents PDF aux couleurs de votre cabinet"],
-    ["S3 chiffre cle : quatre phases au lieu de « 8 modules »",
-      "<div class=\"stat-number\">8</div><div class=\"stat-label\">Modules patrimoniaux</div>",
-      "<div class=\"stat-number\">4</div><div class=\"stat-label\">Phases : collecte, bilan, hypothèses, souscription</div>"],
-    ["S3 carte Calculs : aide sur chaque champ difficile, calculs rapides",
-      "résultats instantanés dès la saisie, avec une aide contextuelle sur chaque champ.</div>",
-      "résultats dès la saisie, avec une aide sur chaque champ difficile. Calculs rapides : onze calculateurs sur une page, lisibles en rendez-vous, qui reprennent le dossier ouvert.</div>"],
-    ["S3 carte Documents : document de conseil, panier, un seul PDF",
-      "Rapport patrimonial 7 pages et lettre de mission réglementaire aux couleurs de votre cabinet, en un clic.",
-      "Le document de conseil et la lettre de mission réglementaire, aux couleurs de votre cabinet. Un panier multi-documents, un seul PDF final."],
-    ["S3 carte Multi-clients : retrait de « en temps reel »",
-      "accessibles depuis n'importe quel appareil, en temps réel.",
-      "accessibles depuis n'importe quel appareil."],
-    ["S3 carte Comparateur : deux scenarios",
-      "Comparez plusieurs scénarios patrimoniaux côte à côte. Donation, vente, démembrement — simulez tout.",
-      "Un scénario est une copie du dossier où l'on agit librement ; deux scénarios se comparent côte à côte. Donation, vente, démembrement."],
-    ["S3 liste du plan mensuel : « Documents PDF »",
-      "<li>Rapports PDF aux couleurs du cabinet</li>",
-      "<li>Documents PDF aux couleurs du cabinet</li>"],
-    ["S3 FAQ support : aide sur chaque champ difficile",
-      "Une aide contextuelle est disponible directement dans l'application sur chaque champ.",
-      "Une aide est disponible directement dans l'application, sur chaque champ difficile."],
-    ["S3 haut de page : retrait de la capture et de la vignette de l'ancienne interface",
-      blocDeBase('index.html', '  <div class="hero-right">', '</section>\n\n<!-- STATS -->'), ''],
-    ["S3 section « Le logiciel, en vrai » : retrait entier (cinq textes, cinq captures)",
-      blocDeBase('index.html', '<!-- LE LOGICIEL EN VRAI -->', '<!-- TÉLÉCHARGEMENTS -->'), ''],
-    ["S3 script des onglets de la section retiree",
-      blocDeBase('index.html', '\n// Showcase a onglets (progressive enhancement)', '</script>'), ''],
-    ["S4 FAQ : question sur les textes cites (plus de « conforme »)",
-      "La lettre de mission est-elle conforme ACPR 2025 ?",
-      "Quels textes les documents réglementaires citent-ils ?"],
-    ["S4 FAQ : reponse limitee a ce que les pieces generees citent",
-      "La lettre de mission intègre les mentions issues de L521-2, R521-2, l'arrêté du 29 octobre 2024 (RCP 2025) et la recommandation ACPR 2024-R-02 sur le profil investisseur. Elle est mise à jour à chaque évolution réglementaire.",
-      "La lettre de mission cite les articles L.521-2, L.521-4 et L.512-7 du Code des assurances, et l'article L.616-1 du Code de la consommation. Le document d'entrée en relation cite l'article L.521-2 et la directive sur la distribution d'assurances (DDA), la fiche de conseil renvoie à la DDA et au Code des assurances, la déclaration d'adéquation à la directive MIF II. Ploutos vous aide à produire ces documents ; il ne certifie pas leur conformité, qui reste de votre responsabilité de conseiller."],
-    ["S4 carte Documents : etiquette « DDA » au lieu de « ACPR 2025 »",
-      "<span class=\"pill\">ACPR 2025</span>",
-      "<span class=\"pill\">DDA</span>"],
-    ["S4 liste du plan mensuel : lettre de mission sans « ACPR »",
-      "<li>Lettre de mission réglementaire ACPR</li>",
-      "<li>Lettre de mission réglementaire</li>"],
-    ["S4 carte Windows : « installation guidee », sans « native » (S8)",
-      "<div class=\"dl-detail\">Application bureau native<br>Installation en 1 clic</div>",
-      "<div class=\"dl-detail\">Application de bureau<br>Installation guidée</div>"],
-    ["S4 accroche : une seule formule de duree",
-      "en quelques minutes, pas en quelques heures.",
-      "en quelques minutes."],
-    ["S4 chiffre cle : « 2026 » au lieu de « 100 % »",
-      "<div class=\"stat-number\">100%</div><div class=\"stat-label\">Barèmes fiscaux 2026</div>",
-      "<div class=\"stat-number\">2026</div><div class=\"stat-label\">Barèmes fiscaux</div>"],
-    ["S4 carte Calculs : retrait de « toujours a jour »",
-      "imposition des revenus 2025 — toujours à jour.",
-      "imposition des revenus 2025."],
-    ["S4 carte Donnees : retrait de « pleinement »",
-      "restent pleinement utilisables 72 h hors-ligne",
-      "restent utilisables 72 h hors-ligne"],
-    ["S4 plan annuel : retrait de trois promesses (acces prioritaire, support dedie, roadmap)",
-      "        <li>Accès prioritaire aux nouvelles fonctions</li>\n        <li>Support email dédié</li>\n        <li>Influence sur la roadmap</li>\n",
-      ""],
-    ["S4 A propos : retrait de l'affirmation sur l'absence d'outils",
-      "Face à l'absence d'outils adaptés, accessibles et personnalisables, Ploutos",
-      "Ploutos"],
-    ["S4 A propos : retrait du jugement sur les outils existants",
-      "Né du constat que les outils existants étaient trop chers, trop complexes ou trop génériques, Ploutos fait ce qu'un cabinet indépendant attend vraiment : des calculs justes, des documents professionnels, et une adaptation complète à l'identité de votre cabinet.",
-      "Au programme : des calculs sur les barèmes 2026, des documents professionnels, et un logiciel qui prend l'identité de votre cabinet."],
-    ["S4 Pourquoi Ploutos : retrait de la comparaison et du jargon",
-      " — Pas une solution enterprise scalée vers le bas, un outil pensé dès le départ pour un cabinet solo.",
-      " — Un outil pensé dès le départ pour un cabinet indépendant."],
-    ["S4 Pourquoi Ploutos : calculs relus, sans « fiables en temps reel »",
-      "<strong>Calculs fiables en temps réel</strong> — Tous les barèmes fiscaux — barème 2026 — sont intégrés et vérifiés.",
-      "<strong>Calculs relus texte par texte</strong> — Impôt, succession, IFI et prévoyance caisse par caisse, sur les barèmes 2026."],
-    ["S4 appel final : titre sans « des heures »",
-      "<h2>Prêt à gagner des <em>heures</em><br>sur chaque rendez-vous ?</h2>",
-      "<h2>Préparez vos <span style=\"white-space:nowrap\">rendez-vous</span><br>en <em>quelques minutes</em></h2>"],
-    ["S4 appel final : retrait de « premiers CGP » et « moins de 5 minutes »",
-      "Rejoignez les premiers CGP qui utilisent Ploutos. Essai gratuit 30 jours, sans carte bancaire. Configuration en moins de 5 minutes.",
-      "Essai gratuit 30 jours, sans carte bancaire."],
-    ["S4 FAQ donnees : retrait de « pleinement »",
-      "restent pleinement utilisables pendant 72 h hors-ligne",
-      "restent utilisables pendant 72 h hors-ligne"],
-    ["S4 FAQ baremes : faits au lieu de « tous » et « rien a faire »",
-      "Oui. Le barème 2026 — imposition des revenus 2025 — et tous les barèmes (IR, IFI, Succession, PFU) sont intégrés et vérifiés. Les mises à jour sont déployées automatiquement — vous n'avez rien à faire.",
-      "Le barème 2026 de l'impôt sur le revenu (revenus 2025) est intégré, comme l'IFI, la succession et le PFU. Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul. Quand une nouvelle version du logiciel est prête, un message le dit."],
-    ['Film : section du lecteur avant Fonctionnalites', '<!-- FEATURES -->', FILM_SECTION + '<!-- FEATURES -->'],
-    ['Film : script de lecture avant la mesure d\'audience', '<!-- Cloudflare Web Analytics -->', FILM_SCRIPT + '<!-- Cloudflare Web Analytics -->'],
-  ],
+  'index.html': [], // base S5 (BASES) : aucune difference depuis la livraison
   'inscription.html': [
     ["S3 benefice : « Documents PDF »",
       "<b>Rapports PDF aux couleurs du cabinet</b>",
@@ -270,6 +107,7 @@ const titre = (t) => console.log('\n== ' + t + ' ==');
 
 const lire = (f) => readFileSync(RACINE + f, 'utf8');
 const depart = (f, ref = BASE) => execFileSync('git', ['show', `${ref}:${f}`], { cwd: RACINE, encoding: 'utf8', maxBuffer: 1 << 26 });
+const departPage = (f) => BASES[f] ? execFileSync('git', ['show', BASES[f]], { cwd: RACINE, encoding: 'utf8', maxBuffer: 1 << 26 }) : depart(f);
 const premiereDifference = (a, b) => {
   let i = 0;
   while (i < a.length && i < b.length && a[i] === b[i]) i++;
@@ -313,8 +151,10 @@ const types = (f) => (graphe[f][0]?.['@graph'] || []).map((n) => n['@type']);
   const sw = g.find((n) => n['@type'] === 'SoftwareApplication'), faq = g.find((n) => n['@type'] === 'FAQPage');
 
   // FAQPage = texte visible
-  const sect = html.slice(html.indexOf('id="faq"'), html.indexOf('<!-- À PROPOS -->'));
-  const visibles = [...sect.matchAll(/<button class="faq-q"[^>]*><span>([\s\S]*?)<\/span>[\s\S]*?<div class="faq-a">([\s\S]*?)<\/div>/g)].map((m) => ({ q: txt(m[1]), a: txt(m[2]) }));
+  // S5 : la FAQ (« Les vraies questions ») est faite de <details> : question dans <summary>, reponse dans div.faq-a
+  const iFaq = html.indexOf('id="faq"'), sect = html.slice(iFaq, html.indexOf('</section>', iFaq));
+  const visibles = [...sect.matchAll(/<details\b[^>]*><summary>([\s\S]*?)<\/summary><div class="faq-a">([\s\S]*?)<\/div><\/details>/g)].map((m) => ({ q: txt(m[1]), a: txt(m[2]) }));
+  ok(iFaq > 0 && (sect.match(/<details\b/g) || []).length === visibles.length, `FAQ visible : ${visibles.length} questions lues, autant que de <details> dans la section`);
   const dedans = faq.mainEntity.map((e) => ({ q: norm(e.name), a: txt(e.acceptedAnswer.text) }));
   ok(visibles.length > 0 && visibles.length === dedans.length, `FAQPage : ${dedans.length} questions, ${visibles.length} visibles`);
   visibles.forEach((v, i) => ok(dedans[i] && v.q === dedans[i].q && v.a === dedans[i].a, `FAQPage Q${i + 1} : question et reponse identiques au texte visible`));
@@ -462,21 +302,21 @@ if (existsSync(RACINE + 'llms.txt')) {
 }
 
 // ---------------------------------------------------------------- 6. texte visible
-titre(`6. texte visible : corps des pages identique a ${BASE}, hors differences declarees`);
+titre(`6. texte visible : corps des pages identique a ${BASE} (ou a leur base S5, BASES), hors differences declarees`);
 const corpsDe = (h) => h.slice(h.search(/<body/i));
 for (const f of PAGES_INDEXABLES) {
   const liste = DIFFERENCES[f] || [];
-  const a = corpsDe(depart(f)), b = corpsDe(lire(f));
+  const a = corpsDe(departPage(f)), b = corpsDe(lire(f)), ref = BASES[f] ? 'la base S5 (' + BASES[f].slice(0, 7) + ')' : BASE;
   let attendu = a, applicables = true;
   for (const [nom, de, vers, variante] of liste) {
     const n = a.split(de).length - 1;
-    ok(n === 1, `${f} : difference declaree « ${nom} » : fragment de depart present une seule fois dans ${BASE} (${n})`);
+    ok(n === 1, `${f} : difference declaree « ${nom} » : fragment de depart present une seule fois dans ${ref} (${n})`);
     // arrivee : celle de base, ou la forme admise par la variante, lue dans le fichier courant (null : on attend celle de base)
     const arrivee = (variante && !b.includes(vers) && variante(b)) || vers;
     if (n === 1) attendu = attendu.replace(de, () => arrivee); else applicables = false;
   }
   const egal = applicables && attendu === b;
-  ok(egal, `${f} : du <body au dernier octet, identique a ${BASE}` + (liste.length ? ` + ${liste.length} difference(s) declaree(s), aucune autre` : ', aucune difference'));
+  ok(egal, `${f} : du <body au dernier octet, identique a ${ref}` + (liste.length ? ` + ${liste.length} difference(s) declaree(s), aucune autre` : ', aucune difference'));
   if (applicables && !egal) console.log('         ' + premiereDifference(attendu, b));
 }
 for (const f of PAGES_NOINDEX) ok(depart(f) === lire(f), `${f} : fichier entier inchange`);

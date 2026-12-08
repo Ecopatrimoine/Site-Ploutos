@@ -10,6 +10,10 @@
 // section Tarifs. Sa couleur est lue dans la regle .price-tax-note de index.html, son fond dans la regle .pricing
 // (un var(--x) est resolu dans le :root de index.html). Regle ou valeur introuvable : « JETON ABSENT », la gate echoue.
 // Meme principe pour le paragraphe des cibles de la section « A propos » (regle .about-text .about-cibles, fond de .about).
+// S5 (08/12/2026) : l'accueil et la page Telechargement portent leurs regles dans ploutos-site.css (plus dans index.html).
+// Les deux couples S1-bis y sont relus : .price-tax-note (sa section n'a plus de fond propre : c'est le fond de page, --parch,
+// lu dans la regle body) et .about-text .about-cibles sur .about. Les jetons du :root de ploutos-site.css sont prefixes « site- ».
+// Les ecrans redessines du logiciel (role="img", illustration d'un dossier de demonstration) sont hors perimetre.
 import { readFileSync } from 'node:fs';
 
 const lire = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -18,7 +22,8 @@ for (const css of [lire('../../ploutos-carte.css'), lire('../../ploutos-doc.css'
   for (const m of css.matchAll(/--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\s*;/g)) tok[m[1]] = m[2];
 }
 
-const accueil = lire('../../index.html');
+const accueil = lire('../../ploutos-site.css');
+for (const m of accueil.matchAll(/--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\s*;/g)) tok['site-' + m[1]] = m[2];
 const echapper = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regleAccueil = (sel) => (accueil.match(new RegExp('(?:^|\\n)' + echapper(sel) + '\\s*\\{([^}]*)\\}')) || [])[1];
 const proprieteAccueil = (corps, nom) => (((corps || '').match(new RegExp('(?:^|[;\\s{])' + nom + '\\s*:\\s*([^;]+)')) || [])[1] || '').trim();
@@ -28,7 +33,7 @@ const valeurAccueil = (v) => {
   return (accueil.match(new RegExp('--' + m[1] + ':\\s*(#[0-9A-Fa-f]{6})\\s*;')) || [])[1] || null;
 };
 const accueilTexte = valeurAccueil(proprieteAccueil(regleAccueil('.price-tax-note'), 'color'));
-const accueilFond = valeurAccueil(proprieteAccueil(regleAccueil('.pricing'), 'background'));
+const accueilFond = valeurAccueil(proprieteAccueil(regleAccueil('body'), 'background'));
 if (accueilTexte) tok['accueil-ligne-sous-les-cartes'] = accueilTexte;
 if (accueilFond) tok['accueil-section-tarifs'] = accueilFond;
 const aProposTexte = valeurAccueil(proprieteAccueil(regleAccueil('.about-text .about-cibles'), 'color'));
@@ -110,7 +115,40 @@ const COUPLES = [
 
   // index.html (S1-bis)
   ['S1-bis accueil, ligne « Prix hors taxes... » sous les cartes : couleur de .price-tax-note sur le fond de la section Tarifs', 'accueil-ligne-sous-les-cartes', 'accueil-section-tarifs'],
-  ['S1-bis accueil, paragraphe des cibles de « A propos » : couleur de .about-cibles sur le fond de la section « A propos »', 'accueil-cibles-a-propos', 'accueil-section-a-propos']
+  ['S1-bis accueil, paragraphe des cibles de « A propos » : couleur de .about-cibles sur le fond de la section « A propos »', 'accueil-cibles-a-propos', 'accueil-section-a-propos'],
+
+  // ploutos-site.css (S5 : accueil et Telechargement)
+  ['S5 texte courant : encre sur parchemin, lin, carte', 'site-navy', 'site-parch'],
+  ['S5 texte courant : encre sur lin', 'site-navy', 'site-lin'],
+  ['S5 texte courant : encre sur carte', 'site-navy', 'site-card'],
+  ['S5 texte secondaire (chapeaux, listes, cartes) : muted sur parchemin', 'site-muted', 'site-parch'],
+  ['S5 texte secondaire : muted sur lin (reglementaire, couleurs, remise)', 'site-muted', 'site-lin'],
+  ['S5 texte secondaire : muted sur carte', 'site-muted', 'site-card'],
+  ['S5 texte secondaire de la tuile : muted sur lin', 'site-muted', 'site-lin'],
+  ['S5 surtitres : or texte sur parchemin', 'site-gold-t', 'site-parch'],
+  ['S5 surtitres : or texte sur lin', 'site-gold-t', 'site-lin'],
+  ['S5 note du plan mensuel : or texte sur carte', 'site-gold-t', 'site-card'],
+  ['S5 liens de la barre : encre cabinet sur blanc chaud', 'site-cab', 'site-warm'],
+  ['S5 liens de la barre survol, tuile : encre cabinet sur lin', 'site-cab', 'site-lin'],
+  ['S5 liens des reponses : bleu sur carte', 'site-sky', 'site-card'],
+  ['S5 lien de l editeur : bleu sur parchemin', 'site-sky', 'site-parch'],
+  ['S5 bouton plein : blanc chaud sur encre', 'site-warm', 'site-navy'],
+  ['S5 bouton or, badge Recommande : encre sur or clair', 'site-navy', 'site-gold-l'],
+  ['S5 haut de page, titre : lin sur encre de nuit', 'site-lin', 'site-encre'],
+  ['S5 haut de page, chapeau, note du film, appel final, pied : gris encre sur encre de nuit', 'site-encre-texte', 'site-encre'],
+  ['S5 haut de page, surtitre et prix : or clair sur encre de nuit', 'site-gold-l', 'site-encre'],
+  ['S5 haut de page, coches : vert clair sur encre de nuit', 'site-pret-clair', 'site-encre'],
+  ['S5 haut de page, pire point du halo bleu (38 %) : chapeau', 'site-encre-texte', { mix: ['doc-halo-bleu', 0.38, 'site-encre'] }],
+  ['S5 haut de page, pire point du halo bleu (38 %) : titre', 'site-lin', { mix: ['doc-halo-bleu', 0.38, 'site-encre'] }],
+  ['S5 carte Calculs, plan annuel, Windows : gris encre sur encre', 'site-encre-texte', 'site-navy'],
+  ['S5 carte Calculs, plan annuel, Windows : or clair sur encre', 'site-gold-l', 'site-navy'],
+  ['S5 carte Calculs, plan annuel : lin sur encre', 'site-lin', 'site-navy'],
+  ['S5 numero de phase 01 : couleur de la collecte sur parchemin', 'site-ph1', 'site-parch'],
+  ['S5 numero de phase 02 : couleur du bilan sur parchemin', 'site-ph2', 'site-parch'],
+  ['S5 numero de phase 03 : couleur des hypotheses sur parchemin', 'site-ph3', 'site-parch'],
+  ['S5 numero de phase 04 : couleur de la souscription sur parchemin', 'site-ph4', 'site-parch'],
+  ['S5 pastille d etape 1 (Information) : blanc sur vert', 'pl-card', 'pl-etat-pret'],
+  ['S5 message « trop claire » : brun a completer sur lin', 'pl-etat-acompleter-text', 'site-lin']
 ];
 const EXCEPTIONS = [['placeholder : subtle sur carte (exception declaree)', 'pl-text-subtle', 'pl-card']];
 
@@ -121,7 +159,11 @@ const ANNEAUX = [
   ['R1 anneau navy sur blanc chaud (liens et boutons de la barre)', 'pl-navy', 'pl-white-warm'],
   ['R1 anneau navy sur lin (tuile)', 'pl-navy', 'pl-lin'],
   ['R1 anneau or clair sur encre (tete, pied)', 'pl-gold-light', 'doc-ink'],
-  ['R1 anneau or clair sur le degrade bleu (pire point : onglets)', 'pl-gold-light', { mix: ['doc-halo-bleu', 0.32, 'doc-ink'] }]
+  ['R1 anneau or clair sur le degrade bleu (pire point : onglets)', 'pl-gold-light', { mix: ['doc-halo-bleu', 0.32, 'doc-ink'] }],
+  ['S5 anneau encre sur parchemin, lin, carte', 'site-navy', 'site-parch'],
+  ['S5 anneau encre sur lin', 'site-navy', 'site-lin'],
+  ['S5 anneau or clair sur encre de nuit (haut de page, appel final, pied)', 'site-gold-l', 'site-encre'],
+  ['S5 anneau or clair sur encre (carte Calculs, plan annuel, Windows)', 'site-gold-l', 'site-navy']
 ];
 
 let echec = 0;
