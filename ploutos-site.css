@@ -446,7 +446,7 @@ section { padding: 110px 0; }
 .bq li { font-size: 14.5px; }
 .bq li::marker { color: var(--k); }
 .pq { padding: 16px 26px; display: flex; justify-content: flex-end; }
-.pq span { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 5px; background: var(--navy); color: var(--warm); font: 700 14px var(--ui); }
+.pq span { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 5px; background: var(--navy); color: var(--warm); font: 700 14px var(--ui); opacity: .45; cursor: default; user-select: none; }
 
 /* tarifs */
 .tarifs { padding-top: 40px; }
@@ -468,7 +468,7 @@ section { padding: 110px 0; }
 .pl .btn { width: 100%; }
 .price-tax-note { margin: 22px auto 0; font-size: 12.5px; color: #4D5D74; text-align: center; }
 .licences { max-width: 860px; margin: 26px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 18px 22px; border-radius: 9px; background: var(--lin); box-shadow: inset 0 0 0 1px var(--border); text-align: left; }
-.licences .btn { flex: none; }
+.licences .btn { flex: none; display: inline-flex; margin: 0; white-space: nowrap; }
 .licences p { margin: 0; font-size: 15px; color: var(--muted); max-width: 52ch; }
 .licences p b { color: var(--navy); }
 .demo { margin: 22px 0 0; font-size: 15px; color: var(--muted); }
