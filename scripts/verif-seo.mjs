@@ -222,7 +222,7 @@ const DIFFERENCES = {
       "<strong>Calculs relus texte par texte</strong> — Impôt, succession, IFI et prévoyance caisse par caisse, sur les barèmes 2026."],
     ["S4 appel final : titre sans « des heures »",
       "<h2>Prêt à gagner des <em>heures</em><br>sur chaque rendez-vous ?</h2>",
-      "<h2>Prêt à préparer vos rendez-vous<br>en <em>quelques minutes</em> ?</h2>"],
+      "<h2>Préparez vos <span style=\"white-space:nowrap\">rendez-vous</span><br>en <em>quelques minutes</em></h2>"],
     ["S4 appel final : retrait de « premiers CGP » et « moins de 5 minutes »",
       "Rejoignez les premiers CGP qui utilisent Ploutos. Essai gratuit 30 jours, sans carte bancaire. Configuration en moins de 5 minutes.",
       "Essai gratuit 30 jours, sans carte bancaire."],
