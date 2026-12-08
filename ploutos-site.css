@@ -316,12 +316,12 @@ section { padding: 110px 0; }
 .parc { padding: 110px 0 40px; }
 .textes { display: grid; gap: 72px; margin-top: 56px; }
 .pas { --k: var(--ph1); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 48px; align-items: center; }
-.pas .no { font: 900 13px var(--ui); letter-spacing: .14em; color: var(--k); }
+.pas-t .no { font: 900 13px var(--ui); letter-spacing: .14em; color: var(--k); }
 .pas-t h3 { font: 600 clamp(26px, 2.8vw, 38px)/1.12 var(--serif); margin: 8px 0 12px; text-wrap: balance; }
-.pas p { margin: 0; color: var(--muted); font-size: 17px; max-width: 44ch; }
-.pas ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
-.pas li { padding-left: 22px; position: relative; font-size: 15px; }
-.pas li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 3px; border-radius: 2px; background: var(--k); }
+.pas-t p { margin: 0; color: var(--muted); font-size: 17px; max-width: 44ch; }
+.pas-t ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+.pas-t li { padding-left: 22px; position: relative; font-size: 15px; }
+.pas-t li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 3px; border-radius: 2px; background: var(--k); }
 .pas .ecr { margin: 0; }
 .colle, .decor, .jal { display: none; }
 @media (max-width: 940px) { .pas { grid-template-columns: minmax(0, 1fr); gap: 22px; } .pas .ecr { order: -1; } .textes { gap: 56px; } }
