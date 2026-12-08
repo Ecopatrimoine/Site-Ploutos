@@ -119,6 +119,14 @@ const FILM_SCRIPT = [
   "})();",
   "</script>",
 ].join('\n') + '\n';
+// Retraits de blocs entiers (S3) : le fragment de depart est lu dans BASE, du repere « debut » (inclus) au repere « fin »
+// (exclu, qui reste en place). L'arrivee est vide : toute reprise partielle du bloc, ou tout retrait plus large, echoue.
+function blocDeBase(f, debut, fin) {
+  const t = execFileSync('git', ['show', `${BASE}:${f}`], { cwd: RACINE, encoding: 'utf8', maxBuffer: 1 << 26 });
+  const i = t.indexOf(debut), j = i < 0 ? -1 : t.indexOf(fin, i + debut.length);
+  if (i < 0 || j < 0 || t.indexOf(debut, i + 1) >= 0) throw new Error(`${f} : repere de bloc absent ou ambigu : ${debut}`);
+  return t.slice(i, j);
+}
 const DIFFERENCES = {
   'index.html': [
     ['B1 prix mensuel : « 50 € HT /mois » (montant)', '<span class="price-big">50€</span>', '<span class="price-big">50&nbsp;€</span>'],
@@ -136,9 +144,50 @@ const DIFFERENCES = {
       '      <p class="about-cibles">' + CIBLES + '</p>\n      <p style="color:var(--muted);font-size:0.88rem;line-height:1.75;margin-bottom:1rem;">Né du constat'],
     ['C2 introduction de la section Fonctionnalites : « au bilan patrimonial et »',
       "De la collecte à l'édition des documents réglementaires, en passant par tous les calculs fiscaux sur les barèmes 2026.",
-      "De la collecte au bilan patrimonial et à l'édition des documents réglementaires, en passant par tous les calculs fiscaux sur les barèmes 2026."],
+      "De la collecte au bilan patrimonial et à l'édition des documents réglementaires, en passant par tous les calculs fiscaux sur les barèmes 2026. La prévoyance est projetée caisse par caisse : arrêt de travail, invalidité et décès, avec ce que verse le régime obligatoire, ce que versent les contrats, et ce qui manque."],
+    ["S3 accroche : « documents PDF » au lieu de « rapports PDF »",
+      "génère vos rapports PDF aux couleurs de votre cabinet",
+      "génère vos documents PDF aux couleurs de votre cabinet"],
+    ["S3 chiffre cle : quatre phases au lieu de « 8 modules »",
+      "<div class=\"stat-number\">8</div><div class=\"stat-label\">Modules patrimoniaux</div>",
+      "<div class=\"stat-number\">4</div><div class=\"stat-label\">Phases : collecte, bilan, hypothèses, souscription</div>"],
+    ["S3 carte Calculs : aide sur chaque champ difficile, calculs rapides",
+      "résultats instantanés dès la saisie, avec une aide contextuelle sur chaque champ.</div>",
+      "résultats instantanés dès la saisie, avec une aide sur chaque champ difficile. Calculs rapides : onze calculateurs sur une page, lisibles en rendez-vous, qui reprennent le dossier ouvert.</div>"],
+    ["S3 carte Documents : document de conseil, panier, un seul PDF",
+      "Rapport patrimonial 7 pages et lettre de mission réglementaire aux couleurs de votre cabinet, en un clic.",
+      "Le document de conseil et la lettre de mission réglementaire, aux couleurs de votre cabinet. Un panier multi-documents, un seul PDF final."],
+    ["S3 carte Multi-clients : retrait de « en temps reel »",
+      "accessibles depuis n'importe quel appareil, en temps réel.",
+      "accessibles depuis n'importe quel appareil."],
+    ["S3 carte Comparateur : deux scenarios",
+      "Comparez plusieurs scénarios patrimoniaux côte à côte. Donation, vente, démembrement — simulez tout.",
+      "Un scénario est une copie du dossier où l'on agit librement ; deux scénarios se comparent côte à côte. Donation, vente, démembrement."],
+    ["S3 liste du plan mensuel : « Documents PDF »",
+      "<li>Rapports PDF aux couleurs du cabinet</li>",
+      "<li>Documents PDF aux couleurs du cabinet</li>"],
+    ["S3 FAQ support : aide sur chaque champ difficile",
+      "Une aide contextuelle est disponible directement dans l'application sur chaque champ.",
+      "Une aide est disponible directement dans l'application, sur chaque champ difficile."],
+    ["S3 haut de page : retrait de la capture et de la vignette de l'ancienne interface",
+      blocDeBase('index.html', '  <div class="hero-right">', '</section>\n\n<!-- STATS -->'), ''],
+    ["S3 section « Le logiciel, en vrai » : retrait entier (cinq textes, cinq captures)",
+      blocDeBase('index.html', '<!-- LE LOGICIEL EN VRAI -->', '<!-- TÉLÉCHARGEMENTS -->'), ''],
+    ["S3 script des onglets de la section retiree",
+      blocDeBase('index.html', '\n// Showcase a onglets (progressive enhancement)', '</script>'), ''],
     ['Film : section du lecteur avant Fonctionnalites', '<!-- FEATURES -->', FILM_SECTION + '<!-- FEATURES -->'],
     ['Film : script de lecture avant la mesure d\'audience', '<!-- Cloudflare Web Analytics -->', FILM_SCRIPT + '<!-- Cloudflare Web Analytics -->'],
+  ],
+  'inscription.html': [
+    ["S3 benefice : « Documents PDF »",
+      "<b>Rapports PDF aux couleurs du cabinet</b>",
+      "<b>Documents PDF aux couleurs du cabinet</b>"],
+    ["S3 benefice : document de conseil",
+      "<span>Rapport patrimonial et lettre de mission</span>",
+      "<span>Document de conseil et lettre de mission</span>"],
+    ["S3 acces : professionnels (article 3 des CGU)",
+      "<p class=\"cx-sous\">Accès réservé aux conseillers en gestion de patrimoine</p>",
+      "<p class=\"cx-sous\">Accès réservé aux professionnels</p>"],
   ],
   'cgu.html': [
     ['A3 article 3 : liste des utilisateurs vises',
@@ -231,11 +280,9 @@ const types = (f) => (graphe[f][0]?.['@graph'] || []).map((n) => n['@type']);
   ok(sw.url === ORIGINE + '/' && sw.inLanguage === 'fr' && sw.publisher['@id'] === org['@id'], 'SoftwareApplication : url, langue, editeur');
   ok(sw.image === ORIGINE + '/og-image.png' && existsSync(RACINE + 'og-image.png'), 'SoftwareApplication : image = og-image.png (existe)');
   ok(sw.featureList.length > 0 && sw.featureList.every((x) => vis.includes(norm(x))), `featureList : ${sw.featureList.length} fonctions, toutes presentes dans le texte visible`);
-  for (const s of sw.screenshot) {
-    const chemin = s.contentUrl.replace(ORIGINE, '');
-    const tag = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]).find((t2) => attr(t2, 'src') === chemin);
-    ok(tag && attr(tag, 'alt') === s.caption && Number(attr(tag, 'width')) === s.width && Number(attr(tag, 'height')) === s.height && existsSync(RACINE + chemin.slice(1)), `screenshot ${chemin} : affichee, legende = alt, dimensions = attributs, fichier present`);
-  }
+  // captures de l'ancienne interface retirees (S3, decision S5 A) : aucune capture declaree ni affichee
+  ok(sw.screenshot === undefined, 'SoftwareApplication : aucune capture declaree (captures de l\'ancienne interface retirees)');
+  ok(!/capture-[a-z-]+\.png|float-epargne/.test(html), 'index.html : aucune image de l\'ancienne interface (capture-*.png, float-epargne.png)');
   ok(sw.offers.length === 2, 'SoftwareApplication : 2 offres');
   for (const o of sw.offers) {
     ok(vis.includes(norm(o.name)) && html.includes(`href="${o.url}"`) && o.priceCurrency === 'EUR' && o.priceSpecification?.price === o.price && ['MON', 'ANN'].includes(o.priceSpecification?.unitCode),
