@@ -86,6 +86,15 @@ const DIFFERENCES = {
       "<p class=\"cx-sous\">Accès réservé aux professionnels</p>"],
   ],
   'cgu.html': [
+    ["S5 barre du haut : les six liens de l'accueil (Le logiciel, Prevoyance, Reglementaire, Nouveautes, Telechargement, Tarifs)",
+      "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#fonctionnalites\">Fonctionnalités</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#faq\">FAQ</a><a href=\"/#contact\">Contact</a></nav>",
+      "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a></nav>"],
+    ["S5 barre du haut : menu repliable des ecrans moyens et petits, apres les boutons",
+      "<a class=\"dc-btn dc-btn--or\" href=\"/inscription.html\">Essai gratuit 30 j</a></div>\n",
+      "<a class=\"dc-btn dc-btn--or\" href=\"/inscription.html\">Essai gratuit 30 j</a></div>\n    <details class=\"menu\"><summary><span>Menu</span></summary><nav aria-label=\"Navigation principale, menu\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#questions\">Questions</a><a href=\"/#contact\">Contact</a><span class=\"sep\"></span><a href=\"https://app.ploutos-cgp.fr\">Se connecter</a></nav></details>\n"],
+    ["S5 pied de page : lien Telechargement, comme sur l'accueil",
+      " · <a href=\"/\">Accueil</a></p>",
+      " · <a href=\"/\">Accueil</a> · <a href=\"/telechargement\">Téléchargement</a></p>"],
     ['A3 article 3 : liste des utilisateurs vises',
       '(conseillers en gestion de patrimoine, courtiers, experts-comptables, professions du chiffre et du droit et assimilés)',
       "(conseillers en gestion de patrimoine, conseillers en investissements financiers, courtiers et agents d'assurance, sociétés d'assurance, agents immobiliers, experts-comptables, professions du chiffre et du droit et assimilés)"],
@@ -96,6 +105,28 @@ const DIFFERENCES = {
       '<p class="ver">Version en vigueur au 1er septembre 2026 · EcoPatrimoine Conseil</p>',
       '<p class="ver" data-version-provisoire>' + VERSION_PROVISOIRE + '</p>',
       ligneVersionDatee]
+  ],
+  'dpa.html': [
+    ["S5 barre du haut : les six liens de l'accueil (Le logiciel, Prevoyance, Reglementaire, Nouveautes, Telechargement, Tarifs)",
+      "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#fonctionnalites\">Fonctionnalités</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#faq\">FAQ</a><a href=\"/#contact\">Contact</a></nav>",
+      "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a></nav>"],
+    ["S5 barre du haut : menu repliable des ecrans moyens et petits, apres les boutons",
+      "<a class=\"dc-btn dc-btn--or\" href=\"/inscription.html\">Essai gratuit 30 j</a></div>\n",
+      "<a class=\"dc-btn dc-btn--or\" href=\"/inscription.html\">Essai gratuit 30 j</a></div>\n    <details class=\"menu\"><summary><span>Menu</span></summary><nav aria-label=\"Navigation principale, menu\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#questions\">Questions</a><a href=\"/#contact\">Contact</a><span class=\"sep\"></span><a href=\"https://app.ploutos-cgp.fr\">Se connecter</a></nav></details>\n"],
+    ["S5 pied de page : lien Telechargement, comme sur l'accueil",
+      " · <a href=\"/\">Accueil</a></p>",
+      " · <a href=\"/\">Accueil</a> · <a href=\"/telechargement\">Téléchargement</a></p>"],
+  ],
+  'politique-confidentialite.html': [
+    ["S5 barre du haut : les six liens de l'accueil (Le logiciel, Prevoyance, Reglementaire, Nouveautes, Telechargement, Tarifs)",
+      "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#fonctionnalites\">Fonctionnalités</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#faq\">FAQ</a><a href=\"/#contact\">Contact</a></nav>",
+      "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a></nav>"],
+    ["S5 barre du haut : menu repliable des ecrans moyens et petits, apres les boutons",
+      "<a class=\"dc-btn dc-btn--or\" href=\"/inscription.html\">Essai gratuit 30 j</a></div>\n",
+      "<a class=\"dc-btn dc-btn--or\" href=\"/inscription.html\">Essai gratuit 30 j</a></div>\n    <details class=\"menu\"><summary><span>Menu</span></summary><nav aria-label=\"Navigation principale, menu\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#questions\">Questions</a><a href=\"/#contact\">Contact</a><span class=\"sep\"></span><a href=\"https://app.ploutos-cgp.fr\">Se connecter</a></nav></details>\n"],
+    ["S5 pied de page : lien Telechargement, comme sur l'accueil",
+      " · <a href=\"/\">Accueil</a></p>",
+      " · <a href=\"/\">Accueil</a> · <a href=\"/telechargement\">Téléchargement</a></p>"],
   ]
 };
 const META_TITRES_S5 = ['og:title', 'twitter:title'];

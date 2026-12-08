@@ -138,6 +138,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 footer p { margin: 0; }
 footer a { color: var(--pl-lin); text-underline-offset: 3px; }
 
+/* menu de la barre (lot S5) : les six liens de l accueil ; en dessous de 1180 px, un menu repliable (details, sans script) */
+.nav .cta { margin-left: auto; }
+.menu { display: none; position: relative; align-self: center; margin-right: 12px; }
+.menu summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--pl-border); background: var(--pl-card); font: 700 15px var(--pl-f-ui); color: var(--pl-cab-navy); cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::before { content: ""; width: 16px; height: 10px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+.menu[open] summary { background: var(--pl-lin); }
+.menu nav { position: absolute; right: 0; top: calc(100% + 14px); width: min(300px, calc(100vw - 24px)); padding: 8px; border-radius: 9px; background: var(--pl-card); box-shadow: var(--pl-shadow-card); display: grid; z-index: 60; }
+.menu nav a { display: flex; align-items: center; min-height: 46px; padding: 0 14px; border-radius: 5px; font: 700 15.5px var(--pl-f-ui); color: var(--pl-cab-navy); text-decoration: none; }
+.menu nav a:hover { background: var(--pl-lin); }
+.menu nav .sep { height: 1px; margin: 6px 8px; background: var(--pl-border); }
+.menu :focus-visible { outline-color: var(--pl-navy); }
+@media (max-width: 1340px) { .nav .liens a { padding: 0 10px; font-size: 14.5px; } .nav .cta { padding: 0 14px; } }
+@media (max-width: 1180px) { .nav .liens { display: none; } .menu { display: block; } }
+@media (max-width: 480px) { .menu { margin-right: 6px; } .menu summary { padding: 0 12px; } .menu summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); } }
 @media (max-width: 900px) {
   .nav .liens { display: none; }
   .nav .in { justify-content: space-between; }
