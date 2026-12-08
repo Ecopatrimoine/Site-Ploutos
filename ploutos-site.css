@@ -249,8 +249,10 @@ p.lead { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 62ch
 .verd .h2 { font: 900 34px/1 var(--ui); letter-spacing: -.025em; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .verd .auj { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .verd u { text-decoration: none; box-shadow: inset 0 -3px 0 var(--gold); }
-.verd2 { display: grid; grid-template-columns: 1.25fr 1fr 1.1fr .9fr; align-items: baseline; margin-top: 4px; }
+.verd2 { display: grid; grid-template-columns: 1.25fr 1fr 1.1fr .9fr; margin-top: 4px; }
 .verd2 > * { padding: 10px 12px 10px 0; border-top: 1px solid var(--border); }
+/* les cases d'un rang commencent ensemble (filets alignes) ; un temoin invisible au plus grand corps garde les chiffres sur la meme ligne */
+.verd2 > :not(.hd)::before { content: "\200b"; font-size: 32px; line-height: 1; }
 .verd2 .hd { font: 700 10.5px var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-top: 0; }
 .verd2 .lb { font: 700 13px var(--ui); }
 .verd2 b { font: 900 24px/1 var(--ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
