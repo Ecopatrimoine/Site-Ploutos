@@ -101,6 +101,9 @@ const DIFFERENCES = {
       "<b>Document de conseil</b>"],
   ],
   'index.html': [ // base S5 (BASES)
+    ["S2 bis carte flottante de la souscription : le document porte son nom actuel",
+      "<span class=\"eb\">Rapport de conseil</span>",
+      "<span class=\"eb\">Document de conseil</span>"],
     ["S2 bis ecran de souscription : le document porte son nom actuel",
       "<b>Rapport de conseil patrimonial</b>",
       "<b>Document de conseil</b>"],
