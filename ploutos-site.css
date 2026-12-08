@@ -273,7 +273,7 @@ p.lead { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 62ch
 /* graphique de prevoyance */
 .graf { padding: 26px 30px; }
 .graf h4 { font-size: 22px; }
-.pilev { position: relative; display: flex; align-items: flex-end; gap: 22px; height: 340px; margin-top: 26px; border-bottom: 1.5px solid var(--navy); }
+.pilev { position: relative; display: flex; align-items: flex-end; gap: 22px; height: 306px; margin-top: 26px; border-bottom: 1.5px solid var(--navy); }
 .pilev .ref { position: absolute; left: 0; right: 0; top: 0; border-top: 1.5px dashed var(--gold); }
 .pilev .ref span { position: absolute; right: 0; top: -20px; font: 700 12px var(--ui); color: var(--gold-t); }
 .colv { flex: 1; height: 100%; display: flex; flex-direction: column-reverse; position: relative; }
@@ -661,7 +661,6 @@ section { padding: 110px 0; }
 .lecture .ecr .vue[data-v="3"] .aj { margin-top: 12px; }
 .lecture .ecr .vue[data-v="3"] .leg { gap: 10px; }
 .lecture .ecr .vue[data-v="5"] .sub { margin-top: 8px; }
-.lecture .ecr .vue[data-v="5"] .pilev { height: 306px; }
 .plats-z + .fin h2 { max-width: 24ch; }
 .fin h2 + .acts { margin-top: 28px; }
 @media (max-width: 760px) { .lecture .ecr .fit { width: 560px; height: 330px; } .lecture .ecr .ecran { transform: scale(.5); } }
