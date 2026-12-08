@@ -102,7 +102,7 @@ h1 em { font-style: normal; color: var(--gold); }
 .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(16,27,59,0.35); }
 .btn-hero-ghost { padding: 0.95rem 1.8rem; color: var(--navy); font-weight: 700; font-size: 0.95rem; text-decoration: none; display: flex; align-items: center; gap: 0.4rem; border: 2px solid rgba(16,27,59,0.2); border-radius: 14px; transition: all 0.2s; }
 .btn-hero-ghost:hover { border-color: var(--navy); background: rgba(16,27,59,0.04); }
-.hero-trust { margin-top: 2.8rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2rem; font-size: 0.8rem; color: var(--muted); font-weight: 700; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+.hero-trust { margin-top: 2.8rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.6rem 2rem; font-size: 0.8rem; color: var(--muted); font-weight: 700; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
 .hero-trust-item { display: flex; align-items: center; gap: 0.4rem; }
 .hero-trust-item::before { content: '✓'; color: var(--gold); font-size: 0.9rem; }
 
@@ -868,8 +868,10 @@ if (btnWindows) {
     choisi = true;
     video.poster = '/video/ploutos-v3-debut-' + (taille === '1080' ? '1920' : '1280') + '.webp';
     video.src = '/video/ploutos-v3-' + taille + '.mp4';
+    var avaitLeFoyer = document.activeElement === video;
     video.removeAttribute('controls');
     section.classList.add('js-film');
+    if (avaitLeFoyer) bouton.focus({ preventScroll: true }); /* sans commandes natives, la video perd le foyer clavier */
   }
   function lire() { var p = video.play(); if (p && p.catch) p.catch(function () { video.setAttribute('controls', ''); }); }
   bouton.addEventListener('click', function () {
