@@ -13,7 +13,8 @@
 // S5 (08/12/2026) : l'accueil et la page Telechargement portent leurs regles dans ploutos-site.css (plus dans index.html).
 // Les deux couples S1-bis y sont relus : .price-tax-note (sa section n'a plus de fond propre : c'est le fond de page, --parch,
 // lu dans la regle body) et .about-text .about-cibles sur .about. Les jetons du :root de ploutos-site.css sont prefixes « site- ».
-// Les ecrans redessines du logiciel (role="img", illustration d'un dossier de demonstration) sont hors perimetre.
+// Les ecrans redessines du logiciel (role="img", illustration d'un dossier de demonstration) sont hors perimetre,
+// sauf les couleurs de phase de leur onglet actif et de leur etiquette (S2 bis).
 import { readFileSync } from 'node:fs';
 
 const lire = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -148,7 +149,11 @@ const COUPLES = [
   ['S5 numero de phase 03 : couleur des hypotheses sur parchemin', 'site-ph3', 'site-parch'],
   ['S5 numero de phase 04 : couleur de la souscription sur parchemin', 'site-ph4', 'site-parch'],
   ['S5 pastille d etape 1 (Information) : blanc sur vert', 'pl-card', 'pl-etat-pret'],
-  ['S5 message « trop claire » : brun a completer sur lin', 'pl-etat-acompleter-text', 'site-lin']
+  ['S5 message « trop claire » : brun a completer sur lin', 'pl-etat-acompleter-text', 'site-lin'],
+  ['S2 bis ecran redessine, phase 1 : onglet actif (blanc sur la couleur de la collecte) et etiquette (la meme couleur sur blanc)', 'pl-card', 'site-ph1'],
+  ['S2 bis ecran redessine, phase 2 : onglet actif (blanc sur la couleur du bilan) et etiquette (la meme couleur sur blanc)', 'pl-card', 'site-ph2'],
+  ['S2 bis ecran redessine, phase 3 : onglet actif (blanc sur la couleur des hypotheses) et etiquette (la meme couleur sur blanc)', 'pl-card', 'site-ph3'],
+  ['S2 bis ecran redessine, phase 4 : onglet actif (blanc sur la couleur de la souscription) et etiquette (la meme couleur sur blanc)', 'pl-card', 'site-ph4']
 ];
 const EXCEPTIONS = [['placeholder : subtle sur carte (exception declaree)', 'pl-text-subtle', 'pl-card']];
 
