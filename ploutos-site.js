@@ -125,7 +125,6 @@
         var o = (l < -0.02 || (l > 1.02 && i < 3)) ? 0 : e * (1 - x);
         el.style.opacity = o; el.style.transform = 'translateY(' + ((1 - e) * 70 - x * 70) + 'px)';
         el.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
-        el.setAttribute('aria-hidden', o > 0.5 ? 'false' : 'true');
       });
       jal.forEach(function (el, i) { el.style.setProperty('--f', cl(sp - i)); });
       phase(cl(Math.floor(sp + 0.12), 0, 3) + 1);
