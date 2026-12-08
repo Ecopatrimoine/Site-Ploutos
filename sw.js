@@ -40,6 +40,11 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Ne pas intercepter le film : requetes par plages, fichiers lourds
+  if (url.pathname.startsWith('/video/')) {
+    return;
+  }
+
   // Network-first : on essaie le réseau, fallback cache
   event.respondWith(
     fetch(event.request)

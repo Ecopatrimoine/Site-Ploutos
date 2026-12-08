@@ -297,6 +297,25 @@ footer a:hover { color: var(--gold); }
 .contact-rgpd { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
 .contact-rgpd a { color: var(--sky); font-weight: 700; }
 
+/* ── LE FILM ── */
+.film { background: radial-gradient(1100px 620px at 50% 38%, #1B2850 0%, var(--navy) 55%, #0A1128 100%); text-align: center; }
+.film .section-label { color: var(--gold); }
+.film .section-title { color: white; }
+.film .section-sub { color: rgba(255,255,255,0.72); margin-bottom: 3rem; }
+.film-cadre { position: relative; max-width: 1100px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0C1324; border: 1px solid rgba(227,175,100,0.35); box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+.film-cadre video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.film-bouton { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: none; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: rgba(10,17,40,0.72); color: white; font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px); transition: background 0.2s, border-color 0.2s; }
+.film-bouton:hover { background: rgba(10,17,40,0.9); border-color: var(--gold); }
+.film.js-film .film-bouton { display: inline-flex; }
+.film-ico { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.film-bouton.est-en-pause .film-ico { width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid currentColor; border-right: 0; }
+@media (max-width: 700px) {
+  .film-bouton { right: 8px; bottom: 8px; width: 44px; padding: 0; justify-content: center; }
+  .film-txt { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+}
+.film-note { margin-top: 1.4rem; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
 /* ── RESPONSIVE ── */
 /* Les liens de section disparaissent avant que la nav complete (6 liens + 3 CTA)
    ne devienne trop serree : en dessous d'environ 1140px de contenu elle
@@ -601,6 +620,22 @@ footer a:hover { color: var(--gold); }
     <div class="stat-item"><div class="stat-number">30j</div><div class="stat-label">Essai gratuit — sans CB</div></div>
   </div>
 </div>
+
+<!-- LE FILM -->
+<section class="section film" id="film" aria-labelledby="film-titre">
+  <div class="section-label text-center reveal">Le film</div>
+  <h2 class="section-title text-center reveal reveal-delay-1" id="film-titre">Ploutos en <em>une minute</em></h2>
+  <p class="section-sub text-center reveal reveal-delay-2">De la collecte aux documents réglementaires : le parcours entier, tel qu'il se déroule dans le logiciel.</p>
+  <div class="film-cadre reveal">
+    <video id="film-video" controls muted loop playsinline preload="none" width="1920" height="1080" poster="/video/ploutos-v3-bilan-1280.webp" aria-describedby="film-description">
+      <source src="/video/ploutos-v3-720.mp4" type="video/mp4">
+      <img src="/video/ploutos-v3-bilan-1280.jpg" width="1280" height="720" alt="Le bilan patrimonial dans Ploutos : patrimoine, succession, revenus et fiscalité.">
+    </video>
+    <button type="button" class="film-bouton" id="film-bouton" aria-controls="film-video"><span class="film-ico" aria-hidden="true"></span><span class="film-txt" id="film-txt">Mettre en pause</span></button>
+  </div>
+  <p class="film-note">Film sans paroles, d'une minute, qui tourne en boucle.</p>
+  <p class="sr-only" id="film-description">Le film montre un patrimoine épars qui devient un bilan, puis les fonctions du logiciel : la collecte guidée, la succession, la fiscalité, la prévoyance, les scénarios, les calculs rapides, le mode présentation, les sources et l'aide. Il se termine sur les documents réglementaires aux couleurs du cabinet, le prix de 50 euros hors taxes par mois et l'essai de 30 jours sans carte bancaire.</p>
+</section>
 
 <!-- FEATURES -->
 <section class="section features-bg" id="fonctionnalites">
@@ -993,6 +1028,43 @@ if (btnWindows) {
       if (idx !== null) { e.preventDefault(); activate(tabs[idx], true); }
     });
   });
+})();
+</script>
+<script>
+/* Le film : choix du fichier selon l'ecran, lecture quand il est visible, pause sinon. */
+(function () {
+  var section = document.getElementById('film');
+  var video = document.getElementById('film-video');
+  var bouton = document.getElementById('film-bouton');
+  var texte = document.getElementById('film-txt');
+  if (!section || !video || !bouton || !texte || !('IntersectionObserver' in window)) return;
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calme) return; /* image du bilan et commandes natives : rien ne demarre seul */
+  var grand = window.matchMedia('(min-width: 900px)').matches;
+  var econome = navigator.connection && navigator.connection.saveData;
+  var taille = (grand && !econome) ? '1080' : '720';
+  var choisi = false, voulu = true;
+  function etiquette() { texte.textContent = video.paused ? 'Lire le film' : 'Mettre en pause'; bouton.classList.toggle('est-en-pause', video.paused); }
+  function preparer() {
+    if (choisi) return;
+    choisi = true;
+    video.poster = '/video/ploutos-v3-debut-' + (taille === '1080' ? '1920' : '1280') + '.webp';
+    video.src = '/video/ploutos-v3-' + taille + '.mp4';
+    video.removeAttribute('controls');
+    section.classList.add('js-film');
+  }
+  function lire() { var p = video.play(); if (p && p.catch) p.catch(function () { video.setAttribute('controls', ''); }); }
+  bouton.addEventListener('click', function () {
+    if (video.paused) { voulu = true; lire(); } else { voulu = false; video.pause(); }
+  });
+  video.addEventListener('play', etiquette);
+  video.addEventListener('pause', etiquette);
+  new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (e.isIntersecting) { preparer(); if (voulu) lire(); }
+      else if (choisi) { video.pause(); }
+    });
+  }, { threshold: 0.35 }).observe(video);
 })();
 </script>
 <!-- Cloudflare Web Analytics -->
