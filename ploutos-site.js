@@ -181,7 +181,9 @@
       video.removeAttribute('controls'); hero.classList.add('js-film');
       if (foyer) bouton.focus({ preventScroll: true });
     };
-    var lire = function () { preparer(); var p = video.play(); if (p && p.catch) p.catch(function () { video.setAttribute('controls', ''); }); };
+    /* lecture refusee par le navigateur : nos boutons restent seuls et visibles, avec « Lire le film » ; la barre native
+       n'est jamais rendue par-dessus eux */
+    var lire = function () { preparer(); var p = video.play(); if (p && p.catch) p.catch(etiquette); };
     bouton.addEventListener('click', function () { if (video.paused) { voulu = true; lire(); } else { voulu = false; video.pause(); } });
     if (grandBtn) grandBtn.addEventListener('click', function () { voulu = true; lire(); var f = video.requestFullscreen || video.webkitEnterFullscreen; if (f) f.call(video); });
     video.addEventListener('play', etiquette); video.addEventListener('pause', etiquette);
