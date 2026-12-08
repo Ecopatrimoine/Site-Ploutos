@@ -26,8 +26,10 @@
 //     un seul h1, une canonique vers elle-meme
 // 14. lot S2 : les pages de fonction et de service deja ecrites : donnees structurees, FAQPage identique au texte visible,
 //     balises de partage, mots proscrits, phrases imposees, prix
+// 15. lot S2 : tout lien interne mene a une page ou a une ancre qui existe ; chaque page du lot recoit les liens d'au moins
+//     trois autres pages et en donne vers trois ; les dix pages sont indexables ; llms.txt les cite
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { RACINE, PAGES_INDEXABLES, genererSitemap } from './sitemap.mjs';
@@ -635,6 +637,39 @@ titre('14. pages de fonction et de service');
     if (f === 'a-propos.html') ok(wp?.about?.['@id'] === ORIGINE + '/#organization', `${f} : renvoie a l'Organization de l'accueil`);
     if (f === 'tarifs.html') ok(wp?.about?.['@id'] === ORIGINE + '/#software' && !['offers', 'price', 'priceCurrency'].some((x) => k.has(x)), `${f} : renvoie a la SoftwareApplication de l'accueil, sans redeclarer ses offres`);
   }
+}
+
+// ---------------------------------------------------------------- 15. liens internes et couverture (lot S2)
+titre('15. liens internes et couverture des dix pages');
+{
+  const html = readdirSync(RACINE).filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f));
+  ok(PAGES_S2.every((f) => ECRITES.includes(f) && PAGES_INDEXABLES.includes(f)), 'les dix pages du lot sont ecrites et au plan du site');
+  const oubliees = html.filter((f) => !/noindex/i.test(meta(lire(f), 'robots').join(' ')) && !PAGES_INDEXABLES.includes(f));
+  ok(!oubliees.length, `toute page sans noindex est au plan du site (${oubliees.join(', ') || 'aucune oubliee'})`);
+  const ancres = (f) => new Set([...lire(f).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  const entrants = new Map(PAGES_S2.map((f) => [f, new Set()])), casses = [];
+  let total = 0;
+  for (const f of html) {
+    const sortants = new Set();
+    for (const m of lire(f).matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
+      let h = m[1].startsWith(ORIGINE) ? m[1].slice(ORIGINE.length) || '/' : m[1];
+      if (/^(https?:|mailto:|tel:)/.test(h)) continue;
+      total++;
+      if (!h.startsWith('/') && !h.startsWith('#')) { casses.push(`${f} : ${m[1]} (lien relatif)`); continue; }
+      const [chemin, ancre] = h.split('#');
+      let cible = chemin === '' ? f : chemin === '/' ? 'index.html' : chemin.slice(1).split('?')[0];
+      if (!existsSync(RACINE + cible) && existsSync(RACINE + cible + '.html')) cible += '.html';
+      if (!existsSync(RACINE + cible)) { casses.push(`${f} : ${m[1]}`); continue; }
+      if (ancre && cible.endsWith('.html') && !ancres(cible).has(ancre)) casses.push(`${f} : ${m[1]} (ancre absente)`);
+      if (cible !== f && cible.endsWith('.html')) { sortants.add(cible); entrants.get(cible)?.add(f); }
+    }
+    if (PAGES_S2.includes(f)) ok(sortants.size >= 3, `${f} : donne des liens vers ${sortants.size} autres pages (3 au moins)`);
+  }
+  ok(!casses.length, `${total} liens internes, tous vers une page, un fichier ou une ancre qui existe` + (casses.length ? ' ; casses : ' + casses.join(' ; ') : ''));
+  for (const [f, s] of entrants) ok(s.size >= 3, `${f} : recoit des liens de ${s.size} autres pages (3 au moins)`);
+  const llms = lire('llms.txt');
+  ok(PAGES_S2.every((f) => llms.includes(`](${urlAttendue(f)})`)), 'llms.txt : les dix pages du lot sont citees');
+  ok(["Ploutos n'agrège pas les comptes de vos clients.", "Ploutos n'est pas un CRM.", "La signature électronique n'est pas intégrée aujourd'hui ; elle est prévue."].every((p) => llms.includes(p)), 'llms.txt : les trois phrases « ne fait pas », mot pour mot');
 }
 
 console.log(echecs
