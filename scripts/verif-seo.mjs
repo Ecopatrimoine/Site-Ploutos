@@ -95,7 +95,15 @@ function ligneVersionDatee(corps) {
   return d.toISOString().slice(0, 10) >= DATE_PLANCHER ? m[0] : null;
 }
 const DIFFERENCES = {
+  'documents-reglementaires.html': [ // base S2 (BASES)
+    ["S2 bis ecran de souscription : le document porte son nom actuel",
+      "<b>Rapport de conseil patrimonial</b>",
+      "<b>Document de conseil</b>"],
+  ],
   'index.html': [ // base S5 (BASES)
+    ["S2 bis ecran de souscription : le document porte son nom actuel",
+      "<b>Rapport de conseil patrimonial</b>",
+      "<b>Document de conseil</b>"],
     ["S2 section parcours : lien vers sa page",
       "  </div></div>\n</section>\n\n<!-- PRÉVOYANCE -->",
       "  </div></div>\n  <p class=\"demo centre\"><a href=\"/logiciel-cgp\">En savoir plus sur le logiciel CGP</a></p>\n</section>\n\n<!-- PRÉVOYANCE -->"],
