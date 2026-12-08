@@ -1,5 +1,5 @@
 # Conditions Générales d'Utilisation — Ploutos
-*Projet v2 — pour validation. Version en vigueur au [DATE DE MISE EN LIGNE].*
+*Projet v2 — pour validation. Version en vigueur au 8 décembre 2026.*
 
 ## Article 1 — Éditeur du service
 Le logiciel Ploutos (ci-après « le Service »), accessible sur ploutos-cgp.fr et app.ploutos-cgp.fr ainsi que via ses applications de bureau et mobiles, est édité par :
