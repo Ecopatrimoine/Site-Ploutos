@@ -76,7 +76,10 @@ const DIFFERENCES = {
     ['S5 revue : bloc « L\'exemple », phrase du renvoi au film', "Les documents aux couleurs du cabinet ferment le film, sur un dossier de démonstration.", "À la fin du film : les documents d'un dossier de démonstration, aux couleurs du cabinet."],
     ["S6 S21 reglementaire : retrait de « Vous n'y pensez plus »",
       "Vous n'y pensez plus : vous les relisez et vous les remettez.",
-      "Vous les relisez et vous les remettez."]
+      "Vous les relisez et vous les remettez."],
+    ["S6 carte annuelle : deux faits de l'article 6 des CGU (paiement, reconduction et resiliation)",
+      "<li>Tarif bloqué à vie tant que vous restez abonné</li>",
+      "<li>Tarif bloqué à vie tant que vous restez abonné</li><li>Un paiement par an, opéré par Stripe</li><li>Reconduit chaque année, résiliable depuis l'espace de facturation avec effet au terme de l'année payée</li>"]
   ],
   'telechargement.html': [ // base S5 (BASES)
     ['S5 revue : telephone dit avec les mots de l\'application (GardePetitEcran.tsx)', "Sur tablette, Ploutos s'ouvre en mode paysage, la configuration prévue pour le rendez-vous. Sur téléphone, il ne s'ouvre pas : aucun écran n'y est assez large.", "Ploutos est prévu pour être utilisé sur tablette en mode paysage ou sur un ordinateur. Il n'est pas prévu pour le téléphone."]
