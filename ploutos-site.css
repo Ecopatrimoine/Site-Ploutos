@@ -623,6 +623,54 @@ section { padding: 110px 0; }
   .pf .btn { width: 100%; }
 }
 
+/* ---------------------------------------------------------------- pages de fonction et de service (lot S2)
+   .lecture : la colonne de lecture. Les ecrans de l'accueil y sont repris fixes : largeur et hauteur posees par paliers,
+   sans script ni animation ; ils sont decoratifs (aria-hidden). */
+.lecture { max-width: 760px; }
+.lecture h2.t { font-size: clamp(26px, 2.6vw, 34px); margin: 52px 0 14px; }
+.lecture > h2.t:first-child { margin-top: 0; }
+.lecture > h3 { font: 600 20px/1.3 var(--serif); margin: 28px 0 8px; }
+.lecture > p { margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.lecture p a, .lecture li a { color: var(--sky); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.lecture .puces { margin: 4px 0 18px; gap: 8px; }
+.lecture .puces li { font-size: 17px; }
+.lecture .demo { margin-top: 18px; font-size: 15px; }
+.lecture .price-tax-note { margin: 14px 0 0; font-size: 12.5px; text-align: left; }
+.lecture .tarifs { padding-top: 0; }
+.lecture .tarifs .g { margin-top: 26px; }
+.lecture .tarifs .btn { color: var(--navy); }
+.lecture .tarifs .btn.p { color: var(--warm); }
+.lecture .licences { margin-top: 0; }
+.lecture .licences p { margin: 0; font-size: 15px; }
+.lecture .obj { padding-top: 0; }
+.lecture .faq-a p { margin: 0; font-size: 16px; }
+.lecture .acts { justify-content: flex-start; margin-top: 40px; }
+.lecture .bq { margin: 18px 0; padding: 2px 0 2px 20px; border-bottom: 0; }
+.lecture .bq h3 { margin: 0 0 8px; font: 700 12px/1.3 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--k); }
+.lecture .bq li { font-size: 16px; line-height: 1.55; color: var(--muted); }
+.lecture .ecr { margin: 28px 0 32px; }
+.lecture .ecr figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.lecture .ecr img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--sh-big); }
+.lecture .ecr .fit { width: 694px; height: 409px; aspect-ratio: auto; }
+.lecture .ecr .ecran { position: absolute; left: 0; top: 0; width: 1120px; height: 660px; transform: scale(.62); transform-origin: 0 0; }
+.lecture .ecr .ecran[data-phase="2"] { --phc: var(--ph2); }
+.lecture .ecr .ecran[data-phase="3"] { --phc: var(--ph3); }
+.lecture .ecr .ecran[data-phase="4"] { --phc: var(--ph4); }
+.lecture .ecr .leg + div { margin-top: 12px; }
+.lecture .ecr .vue[data-v="2"] .col > .c:last-child, .lecture .ecr .vue[data-v="3"] .pg > .c:last-child, .lecture .ecr .vue[data-v="4"] .pg > .c:last-child { flex: 1; }
+.lecture .ecr .vue[data-v="3"] .aj { margin-top: 12px; }
+.lecture .ecr .vue[data-v="3"] .leg { gap: 10px; }
+.lecture .ecr .vue[data-v="5"] .sub { margin-top: 8px; }
+.lecture .ecr .vue[data-v="5"] .pilev { height: 306px; }
+.plats-z + .fin h2 { max-width: 24ch; }
+.fin h2 + .acts { margin-top: 28px; }
+@media (max-width: 760px) { .lecture .ecr .fit { width: 560px; height: 330px; } .lecture .ecr .ecran { transform: scale(.5); } }
+@media (max-width: 595px) { .lecture .ecr .fit { width: 470px; height: 277px; } .lecture .ecr .ecran { transform: scale(.42); } }
+@media (max-width: 505px) { .lecture .ecr .fit { width: 392px; height: 231px; } .lecture .ecr .ecran { transform: scale(.35); } }
+@media (max-width: 427px) { .lecture .ecr .fit { width: 347px; height: 205px; } .lecture .ecr .ecran { transform: scale(.31); } }
+@media (max-width: 382px) { .lecture .ecr .fit { width: 314px; height: 185px; } .lecture .ecr .ecran { transform: scale(.28); } }
+@media (max-width: 349px) { .lecture .ecr .fit { width: 280px; height: 165px; } .lecture .ecr .ecran { transform: scale(.25); } }
+
 /* ---------------------------------------------------------------- animations reduites : tout s'arrete */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

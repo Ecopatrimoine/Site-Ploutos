@@ -21,6 +21,7 @@ Ce fichier liste tout ce qui doit changer **le jour où l'Éditeur devient redev
 | 4 | `docs/CGU_v2_Ploutos.md:25` | idem (brouillon) | Même réécriture. |
 | 5 | `index.html:753-754, 773-776` et boutons `767, 785` | « HT » dans les prix, la note du plan annuel et les boutons | Inchangés tant que l'affichage reste hors taxes. Voir le point 2 de la décision. |
 | 6 | `llms.txt:7` | « 50 € HT par mois ou 500 € HT par an » | Idem. |
+| 7 | `logiciel-cgp.html` (section « Prix » et meta description) | « Prix hors taxes. TVA non applicable, art. 293 B du CGI. » ; « 50 € HT » | Comme la ligne 1 ; retirer le marqueur de cette page dans `scripts/verif-seo.mjs`. |
 
 ## 2. La nouvelle version des CGU : une modification substantielle
 La sortie de franchise modifie l'article 6 : c'est une **modification substantielle des CGU**, **à notifier au moins trente (30) jours avant son entrée en vigueur**, selon l'article 11 des CGU (`cgu.html:155-156`). Il faut donc :
