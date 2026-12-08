@@ -41,6 +41,7 @@ const DATE_PLANCHER = '2026-11-11';
 const SW_DESCRIPTION = "Logiciel de gestion de patrimoine pour CGP, CIF, courtiers et agents d'assurance : bilan, succession, prévoyance, documents réglementaires.";
 const ACCUEIL_TITRE = 'Ploutos — Logiciel patrimonial pour CGP, CIF et courtiers';
 const ACCUEIL_DESCRIPTION = "Logiciel de gestion de patrimoine pour CGP, CIF, courtiers et agents d'assurance : bilan, succession, prévoyance, documents. Essai gratuit 30 jours.";
+const INSCRIPTION_DESCRIPTION = "Créez votre compte Ploutos. Essai gratuit 30 jours, sans carte bancaire ni engagement. Le logiciel patrimonial des CGP indépendants.";
 const CIBLES = "Ploutos s'adresse aux conseillers en gestion de patrimoine (CGP), aux conseillers en investissements financiers (CIF), aux courtiers et agents d'assurance, aux sociétés d'assurance et aux agents immobiliers.";
 const MARQUEURS_FRANCHISE = { // la formulation differe volontairement d'un fichier a l'autre
   'index.html': 'TVA non applicable, art. 293 B du CGI',
@@ -146,7 +147,7 @@ const DIFFERENCES = {
       '      <p class="about-cibles">' + CIBLES + '</p>\n      <p style="color:var(--muted);font-size:0.88rem;line-height:1.75;margin-bottom:1rem;">Né du constat'],
     ['C2 introduction de la section Fonctionnalites : « au bilan patrimonial et »',
       "De la collecte à l'édition des documents réglementaires, en passant par tous les calculs fiscaux sur les barèmes 2026.",
-      "De la collecte au bilan patrimonial et à l'édition des documents réglementaires, en passant par tous les calculs fiscaux sur les barèmes 2026. La prévoyance est projetée caisse par caisse : arrêt de travail, invalidité et décès, avec ce que verse le régime obligatoire, ce que versent les contrats, et ce qui manque."],
+      "De la collecte au bilan patrimonial et à l'édition des documents réglementaires, en passant par les calculs fiscaux sur les barèmes 2026. La prévoyance est projetée caisse par caisse : arrêt de travail, invalidité et décès, avec ce que verse le régime obligatoire, ce que versent les contrats, et ce qui manque."],
     ["S3 accroche : « documents PDF » au lieu de « rapports PDF »",
       "génère vos rapports PDF aux couleurs de votre cabinet",
       "génère vos documents PDF aux couleurs de votre cabinet"],
@@ -155,7 +156,7 @@ const DIFFERENCES = {
       "<div class=\"stat-number\">4</div><div class=\"stat-label\">Phases : collecte, bilan, hypothèses, souscription</div>"],
     ["S3 carte Calculs : aide sur chaque champ difficile, calculs rapides",
       "résultats instantanés dès la saisie, avec une aide contextuelle sur chaque champ.</div>",
-      "résultats instantanés dès la saisie, avec une aide sur chaque champ difficile. Calculs rapides : onze calculateurs sur une page, lisibles en rendez-vous, qui reprennent le dossier ouvert.</div>"],
+      "résultats dès la saisie, avec une aide sur chaque champ difficile. Calculs rapides : onze calculateurs sur une page, lisibles en rendez-vous, qui reprennent le dossier ouvert.</div>"],
     ["S3 carte Documents : document de conseil, panier, un seul PDF",
       "Rapport patrimonial 7 pages et lettre de mission réglementaire aux couleurs de votre cabinet, en un clic.",
       "Le document de conseil et la lettre de mission réglementaire, aux couleurs de votre cabinet. Un panier multi-documents, un seul PDF final."],
@@ -189,6 +190,48 @@ const DIFFERENCES = {
     ["S4 liste du plan mensuel : lettre de mission sans « ACPR »",
       "<li>Lettre de mission réglementaire ACPR</li>",
       "<li>Lettre de mission réglementaire</li>"],
+    ["S4 carte Windows : « installation guidee », sans « native » (S8)",
+      "<div class=\"dl-detail\">Application bureau native<br>Installation en 1 clic</div>",
+      "<div class=\"dl-detail\">Application de bureau<br>Installation guidée</div>"],
+    ["S4 accroche : une seule formule de duree",
+      "en quelques minutes, pas en quelques heures.",
+      "en quelques minutes."],
+    ["S4 chiffre cle : « 2026 » au lieu de « 100 % »",
+      "<div class=\"stat-number\">100%</div><div class=\"stat-label\">Barèmes fiscaux 2026</div>",
+      "<div class=\"stat-number\">2026</div><div class=\"stat-label\">Barèmes fiscaux</div>"],
+    ["S4 carte Calculs : retrait de « toujours a jour »",
+      "imposition des revenus 2025 — toujours à jour.",
+      "imposition des revenus 2025."],
+    ["S4 carte Donnees : retrait de « pleinement »",
+      "restent pleinement utilisables 72 h hors-ligne",
+      "restent utilisables 72 h hors-ligne"],
+    ["S4 plan annuel : retrait de trois promesses (acces prioritaire, support dedie, roadmap)",
+      "        <li>Accès prioritaire aux nouvelles fonctions</li>\n        <li>Support email dédié</li>\n        <li>Influence sur la roadmap</li>\n",
+      ""],
+    ["S4 A propos : retrait de l'affirmation sur l'absence d'outils",
+      "Face à l'absence d'outils adaptés, accessibles et personnalisables, Ploutos",
+      "Ploutos"],
+    ["S4 A propos : retrait du jugement sur les outils existants",
+      "Né du constat que les outils existants étaient trop chers, trop complexes ou trop génériques, Ploutos fait ce qu'un cabinet indépendant attend vraiment : des calculs justes, des documents professionnels, et une adaptation complète à l'identité de votre cabinet.",
+      "Au programme : des calculs sur les barèmes 2026, des documents professionnels, et un logiciel qui prend l'identité de votre cabinet."],
+    ["S4 Pourquoi Ploutos : retrait de la comparaison et du jargon",
+      " — Pas une solution enterprise scalée vers le bas, un outil pensé dès le départ pour un cabinet solo.",
+      " — Un outil pensé dès le départ pour un cabinet indépendant."],
+    ["S4 Pourquoi Ploutos : calculs relus, sans « fiables en temps reel »",
+      "<strong>Calculs fiables en temps réel</strong> — Tous les barèmes fiscaux — barème 2026 — sont intégrés et vérifiés.",
+      "<strong>Calculs relus texte par texte</strong> — Impôt, succession, IFI et prévoyance caisse par caisse, sur les barèmes 2026."],
+    ["S4 appel final : titre sans « des heures »",
+      "<h2>Prêt à gagner des <em>heures</em><br>sur chaque rendez-vous ?</h2>",
+      "<h2>Prêt à préparer vos rendez-vous<br>en <em>quelques minutes</em> ?</h2>"],
+    ["S4 appel final : retrait de « premiers CGP » et « moins de 5 minutes »",
+      "Rejoignez les premiers CGP qui utilisent Ploutos. Essai gratuit 30 jours, sans carte bancaire. Configuration en moins de 5 minutes.",
+      "Essai gratuit 30 jours, sans carte bancaire."],
+    ["S4 FAQ donnees : retrait de « pleinement »",
+      "restent pleinement utilisables pendant 72 h hors-ligne",
+      "restent utilisables pendant 72 h hors-ligne"],
+    ["S4 FAQ baremes : faits au lieu de « tous » et « rien a faire »",
+      "Oui. Le barème 2026 — imposition des revenus 2025 — et tous les barèmes (IR, IFI, Succession, PFU) sont intégrés et vérifiés. Les mises à jour sont déployées automatiquement — vous n'avez rien à faire.",
+      "Le barème 2026 de l'impôt sur le revenu (revenus 2025) est intégré, comme l'IFI, la succession et le PFU. Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul. Quand une nouvelle version du logiciel est prête, un message le dit."],
     ['Film : section du lecteur avant Fonctionnalites', '<!-- FEATURES -->', FILM_SECTION + '<!-- FEATURES -->'],
     ['Film : script de lecture avant la mesure d\'audience', '<!-- Cloudflare Web Analytics -->', FILM_SCRIPT + '<!-- Cloudflare Web Analytics -->'],
   ],
@@ -373,6 +416,8 @@ for (const f of PAGES_INDEXABLES) {
   ok(meta(html, 'og:url')[0] === urlAttendue(f), `${f} : og:url = canonique`);
 }
 for (const f of PAGES_NOINDEX) ok(/noindex/i.test(meta(lire(f), 'robots').join(' ')), `${f} : noindex`);
+// S4 : la description de l'inscription n'annonce plus de duree ; texte exact sur les trois balises
+for (const cle of ['description', 'og:description', 'twitter:description']) { const v = meta(lire('inscription.html'), cle); ok(v.length === 1 && norm(v[0]) === INSCRIPTION_DESCRIPTION, `inscription.html : ${cle} = le texte arrete (aucune duree annoncee)`); }
 
 // ---------------------------------------------------------------- 3. sitemap
 titre('3. sitemap.xml');

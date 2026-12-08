@@ -166,7 +166,7 @@ h1 em { font-style: normal; color: var(--gold); }
 .price-note { font-size: 0.78rem; color: var(--gold-dark); font-weight: 700; margin-bottom: 2rem; min-height: 1.2em; }
 .featured .price-note { color: var(--gold); }
 .price-tax-note { text-align: center; margin-top: 1.5rem; font-size: 0.92rem; color: #4D5D74; }
-.pricing-list { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.pricing-list { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
 .pricing-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.88rem; color: var(--muted); }
 .featured .pricing-list li { color: rgba(255,255,255,0.8); }
 .pricing-list li::before { content: '✓'; color: var(--gold); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
@@ -428,7 +428,7 @@ footer a:hover { color: var(--gold); }
           "name": "Mes données clients sont-elles en sécurité ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ploutos fonctionne en local-first : vos dossiers vivent sur votre appareil et restent pleinement utilisables pendant 72 h hors-ligne. La synchronisation entre vos appareils passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande)."
+            "text": "Ploutos fonctionne en local-first : vos dossiers vivent sur votre appareil et restent utilisables pendant 72 h hors-ligne. La synchronisation entre vos appareils passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande)."
           }
         },
         {
@@ -444,7 +444,7 @@ footer a:hover { color: var(--gold); }
           "name": "Les barèmes fiscaux sont-ils à jour ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. Le barème 2026 — imposition des revenus 2025 — et tous les barèmes (IR, IFI, Succession, PFU) sont intégrés et vérifiés. Les mises à jour sont déployées automatiquement — vous n'avez rien à faire."
+            "text": "Le barème 2026 de l'impôt sur le revenu (revenus 2025) est intégré, comme l'IFI, la succession et le PFU. Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul. Quand une nouvelle version du logiciel est prête, un message le dit."
           }
         },
         {
@@ -505,7 +505,7 @@ footer a:hover { color: var(--gold); }
   <div class="hero-left">
     <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Logiciel CGP indépendants</div>
     <h1>La gestion patrimoniale<br><em>enfin</em> à votre image</h1>
-    <p class="hero-sub">Ploutos automatise vos calculs fiscaux sur les barèmes 2026, génère vos documents PDF aux couleurs de votre cabinet et centralise tous vos dossiers clients — en quelques minutes, pas en quelques heures.</p>
+    <p class="hero-sub">Ploutos automatise vos calculs fiscaux sur les barèmes 2026, génère vos documents PDF aux couleurs de votre cabinet et centralise tous vos dossiers clients — en quelques minutes.</p>
     <div class="hero-actions">
       <a href="/inscription.html" class="btn-hero">Commencer l'essai gratuit →</a>
       <a href="#fonctionnalites" class="btn-hero-ghost">Voir les fonctionnalités</a>
@@ -522,7 +522,7 @@ footer a:hover { color: var(--gold); }
 <div class="stats reveal">
   <div class="stats-grid">
     <div class="stat-item"><div class="stat-number">4</div><div class="stat-label">Phases : collecte, bilan, hypothèses, souscription</div></div>
-    <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Barèmes fiscaux 2026</div></div>
+    <div class="stat-item"><div class="stat-number">2026</div><div class="stat-label">Barèmes fiscaux</div></div>
     <div class="stat-item"><div class="stat-number">∞</div><div class="stat-label">Dossiers illimités</div></div>
     <div class="stat-item"><div class="stat-number">30j</div><div class="stat-label">Essai gratuit — sans CB</div></div>
   </div>
@@ -548,12 +548,12 @@ footer a:hover { color: var(--gold); }
 <section class="section features-bg" id="fonctionnalites">
   <div class="section-label text-center reveal">Ce que Ploutos fait pour vous</div>
   <h2 class="section-title text-center reveal reveal-delay-1">Tout le cycle du conseil patrimonial</h2>
-  <p class="section-sub text-center reveal reveal-delay-2">De la collecte au bilan patrimonial et à l'édition des documents réglementaires, en passant par tous les calculs fiscaux sur les barèmes 2026. La prévoyance est projetée caisse par caisse : arrêt de travail, invalidité et décès, avec ce que verse le régime obligatoire, ce que versent les contrats, et ce qui manque.</p>
+  <p class="section-sub text-center reveal reveal-delay-2">De la collecte au bilan patrimonial et à l'édition des documents réglementaires, en passant par les calculs fiscaux sur les barèmes 2026. La prévoyance est projetée caisse par caisse : arrêt de travail, invalidité et décès, avec ce que verse le régime obligatoire, ce que versent les contrats, et ce qui manque.</p>
   <div class="features-grid">
     <div class="feature-card reveal">
       <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg></div>
       <div class="feature-title">Calculs fiscaux automatisés</div>
-      <div class="feature-desc">Barème 2026 — imposition des revenus 2025 — toujours à jour. IR, IFI, Succession, PFU — résultats instantanés dès la saisie, avec une aide sur chaque champ difficile. Calculs rapides : onze calculateurs sur une page, lisibles en rendez-vous, qui reprennent le dossier ouvert.</div>
+      <div class="feature-desc">Barème 2026 — imposition des revenus 2025. IR, IFI, Succession, PFU — résultats dès la saisie, avec une aide sur chaque champ difficile. Calculs rapides : onze calculateurs sur une page, lisibles en rendez-vous, qui reprennent le dossier ouvert.</div>
       <div class="feature-pills"><span class="pill">IR 2026</span><span class="pill">IFI</span><span class="pill">Succession</span><span class="pill">PFU</span></div>
     </div>
     <div class="feature-card reveal reveal-delay-1">
@@ -583,7 +583,7 @@ footer a:hover { color: var(--gold); }
     <div class="feature-card reveal reveal-delay-2">
       <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></div>
       <div class="feature-title">Données chez vous — RGPD</div>
-      <div class="feature-desc">Local-first : vos dossiers vivent sur votre appareil et restent pleinement utilisables 72 h hors-ligne. La synchronisation passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande).</div>
+      <div class="feature-desc">Local-first : vos dossiers vivent sur votre appareil et restent utilisables 72 h hors-ligne. La synchronisation passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande).</div>
       <div class="feature-pills"><span class="pill">Local-first</span><span class="pill">Chiffré</span><span class="pill">RGPD</span></div>
     </div>
   </div>
@@ -604,7 +604,7 @@ footer a:hover { color: var(--gold); }
     <a href="https://github.com/Ecopatrimoine/ploutos-releases/releases/latest" id="btn-windows" class="dl-card reveal reveal-delay-1">
       <div class="dl-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#101B3B;display:block"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg></div>
       <div class="dl-platform">Windows</div>
-      <div class="dl-detail">Application bureau native<br>Installation en 1 clic</div>
+      <div class="dl-detail">Application de bureau<br>Installation guidée</div>
       <span class="dl-badge available">✓ Disponible</span>
     </a>
     <a href="/inscription.html" class="dl-card reveal reveal-delay-2">
@@ -664,9 +664,6 @@ footer a:hover { color: var(--gold); }
         <li>Toutes les fonctionnalités Solo</li>
         <li>2 mois offerts par rapport au mensuel</li>
         <li>Tarif bloqué à vie tant que vous restez abonné</li>
-        <li>Accès prioritaire aux nouvelles fonctions</li>
-        <li>Support email dédié</li>
-        <li>Influence sur la roadmap</li>
       </ul>
       <a href="https://buy.stripe.com/28E7sMdgT5eg29A8sf9fW00" class="btn-pricing white">S'abonner — 500 € HT/an →</a>
     </div>
@@ -683,7 +680,7 @@ footer a:hover { color: var(--gold); }
   <div class="faq-grid reveal reveal-delay-2">
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)"><span>Mes données clients sont-elles en sécurité ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>Ploutos fonctionne en local-first : vos dossiers vivent sur votre appareil et restent pleinement utilisables pendant 72 h hors-ligne. La synchronisation entre vos appareils passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande).</p></div>
+      <div class="faq-a"><p>Ploutos fonctionne en local-first : vos dossiers vivent sur votre appareil et restent utilisables pendant 72 h hors-ligne. La synchronisation entre vos appareils passe par un cloud chiffré en transit et au repos, hébergé en Union européenne (Irlande).</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)"><span>L'essai gratuit nécessite-t-il une carte bancaire ?</span><span class="faq-icon">+</span></button>
@@ -691,7 +688,7 @@ footer a:hover { color: var(--gold); }
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)"><span>Les barèmes fiscaux sont-ils à jour ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>Oui. Le barème 2026 — imposition des revenus 2025 — et tous les barèmes (IR, IFI, Succession, PFU) sont intégrés et vérifiés. Les mises à jour sont déployées automatiquement — vous n'avez rien à faire.</p></div>
+      <div class="faq-a"><p>Le barème 2026 de l'impôt sur le revenu (revenus 2025) est intégré, comme l'IFI, la succession et le PFU. Chaque nuit, Ploutos relit les articles de loi qu'il suit et signale ceux qui ont changé ; il ne modifie rien tout seul. Quand une nouvelle version du logiciel est prête, un message le dit.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)"><span>Quels textes les documents réglementaires citent-ils ?</span><span class="faq-icon">+</span></button>
@@ -714,9 +711,9 @@ footer a:hover { color: var(--gold); }
     <div class="about-text reveal">
       <div class="section-label">À propos</div>
       <h2 class="section-title">Un CGP a créé<br>l'outil qu'il <em>voulait</em></h2>
-      <p class="section-sub">Face à l'absence d'outils adaptés, accessibles et personnalisables, Ploutos est né du terrain — conçu par un CGP en exercice, pour les CGP indépendants.</p>
+      <p class="section-sub">Ploutos est né du terrain — conçu par un CGP en exercice, pour les CGP indépendants.</p>
       <p class="about-cibles">Ploutos s'adresse aux conseillers en gestion de patrimoine (CGP), aux conseillers en investissements financiers (CIF), aux courtiers et agents d'assurance, aux sociétés d'assurance et aux agents immobiliers.</p>
-      <p style="color:var(--muted);font-size:0.88rem;line-height:1.75;margin-bottom:1rem;">Né du constat que les outils existants étaient trop chers, trop complexes ou trop génériques, Ploutos fait ce qu'un cabinet indépendant attend vraiment : des calculs justes, des documents professionnels, et une adaptation complète à l'identité de votre cabinet.</p>
+      <p style="color:var(--muted);font-size:0.88rem;line-height:1.75;margin-bottom:1rem;">Au programme : des calculs sur les barèmes 2026, des documents professionnels, et un logiciel qui prend l'identité de votre cabinet.</p>
       <div class="about-signature">
         <div class="about-avatar"><img src="logo.ploutos.clair.svg" alt=""></div>
         <div>
@@ -729,8 +726,8 @@ footer a:hover { color: var(--gold); }
     <div class="about-card reveal reveal-delay-2">
       <div class="about-card-title">Pourquoi Ploutos ?</div>
       <div class="about-points">
-        <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></span><div class="about-point-text"><strong>Taillé pour les indépendants</strong> — Pas une solution enterprise scalée vers le bas, un outil pensé dès le départ pour un cabinet solo.</div></div>
-        <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg></span><div class="about-point-text"><strong>Calculs fiables en temps réel</strong> — Tous les barèmes fiscaux — barème 2026 — sont intégrés et vérifiés.</div></div>
+        <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></span><div class="about-point-text"><strong>Taillé pour les indépendants</strong> — Un outil pensé dès le départ pour un cabinet indépendant.</div></div>
+        <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg></span><div class="about-point-text"><strong>Calculs relus texte par texte</strong> — Impôt, succession, IFI et prévoyance caisse par caisse, sur les barèmes 2026.</div></div>
         <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M10.5 3 8 9l4 13 4-13-2.5-6" /> <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" /> <path d="M2 9h20" /></svg></span><div class="about-point-text"><strong>Votre image, pas la nôtre</strong> — Couleurs, logo, signature : chaque PDF reflète votre cabinet.</div></div>
         <div class="about-point"><span class="about-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span><div class="about-point-text"><strong>Local-first + cloud européen</strong> — vos dossiers vivent sur votre appareil (72 h hors-ligne) et se synchronisent chiffrés sur un cloud hébergé en UE.</div></div>
       </div>
@@ -763,8 +760,8 @@ footer a:hover { color: var(--gold); }
   <div class="cta-geom cta-geom-1"></div>
   <div class="cta-geom cta-geom-2"></div>
   <div class="cta-final-content reveal">
-    <h2>Prêt à gagner des <em>heures</em><br>sur chaque rendez-vous ?</h2>
-    <p>Rejoignez les premiers CGP qui utilisent Ploutos. Essai gratuit 30 jours, sans carte bancaire. Configuration en moins de 5 minutes.</p>
+    <h2>Prêt à préparer vos rendez-vous<br>en <em>quelques minutes</em> ?</h2>
+    <p>Essai gratuit 30 jours, sans carte bancaire.</p>
     <div class="cta-final-actions">
       <a href="/inscription.html" class="btn-cta-white">Démarrer l'essai gratuit →</a>
       <a href="https://cal.com/david-perry-ecopatrimoine-conseil-ftutid/demo-ploutos" target="_blank" rel="noopener" class="btn-cta-gold">Réserver une démo</a>
