@@ -21,6 +21,11 @@
 //     ligne] ») : AVERTISSEMENT en mode normal ; ECHEC avec --release (a lancer a la mise en ligne, une fois la date posee).
 //     Date posee = ligne « Version en vigueur au 12 novembre 2026 · EcoPatrimoine Conseil » (sans l'attribut) et dateModified
 //     2026-11-12 ; les controles 1 et 6 l'admettent (voir DATE_PLANCHER), --release est alors entierement vert.
+// 11 et 12 : phrases retirees et parcours de paiement (lot S5).
+// 13. lot S2 : sur chaque page indexable, un titre d'au plus 60 caracteres, une description d'au plus 160, tous differents,
+//     un seul h1, une canonique vers elle-meme
+// 14. lot S2 : les pages de fonction et de service deja ecrites : donnees structurees, FAQPage identique au texte visible,
+//     balises de partage, mots proscrits, phrases imposees, prix
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,6 +33,10 @@ import { dirname, join } from 'node:path';
 import { RACINE, PAGES_INDEXABLES, genererSitemap } from './sitemap.mjs';
 
 const ORIGINE = 'https://ploutos-cgp.fr';
+// Lot S2 (08/12/2026) : les dix pages de fonction et de service. Les controles qui les visent portent sur les pages ecrites.
+const PAGES_S2 = ['logiciel-cgp.html', 'bilan-patrimonial.html', 'succession-assurance-vie.html', 'prevoyance.html', 'scenarios.html',
+  'documents-reglementaires.html', 'calculs-rapides.html', 'tarifs.html', 'nouveautes.html', 'a-propos.html'];
+const ECRITES = PAGES_S2.filter((f) => existsSync(RACINE + f));
 const BASE = '1bf967e'; // tete de S1, avant le lot S1-bis : reference du « texte visible » (differences declarees : DIFFERENCES)
 // S5 (08/12/2026) : l'accueil est reconstruit d'apres la maquette 41g. Sa base de « texte visible » (controle 6) n'est plus
 // 1bf967e + 41 differences (S1-bis a S4, lisibles dans l'historique de ce script au commit fb60c83) : c'est le corps livre par
@@ -57,6 +66,7 @@ const MARQUEURS_FRANCHISE = { // la formulation differe volontairement d'un fich
   'llms.txt': 'TVA non applicable, art. 293 B du CGI',
   'cgu.html': "la TVA n'est pas applicable (article 293 B du Code général des impôts)"
 };
+for (const f of ['logiciel-cgp.html', 'tarifs.html']) if (existsSync(RACINE + f)) MARQUEURS_FRANCHISE[f] = 'TVA non applicable, art. 293 B du CGI';
 const FICHE_SORTIE = 'docs/SORTIE_FRANCHISE_TVA.md';
 // Differences admises du corps de chaque page par rapport a BASE : [nom, fragment de depart, fragment d'arrivee].
 // Declarees une a une ; le fragment de depart doit exister EXACTEMENT UNE FOIS dans BASE. Toute autre difference echoue.
@@ -183,7 +193,7 @@ const dimensionsPng = (f) => { const b = readFileSync(RACINE + f); return b.slic
 // ---------------------------------------------------------------- 1. donnees structurees
 titre('1. donnees structurees');
 const graphe = {};
-for (const f of [...PAGES_INDEXABLES, ...PAGES_NOINDEX]) {
+for (const f of [...new Set([...PAGES_INDEXABLES, ...ECRITES, ...PAGES_NOINDEX])]) {
   const blocs = blocsLd(lire(f));
   let valide = true; const parses = [];
   for (const b of blocs) { try { parses.push(JSON.parse(b)); } catch (e) { valide = false; console.log('      ' + f + ' : ' + e.message); } }
@@ -429,10 +439,11 @@ titre('9. mention de franchise en base de TVA : presente partout ou nulle part')
   ok(!avec.length || !sans.length, `mention de franchise : ${etat} (presente : ${avec.join(', ') || 'aucun fichier'} ; absente : ${sans.join(', ') || 'aucun fichier'})`);
   // aucune variante : toute mention de franchise ailleurs que dans un des trois marqueurs exacts echoue
   const approx = /293\s*B|franchise en base/i;
-  const variantes = [...PAGES_INDEXABLES, ...PAGES_NOINDEX, 'llms.txt'].filter((f) => approx.test(texteDe(f)) && !present[f]);
+  const variantes = [...new Set([...PAGES_INDEXABLES, ...ECRITES, ...PAGES_NOINDEX, 'llms.txt'])].filter((f) => approx.test(texteDe(f)) && !present[f]);
   ok(!variantes.length, `mention de franchise : aucune formulation alteree ni ajoutee ailleurs (${variantes.join(', ') || 'rien trouve'})`);
   const fiche = existsSync(RACINE + FICHE_SORTIE) ? lire(FICHE_SORTIE) : '';
   ok(fiche !== '' && fichiers.every((f) => fiche.includes(MARQUEURS_FRANCHISE[f])), `${FICHE_SORTIE} : existe et cite les ${fichiers.length} mentions de franchise, telles qu'ecrites aujourd'hui`);
+  for (const f of ECRITES.filter((x) => visible(lire(x)).includes('€ HT'))) ok(f in MARQUEURS_FRANCHISE && present[f] && fiche.includes(f), `${f} : affiche un prix, porte la mention de franchise, citee dans ${FICHE_SORTIE}`);
   if (!sans.length) {
     const cgu9 = visible(lire('cgu.html')), accueil9 = visible(lire('index.html')), llms9 = lire('llms.txt');
     ok(cgu9.includes('exprimés hors taxes') && !/toutes taxes comprises/i.test(cgu9), 'franchise : CGU article 6 « exprimés hors taxes », aucune « toutes taxes comprises »');
@@ -469,6 +480,7 @@ titre("12. paiement et inscription : rien n a change depuis fb60c83 (fin du lot 
   ok(depart("inscription.js", REF) === lire("inscription.js"), "inscription.js : identique a " + REF + ", octet pour octet");
   const form = (h) => (h.match(/<form id="form-register"[\s\S]*?<\/form>/) || [""])[0];
   ok(form(lire("inscription.html")) !== "" && form(depart("inscription.html", REF)) === form(lire("inscription.html")), "formulaire d inscription : identique a " + REF + ", octet pour octet");
+  if (ECRITES.includes("tarifs.html")) ok(JSON.stringify(stripe(lire("tarifs.html"))) === JSON.stringify(avant), "tarifs.html : les deux memes liens de paiement que l accueil, aucun autre");
 }
 
 // ---------------------------------------------------------------- 11. decisions S7 a S15 (lot S5)
@@ -488,7 +500,7 @@ titre('11. decisions S7 a S15 : phrases retirees, formules gardees mot pour mot'
   ];
   const separe = (h) => norm(decoder(h.slice(h.search(/<body/i)).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')));
   const AUTORISE_100 = 'Les couleurs sont 100 % personnalisables';
-  for (const f of ['index.html', 'telechargement.html', 'llms.txt']) {
+  for (const f of ['index.html', 'telechargement.html', 'llms.txt', ...ECRITES]) {
     // chaque balise, meme en ligne, separe les mots : « <b>iPad et iPhone</b><span>Installable » ne doit pas coller en « iPhoneInstallable »
     const v = f.endsWith('.html') ? separe(lire(f)) : lire(f);
     const trouves = PHRASES_RETIREES.filter((re) => re.test(v)).map(String);
@@ -509,6 +521,73 @@ titre('11. decisions S7 a S15 : phrases retirees, formules gardees mot pour mot'
   // S15 A : l'accuse de reception du formulaire de contact garde « sera lu personnellement » (fonction Netlify inchangee)
   ok(lire('netlify/functions/submission-created.mjs').includes('sera lu personnellement') && /<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="\/merci-contact"/.test(lire('index.html')) && lire('index.html').includes('<input type="hidden" name="form-name" value="contact" />') && /name="bot-field"/.test(lire('index.html')),
     'S15 A et formulaire de contact : « sera lu personnellement », form-name, champ piege, action /merci-contact, data-netlify');
+}
+
+// ---------------------------------------------------------------- 13. titre, description, h1, canonique (lot S2)
+titre('13. titre, description, h1 et canonique de chaque page indexable');
+{
+  const pages = [...new Set([...PAGES_INDEXABLES, ...ECRITES])];
+  const titres = [], descriptions = [];
+  for (const f of pages) {
+    const html = lire(f);
+    const t = [...tete(html).matchAll(/<title>([\s\S]*?)<\/title>/g)].map((m) => txt(m[1]));
+    const d = meta(html, 'description').map(norm);
+    const h1 = (html.match(/<h1\b/g) || []).length;
+    const c = liens(html).filter((l) => attr(l, 'rel') === 'canonical').map((l) => attr(l, 'href'));
+    const lt = [...(t[0] || '')].length, ld = [...(d[0] || '')].length;
+    ok(t.length === 1 && lt <= 60 && d.length === 1 && ld <= 160 && h1 === 1 && c.length === 1 && c[0] === urlAttendue(f),
+      `${f} : titre ${lt}/60, description ${ld}/160, ${h1} h1, canonique vers elle-meme`);
+    titres.push(t[0]); descriptions.push(d[0]);
+  }
+  ok(new Set(titres).size === titres.length && new Set(descriptions).size === descriptions.length, `titres et descriptions tous differents (${pages.length} pages)`);
+}
+
+// ---------------------------------------------------------------- 14. les pages de fonction et de service (lot S2)
+titre('14. pages de fonction et de service');
+{
+  if (!ECRITES.length) console.log('  (aucune page du lot ecrite)');
+  const PROSCRITS = [/dans un monde o[uù]/i, /plus que jamais/i, /r[eé]volutionn/i, /\bboost/i, /solution innovante/i,
+    /\bgaranti[a-zé]*\b[^.]{0,60}conformit/i, /\bassure[nz]?\b[^.]{0,40}conformit/i, /chaque r[eé]sultat cite/i,
+    /\b(CNCGP|ANACOFI|CNCEF|CNCIF)\b/, /chambre (syndicale|nationale)|association professionnelle/i,
+    /\d[\d\s.,]*\s*(utilisateurs|cabinets|clients|conventions)\b/i];
+  const DAVID = ["Ploutos n'agrège pas les comptes de vos clients.", "Ploutos n'est pas un CRM.",
+    "La signature électronique n'est pas intégrée aujourd'hui ; elle est prévue."];
+  const AUTOUR_CRM = "à côté d'un CRM si votre cabinet en a un";
+  const RESERVE = "Ploutos vous aide à produire ces documents ; il ne certifie pas leur conformité, qui reste de votre responsabilité de conseiller.";
+  for (const f of ECRITES) {
+    const html = lire(f), vis = visible(html), url = urlAttendue(f), g = graphe[f]?.[0]?.['@graph'] || [];
+    const h1 = txt((html.match(/<h1>([\s\S]*?)<\/h1>/) || [, ''])[1]), desc = norm(meta(html, 'description')[0] || '');
+    const titreP = txt((html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1]);
+    const typePage = f === 'a-propos.html' ? 'AboutPage' : 'WebPage';
+    const wp = g.find((n) => n['@type'] === typePage), bc = g.find((n) => n['@type'] === 'BreadcrumbList'), faq = g.find((n) => n['@type'] === 'FAQPage');
+    const trouves = g.map((n) => n['@type']);
+    ok(graphe[f]?.length === 1 && JSON.stringify(trouves) === JSON.stringify([typePage, 'BreadcrumbList', ...(faq ? ['FAQPage'] : [])]), `${f} : un @graph ${trouves.join(' + ')}`);
+    ok(wp && wp.name === h1 && wp.description === desc && wp.url === url && wp.isPartOf?.['@id'] === ORIGINE + '/#website' && /^\d{4}-\d{2}-\d{2}$/.test(wp.dateModified) && wp.dateModified >= '2026-12-08',
+      `${f} : ${typePage} : nom = h1, description, url, isPartOf, dateModified`);
+    const it = bc?.itemListElement || [];
+    ok(wp?.breadcrumb?.['@id'] === bc?.['@id'] && it.length === 2 && it[0].name === 'Accueil' && it[0].item === ORIGINE + '/' && it[1].item === url && Boolean(it[1].name), `${f} : fil d'Ariane Accueil › page`);
+    const principal = (html.match(/<main\b[\s\S]*<\/main>/) || [''])[0];
+    const visibles = [...principal.matchAll(/<details\b[^>]*><summary>([\s\S]*?)<\/summary><div class="faq-a">([\s\S]*?)<\/div><\/details>/g)].map((m) => ({ q: txt(m[1]), a: txt(m[2]) }));
+    const dedans = (faq?.mainEntity || []).map((e) => ({ q: norm(e.name), a: txt(e.acceptedAnswer.text) }));
+    ok((principal.match(/<details\b/g) || []).length === visibles.length && JSON.stringify(visibles) === JSON.stringify(dedans), `${f} : FAQPage identique aux ${visibles.length} question(s) visibles`);
+    const attendues = { 'og:type': 'website', 'og:url': url, 'og:title': titreP, 'og:description': desc, 'og:image': ORIGINE + '/og-image.png', 'og:image:width': '1200', 'og:image:height': '630',
+      'og:locale': 'fr_FR', 'og:site_name': 'Ploutos', 'twitter:card': 'summary_large_image', 'twitter:title': titreP, 'twitter:description': desc, 'twitter:image': ORIGINE + '/og-image.png' };
+    const manques = Object.entries(attendues).filter(([k, v]) => meta(html, k).length !== 1 || norm(meta(html, k)[0]) !== v).map(([k]) => k);
+    ok(!manques.length, `${f} : balises de partage completes (${manques.join(', ') || Object.keys(attendues).length + ' sur ' + Object.keys(attendues).length})`);
+    const k = cles(graphe[f]?.[0]);
+    ok(!INTERDITS.some((x) => k.has(x)), `${f} : aucune note, aucun avis, aucun compteur`);
+    // recherche sans troncature : le fichier entier (balises comprises) et le texte sans balises
+    const entier = norm(html), nu = norm(html.replace(/<[^>]+>/g, ' '));
+    const proscrits = PROSCRITS.filter((re) => re.test(entier) || re.test(nu)).map(String);
+    ok(!proscrits.length, `${f} : aucun mot proscrit, aucun nombre d'utilisateurs, de cabinets, de clients ou de conventions (${proscrits.join(' ') || 'rien trouve'})`);
+    const reste = [...DAVID, AUTOUR_CRM].reduce((a, p) => a.split(p).join(' '), vis);
+    ok(!/signature [eé]lectronique|agr[eè]g|\bCRM\b/i.test(reste), `${f} : signature electronique, agregation et CRM dits avec les phrases fournies, jamais autrement`);
+    if (f === 'logiciel-cgp.html') ok(DAVID.every((p) => vis.includes(p)), `${f} : les trois phrases fournies, mot pour mot`);
+    if (f === 'documents-reglementaires.html') ok(vis.includes(RESERVE) && vis.includes(DAVID[2]), `${f} : reserve de l'accueil et phrase sur la signature, mot pour mot`);
+    if (f === 'calculs-rapides.html') ok(![titreP, desc, h1].some((s) => /\d|\b(neuf|dix|onze|douze|treize)\b/i.test(s)), `${f} : aucun nombre dans le titre, la description ni le h1`);
+    if (f === 'a-propos.html') ok(wp?.about?.['@id'] === ORIGINE + '/#organization', `${f} : renvoie a l'Organization de l'accueil`);
+    if (f === 'tarifs.html') ok(wp?.about?.['@id'] === ORIGINE + '/#software' && !['offers', 'price', 'priceCurrency'].some((x) => k.has(x)), `${f} : renvoie a la SoftwareApplication de l'accueil, sans redeclarer ses offres`);
+  }
 }
 
 console.log(echecs
