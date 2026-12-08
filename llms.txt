@@ -1,5 +1,7 @@
 # Ploutos
 
+Mis à jour le 8 décembre 2026 — version 3.0
+
 > Ploutos est un logiciel de gestion de patrimoine pour les conseillers en gestion de patrimoine (CGP), les conseillers en investissements financiers (CIF), les courtiers et agents d'assurance, les sociétés d'assurance et les agents immobiliers. Il couvre le parcours complet du conseil : collecte des informations du client, bilan patrimonial, scénarios, documents réglementaires. Il est édité par EcoPatrimoine Conseil (Perpignan, France) et conçu par un CGP en exercice.
 
 ## L'essentiel
@@ -10,8 +12,23 @@
 - Données : enregistrées d'abord sur l'appareil du conseiller, synchronisation chiffrée, hébergement en Union européenne (Irlande). Export des dossiers au format JSON.
 - Langue : français. Fiscalité et réglementation : France.
 
+## Ce que Ploutos ne fait pas
+- Ploutos n'agrège pas les comptes de vos clients.
+- Ploutos n'est pas un CRM.
+- La signature électronique n'est pas intégrée aujourd'hui ; elle est prévue.
+
 ## Pages
 - [Accueil](https://ploutos-cgp.fr/) : présentation, fonctions, tarifs, questions fréquentes.
+- [Logiciel CGP](https://ploutos-cgp.fr/logiciel-cgp) : ce que fait Ploutos phase par phase, pour qui, ce qu'il ne fait pas, son prix.
+- [Bilan patrimonial](https://ploutos-cgp.fr/bilan-patrimonial) : la collecte guidée, ce que le bilan chiffre, le document de conseil.
+- [Succession et assurance-vie](https://ploutos-cgp.fr/succession-assurance-vie) : le net reçu par héritier et par bénéficiaire, avant et après un scénario.
+- [Prévoyance](https://ploutos-cgp.fr/prevoyance) : régimes obligatoires, conventions collectives, indépendants, audit d'une prévoyance collective.
+- [Scénarios](https://ploutos-cgp.fr/scenarios) : donation, démembrement, vente, versement, comparés à la situation actuelle.
+- [Documents réglementaires](https://ploutos-cgp.fr/documents-reglementaires) : les documents dans l'ordre, le recueil, les textes cités.
+- [Calculs rapides](https://ploutos-cgp.fr/calculs-rapides) : la liste des calculateurs, utilisables sans ouvrir de dossier.
+- [Tarifs](https://ploutos-cgp.fr/tarifs) : les deux formules, ce qui est compris, la remise à partir de quatre licences.
+- [Nouveautés](https://ploutos-cgp.fr/nouveautes) : les notes de version, la 3.0 en entier.
+- [À propos](https://ploutos-cgp.fr/a-propos) : l'éditeur, le concepteur, comment nous joindre.
 - [Installer Ploutos](https://ploutos-cgp.fr/telechargement) : application Windows, version web, installation sur iPad et sur tablette Android.
 - [Créer un compte d'essai](https://ploutos-cgp.fr/inscription)
 - [Conditions générales d'utilisation](https://ploutos-cgp.fr/cgu)
