@@ -187,7 +187,7 @@ h1 em { font-style: normal; color: var(--gold); }
 .faq-icon { font-size: 1.2rem; transition: transform 0.3s; flex-shrink: 0; color: var(--gold); }
 .faq-item.open .faq-icon { transform: rotate(45deg); }
 .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-.faq-item.open .faq-a { max-height: 250px; }
+.faq-item.open .faq-a { max-height: 600px; }
 .faq-a p { padding: 0 0 1.2rem; color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
 
 /* ── À PROPOS ── */
@@ -377,7 +377,7 @@ footer a:hover { color: var(--gold); }
         "Calculs IR, IFI, Succession — barèmes 2026",
         "Comparateur d'hypothèses",
         "Documents PDF aux couleurs du cabinet",
-        "Lettre de mission réglementaire ACPR",
+        "Lettre de mission réglementaire",
         "Gestion multi-clients illimitée",
         "Synchronisation cloud sécurisée",
         "Mode hors-ligne 72h",
@@ -449,10 +449,10 @@ footer a:hover { color: var(--gold); }
         },
         {
           "@type": "Question",
-          "name": "La lettre de mission est-elle conforme ACPR 2025 ?",
+          "name": "Quels textes les documents réglementaires citent-ils ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La lettre de mission intègre les mentions issues de L521-2, R521-2, l'arrêté du 29 octobre 2024 (RCP 2025) et la recommandation ACPR 2024-R-02 sur le profil investisseur. Elle est mise à jour à chaque évolution réglementaire."
+            "text": "La lettre de mission cite les articles L.521-2, L.521-4 et L.512-7 du Code des assurances, et l'article L.616-1 du Code de la consommation. Le document d'entrée en relation cite l'article L.521-2 et la directive sur la distribution d'assurances (DDA), la fiche de conseil renvoie à la DDA et au Code des assurances, la déclaration d'adéquation à la directive MIF II. Ploutos vous aide à produire ces documents ; il ne certifie pas leur conformité, qui reste de votre responsabilité de conseiller."
           }
         },
         {
@@ -560,7 +560,7 @@ footer a:hover { color: var(--gold); }
       <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></div>
       <div class="feature-title">Documents PDF professionnels</div>
       <div class="feature-desc">Le document de conseil et la lettre de mission réglementaire, aux couleurs de votre cabinet. Un panier multi-documents, un seul PDF final.</div>
-      <div class="feature-pills"><span class="pill">Logo cabinet</span><span class="pill">Signature</span><span class="pill">L521-2</span><span class="pill">ACPR 2025</span></div>
+      <div class="feature-pills"><span class="pill">Logo cabinet</span><span class="pill">Signature</span><span class="pill">L521-2</span><span class="pill">DDA</span></div>
     </div>
     <div class="feature-card reveal reveal-delay-2">
       <div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:#E3AF64;display:block"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg></div>
@@ -643,7 +643,7 @@ footer a:hover { color: var(--gold); }
       <ul class="pricing-list">
         <li>Calculs IR, IFI, Succession — barèmes 2026</li>
         <li>Documents PDF aux couleurs du cabinet</li>
-        <li>Lettre de mission réglementaire ACPR</li>
+        <li>Lettre de mission réglementaire</li>
         <li>Gestion multi-clients illimitée</li>
         <li>Synchronisation cloud sécurisée</li>
         <li>Mode hors-ligne 72h</li>
@@ -694,8 +694,8 @@ footer a:hover { color: var(--gold); }
       <div class="faq-a"><p>Oui. Le barème 2026 — imposition des revenus 2025 — et tous les barèmes (IR, IFI, Succession, PFU) sont intégrés et vérifiés. Les mises à jour sont déployées automatiquement — vous n'avez rien à faire.</p></div>
     </div>
     <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>La lettre de mission est-elle conforme ACPR 2025 ?</span><span class="faq-icon">+</span></button>
-      <div class="faq-a"><p>La lettre de mission intègre les mentions issues de L521-2, R521-2, l'arrêté du 29 octobre 2024 (RCP 2025) et la recommandation ACPR 2024-R-02 sur le profil investisseur. Elle est mise à jour à chaque évolution réglementaire.</p></div>
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Quels textes les documents réglementaires citent-ils ?</span><span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>La lettre de mission cite les articles L.521-2, L.521-4 et L.512-7 du Code des assurances, et l'article L.616-1 du Code de la consommation. Le document d'entrée en relation cite l'article L.521-2 et la directive sur la distribution d'assurances (DDA), la fiche de conseil renvoie à la DDA et au Code des assurances, la déclaration d'adéquation à la directive MIF II. Ploutos vous aide à produire ces documents ; il ne certifie pas leur conformité, qui reste de votre responsabilité de conseiller.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)"><span>Puis-je utiliser Ploutos sur iPad et Windows ?</span><span class="faq-icon">+</span></button>
