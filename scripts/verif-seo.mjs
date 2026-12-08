@@ -83,6 +83,9 @@ function ligneVersionDatee(corps) {
 }
 const DIFFERENCES = {
   'index.html': [ // base S5 (BASES)
+    ["S2 pied commun : les dix pages du lot, en deux groupes",
+      "<footer class=\"pied-site\">\n  <div class=\"wrap\">\n",
+      "<footer class=\"pied-site\">\n  <div class=\"wrap\">\n    <nav class=\"pied-groupes\" aria-label=\"Les pages du site\">\n      <div><p>Le logiciel</p><ul><li><a href=\"/logiciel-cgp\">Logiciel CGP</a></li><li><a href=\"/bilan-patrimonial\">Bilan patrimonial</a></li><li><a href=\"/succession-assurance-vie\">Succession et assurance-vie</a></li><li><a href=\"/prevoyance\">Prévoyance</a></li><li><a href=\"/scenarios\">Scénarios</a></li><li><a href=\"/documents-reglementaires\">Documents réglementaires</a></li><li><a href=\"/calculs-rapides\">Calculs rapides</a></li></ul></div>\n      <div><p>Ploutos</p><ul><li><a href=\"/tarifs\">Tarifs</a></li><li><a href=\"/nouveautes\">Nouveautés</a></li><li><a href=\"/a-propos\">À propos</a></li></ul></div>\n    </nav>\n"],
     ["S7 bloc « L'exemple » : le lien ouvre le PDF d'exemple dans un nouvel onglet, plus de renvoi au film",
       "<a class=\"pv rv\" href=\"#film\" data-film id=\"exemple\">",
       "<a class=\"pv rv\" href=\"/exemple-document-de-conseil.pdf\" target=\"_blank\" rel=\"noopener\" type=\"application/pdf\" id=\"exemple\">"],
@@ -97,9 +100,15 @@ const DIFFERENCES = {
       "<li>Tarif bloqué à vie tant que vous restez abonné</li><li>Un paiement par an, opéré par Stripe</li><li>Reconduit chaque année, résiliable depuis l'espace de facturation avec effet au terme de l'année payée</li>"]
   ],
   'telechargement.html': [ // base S5 (BASES)
+    ["S2 pied commun : les dix pages du lot, en deux groupes",
+      "<footer class=\"pied-site\">\n  <div class=\"wrap\">\n",
+      "<footer class=\"pied-site\">\n  <div class=\"wrap\">\n    <nav class=\"pied-groupes\" aria-label=\"Les pages du site\">\n      <div><p>Le logiciel</p><ul><li><a href=\"/logiciel-cgp\">Logiciel CGP</a></li><li><a href=\"/bilan-patrimonial\">Bilan patrimonial</a></li><li><a href=\"/succession-assurance-vie\">Succession et assurance-vie</a></li><li><a href=\"/prevoyance\">Prévoyance</a></li><li><a href=\"/scenarios\">Scénarios</a></li><li><a href=\"/documents-reglementaires\">Documents réglementaires</a></li><li><a href=\"/calculs-rapides\">Calculs rapides</a></li></ul></div>\n      <div><p>Ploutos</p><ul><li><a href=\"/tarifs\">Tarifs</a></li><li><a href=\"/nouveautes\">Nouveautés</a></li><li><a href=\"/a-propos\">À propos</a></li></ul></div>\n    </nav>\n"],
     ['S5 revue : telephone dit avec les mots de l\'application (GardePetitEcran.tsx)', "Sur tablette, Ploutos s'ouvre en mode paysage, la configuration prévue pour le rendez-vous. Sur téléphone, il ne s'ouvre pas : aucun écran n'y est assez large.", "Ploutos est prévu pour être utilisé sur tablette en mode paysage ou sur un ordinateur. Il n'est pas prévu pour le téléphone."]
   ],
   'inscription.html': [
+    ["S2 pied commun : les dix pages du lot, en deux groupes",
+      "<footer class=\"cx-pied\">\n",
+      "<footer class=\"cx-pied\">\n      <div class=\"pied-groupes\">\n        <div><p>Le logiciel</p><ul><li><a class=\"lien\" href=\"/logiciel-cgp\">Logiciel CGP</a></li><li><a class=\"lien\" href=\"/bilan-patrimonial\">Bilan patrimonial</a></li><li><a class=\"lien\" href=\"/succession-assurance-vie\">Succession et assurance-vie</a></li><li><a class=\"lien\" href=\"/prevoyance\">Prévoyance</a></li><li><a class=\"lien\" href=\"/scenarios\">Scénarios</a></li><li><a class=\"lien\" href=\"/documents-reglementaires\">Documents réglementaires</a></li><li><a class=\"lien\" href=\"/calculs-rapides\">Calculs rapides</a></li></ul></div>\n        <div><p>Ploutos</p><ul><li><a class=\"lien\" href=\"/tarifs\">Tarifs</a></li><li><a class=\"lien\" href=\"/nouveautes\">Nouveautés</a></li><li><a class=\"lien\" href=\"/a-propos\">À propos</a></li></ul></div>\n      </div>\n"],
     ["S3 benefice : « Documents PDF »",
       "<b>Rapports PDF aux couleurs du cabinet</b>",
       "<b>Documents PDF aux couleurs du cabinet</b>"],
@@ -111,6 +120,9 @@ const DIFFERENCES = {
       "<p class=\"cx-sous\">Accès réservé aux professionnels</p>"],
   ],
   'cgu.html': [
+    ["S2 pied commun : les dix pages du lot, en deux groupes",
+      "<footer>\n  <div class=\"wrap\">\n",
+      "<footer>\n  <div class=\"wrap\">\n    <nav class=\"pied-groupes\" aria-label=\"Les pages du site\">\n      <div><p>Le logiciel</p><ul><li><a href=\"/logiciel-cgp\">Logiciel CGP</a></li><li><a href=\"/bilan-patrimonial\">Bilan patrimonial</a></li><li><a href=\"/succession-assurance-vie\">Succession et assurance-vie</a></li><li><a href=\"/prevoyance\">Prévoyance</a></li><li><a href=\"/scenarios\">Scénarios</a></li><li><a href=\"/documents-reglementaires\">Documents réglementaires</a></li><li><a href=\"/calculs-rapides\">Calculs rapides</a></li></ul></div>\n      <div><p>Ploutos</p><ul><li><a href=\"/tarifs\">Tarifs</a></li><li><a href=\"/nouveautes\">Nouveautés</a></li><li><a href=\"/a-propos\">À propos</a></li></ul></div>\n    </nav>\n"],
     ["S5 barre du haut : les six liens de l'accueil (Le logiciel, Prevoyance, Reglementaire, Nouveautes, Telechargement, Tarifs)",
       "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#fonctionnalites\">Fonctionnalités</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#faq\">FAQ</a><a href=\"/#contact\">Contact</a></nav>",
       "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a></nav>"],
@@ -132,6 +144,9 @@ const DIFFERENCES = {
       ligneVersionDatee]
   ],
   'dpa.html': [
+    ["S2 pied commun : les dix pages du lot, en deux groupes",
+      "<footer>\n  <div class=\"wrap\">\n",
+      "<footer>\n  <div class=\"wrap\">\n    <nav class=\"pied-groupes\" aria-label=\"Les pages du site\">\n      <div><p>Le logiciel</p><ul><li><a href=\"/logiciel-cgp\">Logiciel CGP</a></li><li><a href=\"/bilan-patrimonial\">Bilan patrimonial</a></li><li><a href=\"/succession-assurance-vie\">Succession et assurance-vie</a></li><li><a href=\"/prevoyance\">Prévoyance</a></li><li><a href=\"/scenarios\">Scénarios</a></li><li><a href=\"/documents-reglementaires\">Documents réglementaires</a></li><li><a href=\"/calculs-rapides\">Calculs rapides</a></li></ul></div>\n      <div><p>Ploutos</p><ul><li><a href=\"/tarifs\">Tarifs</a></li><li><a href=\"/nouveautes\">Nouveautés</a></li><li><a href=\"/a-propos\">À propos</a></li></ul></div>\n    </nav>\n"],
     ["S5 barre du haut : les six liens de l'accueil (Le logiciel, Prevoyance, Reglementaire, Nouveautes, Telechargement, Tarifs)",
       "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#fonctionnalites\">Fonctionnalités</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#faq\">FAQ</a><a href=\"/#contact\">Contact</a></nav>",
       "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a></nav>"],
@@ -143,6 +158,9 @@ const DIFFERENCES = {
       " · <a href=\"/\">Accueil</a> · <a href=\"/telechargement\">Téléchargement</a></p>"],
   ],
   'politique-confidentialite.html': [
+    ["S2 pied commun : les dix pages du lot, en deux groupes",
+      "<footer>\n  <div class=\"wrap\">\n",
+      "<footer>\n  <div class=\"wrap\">\n    <nav class=\"pied-groupes\" aria-label=\"Les pages du site\">\n      <div><p>Le logiciel</p><ul><li><a href=\"/logiciel-cgp\">Logiciel CGP</a></li><li><a href=\"/bilan-patrimonial\">Bilan patrimonial</a></li><li><a href=\"/succession-assurance-vie\">Succession et assurance-vie</a></li><li><a href=\"/prevoyance\">Prévoyance</a></li><li><a href=\"/scenarios\">Scénarios</a></li><li><a href=\"/documents-reglementaires\">Documents réglementaires</a></li><li><a href=\"/calculs-rapides\">Calculs rapides</a></li></ul></div>\n      <div><p>Ploutos</p><ul><li><a href=\"/tarifs\">Tarifs</a></li><li><a href=\"/nouveautes\">Nouveautés</a></li><li><a href=\"/a-propos\">À propos</a></li></ul></div>\n    </nav>\n"],
     ["S5 barre du haut : les six liens de l'accueil (Le logiciel, Prevoyance, Reglementaire, Nouveautes, Telechargement, Tarifs)",
       "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#fonctionnalites\">Fonctionnalités</a><a href=\"/#tarifs\">Tarifs</a><a href=\"/#faq\">FAQ</a><a href=\"/#contact\">Contact</a></nav>",
       "<nav class=\"liens\" aria-label=\"Navigation principale\"><a href=\"/#parcours\">Le logiciel</a><a href=\"/#prevoyance\">Prévoyance</a><a href=\"/#reglementaire\">Réglementaire</a><a href=\"/#nouveautes\">Nouveautés</a><a href=\"/telechargement\">Téléchargement</a><a href=\"/#tarifs\">Tarifs</a></nav>"],

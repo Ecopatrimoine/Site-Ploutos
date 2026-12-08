@@ -137,6 +137,12 @@ footer { background: var(--doc-ink); color: var(--doc-ink-texte); font-size: 14p
 footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 footer p { margin: 0; }
 footer a { color: var(--pl-lin); text-underline-offset: 3px; }
+/* les pages du site en deux groupes (lot S2) */
+footer .pied-groupes { flex: 0 0 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 20px 32px; padding-bottom: 20px; border-bottom: 1px solid rgba(243,238,227,.14); }
+footer .pied-groupes p { margin: 0 0 6px; font: 700 12px/1.3 var(--pl-f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--pl-gold-light); }
+footer .pied-groupes ul { justify-content: flex-start; column-gap: 20px; }
+footer .pied-groupes a { display: inline-flex; align-items: center; min-height: 40px; }
+@media (max-width: 700px) { footer .pied-groupes { grid-template-columns: 1fr; } }
 
 /* menu de la barre (lot S5) : les six liens de l accueil ; en dessous de 1180 px, un menu repliable (details, sans script) */
 .nav .cta { margin-left: auto; }

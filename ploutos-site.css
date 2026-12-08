@@ -537,6 +537,14 @@ section { padding: 110px 0; }
 .pied-site a { color: var(--lin); text-underline-offset: 3px; }
 .pied-site a:hover { text-decoration: underline; text-decoration-color: var(--gold-l); }
 
+/* pied : les pages du site en deux groupes (lot S2) */
+.pied-groupes { flex: 0 0 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 20px 32px; padding-bottom: 20px; border-bottom: 1px solid rgba(243,238,227,.14); }
+.pied-groupes p { margin: 0 0 6px; font: 700 12px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-l); }
+.pied-groupes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 20px; }
+.pied-groupes a { display: inline-flex; align-items: center; min-height: 40px; }
+.pied-groupes a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--gold-l); }
+@media (max-width: 700px) { .pied-groupes { grid-template-columns: 1fr; } }
+
 /* ---------------------------------------------------------------- page Telechargement */
 .dlp { padding: 64px 0 70px; text-align: left; }
 .dlp h1 { font: 600 clamp(34px, 4.6vw, 58px)/1.08 var(--serif); letter-spacing: -.012em; margin: 12px 0 14px; max-width: 18ch; text-wrap: balance; }
