@@ -12,3 +12,6 @@
 
 /video/*
   Cache-Control: public, max-age=604800
+
+/exemple-document-de-conseil.pdf
+  X-Robots-Tag: noindex

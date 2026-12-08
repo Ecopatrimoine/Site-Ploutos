@@ -300,6 +300,7 @@ section { padding: 110px 0; }
 .pv h3 { font: 600 19px/1.2 var(--serif); margin: 4px 0 6px; }
 .pv p { margin: 0; font-size: 14px; color: var(--muted); }
 .pv u { color: var(--navy); font-weight: 700; text-decoration-color: var(--gold); text-underline-offset: 3px; white-space: nowrap; }
+#exemple u { white-space: normal; }
 .vis { width: 92px; height: 112px; border-radius: 6px; display: grid; place-items: center; position: relative; }
 .vis.docu { background: #fff; box-shadow: var(--sh); transform: rotate(-4deg); display: block; justify-items: stretch; padding: 14px 12px; border-top: 6px solid var(--cab); }
 .vis.docu i { display: block; height: 5px; border-radius: 2px; background: #E7E2D8; margin-bottom: 6px; padding: 0; box-shadow: none; }

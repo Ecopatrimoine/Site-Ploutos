@@ -73,7 +73,12 @@ function ligneVersionDatee(corps) {
 }
 const DIFFERENCES = {
   'index.html': [ // base S5 (BASES)
-    ['S5 revue : bloc « L\'exemple », phrase du renvoi au film', "Les documents aux couleurs du cabinet ferment le film, sur un dossier de démonstration.", "À la fin du film : les documents d'un dossier de démonstration, aux couleurs du cabinet."],
+    ["S7 bloc « L'exemple » : le lien ouvre le PDF d'exemple dans un nouvel onglet, plus de renvoi au film",
+      "<a class=\"pv rv\" href=\"#film\" data-film id=\"exemple\">",
+      "<a class=\"pv rv\" href=\"/exemple-document-de-conseil.pdf\" target=\"_blank\" rel=\"noopener\" type=\"application/pdf\" id=\"exemple\">"],
+    ["S7 bloc « L'exemple » : dossier de demonstration aux donnees fictives, libelle du document",
+      "Les documents aux couleurs du cabinet ferment le film, sur un dossier de démonstration. <u>Voir le film</u>",
+      "Dossier de démonstration, données fictives. <u>Voir le document d'exemple · PDF, 17 pages</u>"],
     ["S6 S21 reglementaire : retrait de « Vous n'y pensez plus »",
       "Vous n'y pensez plus : vous les relisez et vous les remettez.",
       "Vous les relisez et vous les remettez."],
