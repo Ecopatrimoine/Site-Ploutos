@@ -441,6 +441,20 @@ let avertissements = 0;
   }
 }
 
+// ---------------------------------------------------------------- 12. parcours de paiement et d inscription (lot S5)
+titre("12. paiement et inscription : rien n a change depuis fb60c83 (fin du lot S4)");
+{
+  const REF = "fb60c83";
+  // toute adresse buy.stripe.com de la page (lien affiche et donnees structurees) ; ensemble identique a celui de REF
+  const stripe = (h) => [...new Set([...h.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/g)].map((m) => m[0]))].sort();
+  const avant = stripe(depart("index.html", REF)), apres = stripe(lire("index.html"));
+  ok(avant.length === 2 && JSON.stringify(apres) === JSON.stringify(avant), "liens de paiement Stripe : les deux memes adresses qu en " + REF + " (" + apres.join(" , ") + ")");
+  ok(avant.every((u) => (lire("index.html").match(new RegExp('href="' + u.replace(/[.\/]/g, "\\$&") + '"', "g")) || []).length === 1), "liens de paiement Stripe : chacun affiche une fois comme lien de souscription");
+  ok(depart("inscription.js", REF) === lire("inscription.js"), "inscription.js : identique a " + REF + ", octet pour octet");
+  const form = (h) => (h.match(/<form id="form-register"[\s\S]*?<\/form>/) || [""])[0];
+  ok(form(lire("inscription.html")) !== "" && form(depart("inscription.html", REF)) === form(lire("inscription.html")), "formulaire d inscription : identique a " + REF + ", octet pour octet");
+}
+
 // ---------------------------------------------------------------- 11. decisions S7 a S15 (lot S5)
 titre('11. decisions S7 a S15 : phrases retirees, formules gardees mot pour mot');
 {
@@ -456,9 +470,11 @@ titre('11. decisions S7 a S15 : phrases retirees, formules gardees mot pour mot'
     /moteur v[eé]rifi[eé]/i, /\biPhone\b/i, /\bsign[eé]\b/i, /frais de notaire/i, /aucune r[eè]gle de calcul n'a chang[eé]/i, /\[[^\]]*date/i,
     /\bet mes donn[eé]es chez vous/i, /en (moins de )?\d+ ?min(utes)?\b(?! de d[eé]mo)/i
   ];
+  const separe = (h) => norm(decoder(h.slice(h.search(/<body/i)).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')));
   const AUTORISE_100 = 'Les couleurs sont 100 % personnalisables';
   for (const f of ['index.html', 'telechargement.html', 'llms.txt']) {
-    const v = f.endsWith('.html') ? visible(lire(f)) : lire(f);
+    // chaque balise, meme en ligne, separe les mots : « <b>iPad et iPhone</b><span>Installable » ne doit pas coller en « iPhoneInstallable »
+    const v = f.endsWith('.html') ? separe(lire(f)) : lire(f);
     const trouves = PHRASES_RETIREES.filter((re) => re.test(v)).map(String);
     ok(!trouves.length, `${f} : aucune phrase retiree (${PHRASES_RETIREES.length} motifs ; trouves : ${trouves.join(' ') || 'aucun'})`);
     const cent = (v.match(/100 ?%/g) || []).length, permis = v.split(AUTORISE_100).length - 1;
