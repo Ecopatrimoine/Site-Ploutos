@@ -205,7 +205,7 @@ p.lead { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 62ch
 .multi .vue.on { opacity: 1; transform: none; transition: opacity .5s .18s, transform .7s .18s var(--ease); }
 .side .tete { padding: 4px 10px 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
 .side .tete .eb { font-size: 10.5px; }
-.side h3 { margin: 2px 0 0; font: 600 19px/1.15 var(--serif); }
+.side h3 { margin: 2px 0 0; font: 600 19px/1.15 var(--serif); white-space: nowrap; }
 .en { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; padding: 8px 10px; font-size: 13px; border-bottom: 1px solid var(--border); color: var(--sky); }
 .en.on { font-weight: 700; color: var(--navy); background: #fff; border-radius: 6px; box-shadow: var(--sh); border-color: transparent; }
 .en i { font-style: normal; color: var(--subtle); }
@@ -317,7 +317,7 @@ section { padding: 110px 0; }
 .textes { display: grid; gap: 72px; margin-top: 56px; }
 .pas { --k: var(--ph1); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 48px; align-items: center; }
 .pas .no { font: 900 13px var(--ui); letter-spacing: .14em; color: var(--k); }
-.pas h3 { font: 600 clamp(26px, 2.8vw, 38px)/1.12 var(--serif); margin: 8px 0 12px; text-wrap: balance; }
+.pas-t h3 { font: 600 clamp(26px, 2.8vw, 38px)/1.12 var(--serif); margin: 8px 0 12px; text-wrap: balance; }
 .pas p { margin: 0; color: var(--muted); font-size: 17px; max-width: 44ch; }
 .pas ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
 .pas li { padding-left: 22px; position: relative; font-size: 15px; }
