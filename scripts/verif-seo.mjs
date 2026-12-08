@@ -441,6 +441,44 @@ let avertissements = 0;
   }
 }
 
+// ---------------------------------------------------------------- 11. decisions S7 a S15 (lot S5)
+titre('11. decisions S7 a S15 : phrases retirees, formules gardees mot pour mot');
+{
+  // Phrases retirees en S3 et S4, plus celles que la maquette 41g portait et que l'application dement (S5). Recherche dans le
+  // texte affiche (casse ignoree) de l'accueil, de la page Telechargement et de llms.txt. Une seule exception decidee :
+  // « 100 % » pour les couleurs (« Les couleurs sont 100 % personnalisables »).
+  const PHRASES_RETIREES = [
+    /\b8 modules\b/i, /rapport patrimonial/i, /\b7 pages\b/i, /comparez plusieurs sc[eé]narios/i, /en temps r[eé]el/i, /en un clic/i, /\b1 clic\b/i,
+    /application native/i, /pas en quelques heures/i, /gagner des heures/i, /moins de 5 minutes/i, /\b2 minutes\b/i, /rejoignez les premiers/i,
+    /toujours [àa] jour/i, /instantan[eé]/i, /pleinement/i, /tous les calculs fiscaux/i, /acc[eè]s prioritaire/i, /support e-?mail d[eé]di[eé]/i,
+    /influence sur la roadmap/i, /l'absence d'outils/i, /trop chers/i, /solution enterprise/i, /calculs (fiables|justes)/i, /\bACPR\b/,
+    /donn[eé]es chez vous/i, /mise [àa] jour [àa] chaque [eé]volution r[eé]glementaire/i, /aide (contextuelle )?sur chaque champ(?! difficile)/i,
+    /moteur v[eé]rifi[eé]/i, /\biPhone\b/i, /\bsign[eé]\b/i, /frais de notaire/i, /aucune r[eè]gle de calcul n'a chang[eé]/i, /\[[^\]]*date/i,
+    /\bet mes donn[eé]es chez vous/i, /en (moins de )?\d+ ?min(utes)?\b(?! de d[eé]mo)/i
+  ];
+  const AUTORISE_100 = 'Les couleurs sont 100 % personnalisables';
+  for (const f of ['index.html', 'telechargement.html', 'llms.txt']) {
+    const v = f.endsWith('.html') ? visible(lire(f)) : lire(f);
+    const trouves = PHRASES_RETIREES.filter((re) => re.test(v)).map(String);
+    ok(!trouves.length, `${f} : aucune phrase retiree (${PHRASES_RETIREES.length} motifs ; trouves : ${trouves.join(' ') || 'aucun'})`);
+    const cent = (v.match(/100 ?%/g) || []).length, permis = v.split(AUTORISE_100).length - 1;
+    ok(cent === permis, `${f} : « 100 % » seulement pour les couleurs (${cent} occurrence(s), ${permis} permise(s))`);
+  }
+  const vis = visible(lire('index.html'));
+  // S7 : la question sur les textes cites et sa reponse, telles que le lot S4 les a ecrites
+  ok(vis.includes("Quels textes les documents réglementaires citent-ils ? La lettre de mission cite les articles L.521-2, L.521-4 et L.512-7 du Code des assurances, et l'article L.616-1 du Code de la consommation. Le document d'entrée en relation cite l'article L.521-2 et la directive sur la distribution d'assurances (DDA), la fiche de conseil renvoie à la DDA et au Code des assurances, la déclaration d'adéquation à la directive MIF II. Ploutos vous aide à produire ces documents ; il ne certifie pas leur conformité, qui reste de votre responsabilité de conseiller."),
+    'S7 : question « Quels textes les documents reglementaires citent-ils ? » et sa reponse S4, mot pour mot');
+  ok(/installation guidée/i.test(vis) && /Installation guidée|suivez les étapes/.test(visible(lire('telechargement.html'))), 'S8 : « installation guidee » (accueil) et etapes de l\'installateur (Telechargement)');
+  ok(vis.includes('Un bilan patrimonial complet, en quelques minutes'), 'S9 : accroche « Un bilan patrimonial complet, en quelques minutes » (portee aussi par og-image.png, controle visuel)');
+  ok(vis.includes('Données d\'abord chez vous'), 'S14 A : « Donnees d\'abord chez vous »');
+  ok(vis.includes('Préparez vos rendez-vous en quelques minutes'), 'appel final : titre du lot S4 « Preparez vos rendez-vous en quelques minutes »');
+  ok(!/Accès prioritaire|Support email dédié|roadmap/i.test(vis), 'S13 A : aucun des trois avantages retires du plan annuel');
+  ok(vis.includes('20 % de remise') && !/stripe[^.]*remise|remise[^.]*stripe/i.test(vis), 'remise de 20 % a partir de quatre licences : ecrite, sans pretendre que les liens de paiement l\'appliquent');
+  // S15 A : l'accuse de reception du formulaire de contact garde « sera lu personnellement » (fonction Netlify inchangee)
+  ok(lire('netlify/functions/submission-created.mjs').includes('sera lu personnellement') && /<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="\/merci-contact"/.test(lire('index.html')) && lire('index.html').includes('<input type="hidden" name="form-name" value="contact" />') && /name="bot-field"/.test(lire('index.html')),
+    'S15 A et formulaire de contact : « sera lu personnellement », form-name, champ piege, action /merci-contact, data-netlify');
+}
+
 console.log(echecs
   ? `\n${echecs} controle(s) en echec : la gate echoue${RELEASE ? ' (mode --release)' : ''}`
   : '\nTous les controles passent' + (RELEASE ? ' (mode --release : pret pour la mise en ligne)' : avertissements ? ` (${avertissements} avertissement(s) : a lever avant la mise en ligne, voir --release)` : ''));
