@@ -72,8 +72,12 @@ function ligneVersionDatee(corps) {
   return d.toISOString().slice(0, 10) >= DATE_PLANCHER ? m[0] : null;
 }
 const DIFFERENCES = {
-  'index.html': [], // base S5 (BASES) : aucune difference depuis la livraison
-  'telechargement.html': [], // base S5 (BASES)
+  'index.html': [ // base S5 (BASES)
+    ['S5 revue : bloc « L\'exemple », phrase du renvoi au film', "Les documents aux couleurs du cabinet ferment le film, sur un dossier de démonstration.", "À la fin du film : les documents d'un dossier de démonstration, aux couleurs du cabinet."]
+  ],
+  'telechargement.html': [ // base S5 (BASES)
+    ['S5 revue : telephone dit avec les mots de l\'application (GardePetitEcran.tsx)', "Sur tablette, Ploutos s'ouvre en mode paysage, la configuration prévue pour le rendez-vous. Sur téléphone, il ne s'ouvre pas : aucun écran n'y est assez large.", "Ploutos est prévu pour être utilisé sur tablette en mode paysage ou sur un ordinateur. Il n'est pas prévu pour le téléphone."]
+  ],
   'inscription.html': [
     ["S3 benefice : « Documents PDF »",
       "<b>Rapports PDF aux couleurs du cabinet</b>",
@@ -278,7 +282,8 @@ for (const f of ['cgu.html', 'dpa.html', 'politique-confidentialite.html']) {
 
 // Telechargement (S5) : WebPage + BreadcrumbList ; nom = titre affiche, description = meta, fil d'Ariane Accueil > titre ;
 // le bouton Windows pointe sur la derniere version publiee (lien natif, enrichi par ploutos-site.js) ; aucune promesse de
-// telephone : l'application ne s'ouvre pas sur telephone (wiki de l'application, prise en main).
+// telephone : l'application n'est pas prevue pour le telephone (message de GardePetitEcran.tsx ; sa regle bloque sous 768 px, un grand
+// telephone en paysage passe : ne pas ecrire qu'elle « ne s'ouvre pas »).
 {
   const f = 'telechargement.html', html = lire(f), g = graphe[f][0]?.['@graph'] || [];
   const wp = g.find((n) => n['@type'] === 'WebPage'), bc = g.find((n) => n['@type'] === 'BreadcrumbList');
@@ -288,7 +293,7 @@ for (const f of ['cgu.html', 'dpa.html', 'politique-confidentialite.html']) {
   const it = bc?.itemListElement || [];
   ok(wp?.breadcrumb?.['@id'] === bc?.['@id'] && it.length === 2 && it[0].item === ORIGINE + '/' && it[1].name === h1 && it[1].item === urlAttendue(f), `${f} : fil d'Ariane Accueil › ${h1}`);
   ok(/<a class="btn o" id="btn-windows" href="https:\/\/github\.com\/Ecopatrimoine\/ploutos-releases\/releases\/latest">/.test(html), `${f} : bouton Windows vers la derniere version publiee (ploutos-releases, releases/latest)`);
-  ok(!/iPhone|smartphone/i.test(vis) && vis.includes('Sur téléphone, il ne s\'ouvre pas'), `${f} : aucun iPhone ni smartphone promis ; la regle du telephone est ecrite`);
+  ok(!/iPhone|smartphone/i.test(vis) && vis.includes('Il n\'est pas prévu pour le téléphone'), `${f} : aucun iPhone ni smartphone promis ; la regle du telephone est ecrite`);
   for (const t of META_TITRES_S5) ok(meta(html, t).length === 1 && norm(meta(html, t)[0]) === norm((html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1]), `${f} : ${t} = <title>`);
   for (const t of ['og:description', 'twitter:description']) ok(meta(html, t).length === 1 && norm(meta(html, t)[0]) === norm(meta(html, 'description')[0]), `${f} : ${t} = meta description`);
 }

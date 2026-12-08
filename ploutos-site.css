@@ -205,7 +205,7 @@ p.lead { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 62ch
 .multi .vue.on { opacity: 1; transform: none; transition: opacity .5s .18s, transform .7s .18s var(--ease); }
 .side .tete { padding: 4px 10px 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
 .side .tete .eb { font-size: 10.5px; }
-.side h3 { margin: 2px 0 0; font: 600 21px/1.15 var(--serif); }
+.side h3 { margin: 2px 0 0; font: 600 19px/1.15 var(--serif); }
 .en { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; padding: 8px 10px; font-size: 13px; border-bottom: 1px solid var(--border); color: var(--sky); }
 .en.on { font-weight: 700; color: var(--navy); background: #fff; border-radius: 6px; box-shadow: var(--sh); border-color: transparent; }
 .en i { font-style: normal; color: var(--subtle); }
@@ -301,8 +301,8 @@ section { padding: 110px 0; }
 .pv p { margin: 0; font-size: 14px; color: var(--muted); }
 .pv u { color: var(--navy); font-weight: 700; text-decoration-color: var(--gold); text-underline-offset: 3px; white-space: nowrap; }
 .vis { width: 92px; height: 112px; border-radius: 6px; display: grid; place-items: center; position: relative; }
-.vis.docu { background: #fff; box-shadow: var(--sh); transform: rotate(-4deg); display: block; padding: 14px 12px; border-top: 6px solid var(--cab); }
-.vis.docu i { display: block; height: 5px; border-radius: 2px; background: #E7E2D8; margin-bottom: 6px; }
+.vis.docu { background: #fff; box-shadow: var(--sh); transform: rotate(-4deg); display: block; justify-items: stretch; padding: 14px 12px; border-top: 6px solid var(--cab); }
+.vis.docu i { display: block; height: 5px; border-radius: 2px; background: #E7E2D8; margin-bottom: 6px; padding: 0; box-shadow: none; }
 .vis.docu i.c { width: 60%; }
 .vis.docu b { display: flex; align-items: flex-end; gap: 4px; height: 34px; margin-top: 10px; border-bottom: 1.5px solid var(--navy); }
 .vis.docu b s { flex: 1; text-decoration: none; background: var(--k); height: var(--h); border-radius: 1px 1px 0 0; }
@@ -595,7 +595,8 @@ section { padding: 110px 0; }
   .eventail { transform: none; height: 400px; margin: 10px 0 0; }
   .feuille:not(:last-child) { display: none; }
   .feuille { width: 270px; height: 380px; margin-left: -135px; --x: 0px !important; --z: 3deg !important; }
-  .feuille .h5 { margin-top: 36px; font-size: 22px; }
+  .feuille .h5 { margin-top: 26px; font-size: 22px; }
+  .feuille .mini { height: 52px; margin: 12px 0 10px; }
   .bande-demo { display: none; }
   .ctc { padding: 22px 18px; }
   .ctc .r2f { grid-template-columns: 1fr; }

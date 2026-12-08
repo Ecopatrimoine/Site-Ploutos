@@ -6,7 +6,7 @@
 - Public : CGP indépendants et cabinets de conseil en gestion de patrimoine, CIF, courtiers en assurance, agents d'assurance, sociétés d'assurance, agents immobiliers.
 - Prix : 50 € HT par mois ou 500 € HT par an, un seul plan tout compris (TVA non applicable, art. 293 B du CGI). Essai gratuit de 30 jours, sans carte bancaire.
 - Fonctions : collecte patrimoniale guidée ; bilan (patrimoine, succession et assurance-vie, prévoyance, impôt sur le revenu et IFI, projection) ; scénarios comparés à la situation actuelle (donation, démembrement, vente, versement) ; prévoyance (régimes obligatoires, conventions collectives, indépendants, audit d'une prévoyance collective d'entreprise) ; documents réglementaires (entrée en relation, lettre de mission, déclaration d'adéquation, fiche de conseil) et document de conseil, aux couleurs du cabinet.
-- Appareils : application Windows, navigateur web, iPad et tablette Android (en mode paysage ; pas de téléphone). Utilisable 72 heures hors ligne.
+- Appareils : application Windows, navigateur web, iPad et tablette Android (en mode paysage ; non prévu pour le téléphone). Utilisable 72 heures hors ligne.
 - Données : enregistrées d'abord sur l'appareil du conseiller, synchronisation chiffrée, hébergement en Union européenne (Irlande). Export des dossiers au format JSON.
 - Langue : français. Fiscalité et réglementation : France.
 
