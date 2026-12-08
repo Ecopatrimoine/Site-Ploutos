@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const RACINE = fileURLToPath(new URL('../', import.meta.url));
-export const PAGES_INDEXABLES = ['index.html', 'telechargement.html', 'inscription.html', 'cgu.html', 'dpa.html', 'politique-confidentialite.html'];
+export const PAGES_INDEXABLES = ['index.html', 'logiciel-cgp.html', 'bilan-patrimonial.html', 'succession-assurance-vie.html', 'prevoyance.html', 'scenarios.html', 'documents-reglementaires.html', 'calculs-rapides.html', 'tarifs.html', 'nouveautes.html', 'a-propos.html', 'telechargement.html', 'inscription.html', 'cgu.html', 'dpa.html', 'politique-confidentialite.html'];
 
 const echapper = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

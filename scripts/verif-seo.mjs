@@ -45,7 +45,18 @@ const BASE = '1bf967e'; // tete de S1, avant le lot S1-bis : reference du « tex
 // Les phrases retirees en S3 et S4 restent interdites sur ces pages : controle 11 (PHRASES_RETIREES).
 const BASES = {
   'telechargement.html': 'e0feaa801a4adf191507f0224914f4c0f9acaa79',
-  'index.html': 'aff86e24f0aebb899ee8e6f05496fbc849e297e0'
+  'index.html': 'aff86e24f0aebb899ee8e6f05496fbc849e297e0',
+  // lot S2 : chaque page nouvelle a pour base le corps livre par son commit
+  'logiciel-cgp.html': 'c411100bd16b2228edd551e8dacd29519b0a1533',
+  'bilan-patrimonial.html': 'ec3948463bf2868d16d3f045c96ca26c16201ccb',
+  'succession-assurance-vie.html': 'da1bece8f5f68b7ccc0dff28fb907d9b0be9ed13',
+  'prevoyance.html': '55e0c1276e465f46851c53b31abb3a67056aceab',
+  'scenarios.html': 'f73c78402b12e1b10a6bd717926431c4a0649369',
+  'documents-reglementaires.html': 'b21994c1ab6941e192eb1a777cca0257836c9f6e',
+  'calculs-rapides.html': '2836d30f2a1a8a70d6e317936b3cd2cf0dcc8461',
+  'tarifs.html': '7d7d6f8d38519e8be08101107d0cf3c3388a0f38',
+  'nouveautes.html': '709ff71f795b154283eab207ccb5d6d50626a93d',
+  'a-propos.html': 'f12090982bb47e35b20693307bd5e2e5d3b5a420'
 };
 const BASE_CONFIG = '3c23f09'; // dernier commit avant le lot S1 : reference des politiques de securite de _headers
 const RELEASE = process.argv.includes('--release');
@@ -419,7 +430,7 @@ titre(`6. texte visible : corps des pages identique a ${BASE} (ou a leur base S5
 const corpsDe = (h) => h.slice(h.search(/<body/i));
 for (const f of PAGES_INDEXABLES) {
   const liste = DIFFERENCES[f] || [];
-  const a = corpsDe(departPage(f)), b = corpsDe(lire(f)), ref = BASES[f] ? 'la base S5 (' + BASES[f].slice(0, 7) + ')' : BASE;
+  const a = corpsDe(departPage(f)), b = corpsDe(lire(f)), ref = BASES[f] ? 'sa base (' + BASES[f].slice(0, 7) + ')' : BASE;
   let attendu = a, applicables = true;
   for (const [nom, de, vers, variante] of liste) {
     const n = a.split(de).length - 1;
