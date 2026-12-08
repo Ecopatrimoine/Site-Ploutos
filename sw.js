@@ -1,7 +1,10 @@
-const CACHE_NAME = 'ploutos-landing-v3';
+const CACHE_NAME = 'ploutos-landing-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  '/telechargement.html',
+  '/ploutos-site.css',
+  '/ploutos-site.js',
   '/logo.ploutos.png',
   '/logo.ploutos.clair.svg',
   '/lettrage.ploutos.trait.svg',

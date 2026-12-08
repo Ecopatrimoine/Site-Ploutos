@@ -35,6 +35,7 @@ const BASE = '1bf967e'; // tete de S1, avant le lot S1-bis : reference du « tex
 // BASES se declare dans DIFFERENCES, une a une, comme avant ; deplacer une base se fait dans un commit qui dit pourquoi.
 // Les phrases retirees en S3 et S4 restent interdites sur ces pages : controle 11 (PHRASES_RETIREES).
 const BASES = {
+  'telechargement.html': 'e0feaa801a4adf191507f0224914f4c0f9acaa79',
   'index.html': 'aff86e24f0aebb899ee8e6f05496fbc849e297e0'
 };
 const BASE_CONFIG = '3c23f09'; // dernier commit avant le lot S1 : reference des politiques de securite de _headers
@@ -72,6 +73,7 @@ function ligneVersionDatee(corps) {
 }
 const DIFFERENCES = {
   'index.html': [], // base S5 (BASES) : aucune difference depuis la livraison
+  'telechargement.html': [], // base S5 (BASES)
   'inscription.html': [
     ["S3 benefice : « Documents PDF »",
       "<b>Rapports PDF aux couleurs du cabinet</b>",
@@ -96,6 +98,7 @@ const DIFFERENCES = {
       ligneVersionDatee]
   ]
 };
+const META_TITRES_S5 = ['og:title', 'twitter:title'];
 const PAGES_NOINDEX = ['merci.html', 'merci-contact.html', '404.html', 'maintenance.html'];
 const ROBOTS_IA = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended'];
 const INTERDITS = ['aggregateRating', 'review', 'reviewCount', 'ratingValue', 'ratingCount', 'bestRating', 'userCount', 'interactionStatistic', 'userInteractionCount'];
@@ -240,6 +243,23 @@ for (const f of ['cgu.html', 'dpa.html', 'politique-confidentialite.html']) {
   ok(it.length === 2 && it[0].position === 1 && it[0].name === 'Accueil' && it[0].item === ORIGINE + '/' && it[1].position === 2 && it[1].name === h1 && it[1].item === urlAttendue(f) && visible(html).includes('Accueil'), `${f} : fil d'Ariane Accueil › ${h1}`);
   const k = cles(graphe[f][0]);
   ok(!INTERDITS.some((x) => k.has(x)), `${f} : aucune cle interdite`);
+}
+
+// Telechargement (S5) : WebPage + BreadcrumbList ; nom = titre affiche, description = meta, fil d'Ariane Accueil > titre ;
+// le bouton Windows pointe sur la derniere version publiee (lien natif, enrichi par ploutos-site.js) ; aucune promesse de
+// telephone : l'application ne s'ouvre pas sur telephone (wiki de l'application, prise en main).
+{
+  const f = 'telechargement.html', html = lire(f), g = graphe[f][0]?.['@graph'] || [];
+  const wp = g.find((n) => n['@type'] === 'WebPage'), bc = g.find((n) => n['@type'] === 'BreadcrumbList');
+  const h1 = txt((html.match(/<h1>([\s\S]*?)<\/h1>/) || [, ''])[1]), vis = visible(html);
+  ok(graphe[f].length === 1 && JSON.stringify(types(f)) === JSON.stringify(['WebPage', 'BreadcrumbList']), `${f} : un @graph WebPage + BreadcrumbList`);
+  ok(wp && wp.name === h1 && wp.description === norm(meta(html, 'description')[0]) && wp.url === urlAttendue(f) && wp.isPartOf?.['@id'] === ORIGINE + '/#website', `${f} : WebPage.name = titre affiche « ${h1} », description = meta, url, isPartOf`);
+  const it = bc?.itemListElement || [];
+  ok(wp?.breadcrumb?.['@id'] === bc?.['@id'] && it.length === 2 && it[0].item === ORIGINE + '/' && it[1].name === h1 && it[1].item === urlAttendue(f), `${f} : fil d'Ariane Accueil › ${h1}`);
+  ok(/<a class="btn o" id="btn-windows" href="https:\/\/github\.com\/Ecopatrimoine\/ploutos-releases\/releases\/latest">/.test(html), `${f} : bouton Windows vers la derniere version publiee (ploutos-releases, releases/latest)`);
+  ok(!/iPhone|smartphone/i.test(vis) && vis.includes('Sur téléphone, il ne s\'ouvre pas'), `${f} : aucun iPhone ni smartphone promis ; la regle du telephone est ecrite`);
+  for (const t of META_TITRES_S5) ok(meta(html, t).length === 1 && norm(meta(html, t)[0]) === norm((html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1]), `${f} : ${t} = <title>`);
+  for (const t of ['og:description', 'twitter:description']) ok(meta(html, t).length === 1 && norm(meta(html, t)[0]) === norm(meta(html, 'description')[0]), `${f} : ${t} = meta description`);
 }
 
 // ---------------------------------------------------------------- 2. indexation et partage
